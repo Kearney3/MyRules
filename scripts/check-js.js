@@ -9,22 +9,29 @@ for (const scene of ["cn", "abroad"]) {
   const inline = () => ({proxies:["HK01","Tokyo","US-2","Russia","未知线路"].map(name => ({name}))});
   const remote = () => ({"proxy-providers":{subscription:{}}});
   for (const input of [inline(), remote(), {...inline(), ...remote()}]) {
+    input.dns = {listen:"127.0.0.1:5555", "enhanced-mode":"fake-ip", fallback:["stale"]};
     const cfg = apply(input);
+    assert.equal(cfg.dns.listen,"127.0.0.1:5555");
+    assert.equal(cfg.dns["enhanced-mode"],"fake-ip");
+    assert.ok(!cfg.dns.fallback);
+    assert.equal(cfg.dns.nameserver[0],scene === "cn" ? "https://223.5.5.5/dns-query" : "https://1.1.1.1/dns-query");
     const groups = Object.fromEntries(cfg["proxy-groups"].map(g => [g.name, g]));
-    assert.equal(cfg["proxy-groups"].length, input.proxies && !input["proxy-providers"] ? 30 : 36);
+    assert.equal(cfg["proxy-groups"].length, input.proxies && !input["proxy-providers"] ? 34 : 40);
     assert.equal(groups["海外"].proxies[0], scene === "cn" ? "节点" : "DIRECT");
     assert.equal(groups["兜底"].proxies[0], scene === "cn" ? "海外" : "DIRECT");
     assert.deepEqual([...groups["广告过滤"].proxies], ["REJECT", "DIRECT", "兜底"]);
-    assert.equal(cfg.rules[7], "RULE-SET,ads,广告过滤");
+    assert.equal(cfg.rules[12], "RULE-SET,ads,广告过滤");
     assert.equal(groups["自动选择"].type, "url-test");
     assert.equal(groups["故障转移"].type, "fallback");
     assert.equal(groups["香港节点"].type, "url-test");
     assert.equal(groups["节点"].proxies[0], "自动选择");
     assert.equal(cfg.rules[2], "RULE-SET,custom-allow,DIRECT");
     if (input.proxies) assert.deepEqual([...groups["其他节点"].proxies], ["Russia","未知线路"]);
+    assert.equal(groups.OneDrive.proxies[0],"微软服务");
+    for (const name of ["隐私保护","HTTPDNS","防劫持"]) assert.equal(groups[name].proxies[0],"REJECT");
     assert.equal(groups.GitHub.proxies[0], "海外");
     assert.equal(groups.Telegram.proxies[0], "通讯");
-    assert.equal(cfg.rules.length, 31);
+    assert.equal(cfg.rules.length, 37);
     assert.equal(cfg.rules.at(-1), "MATCH,兜底");
     assert.ok(cfg.rules.indexOf("RULE-SET,github,GitHub") < cfg.rules.indexOf("RULE-SET,microsoft,微软服务"));
     if (input.proxies) {

@@ -6,13 +6,16 @@ SUB = 'https://example.invalid/subscription'
 PROBE = 'https://www.gstatic.com/generate_204'
 CUSTOM = [('custom-allow', 'DIRECT'), ('custom-reject', 'REJECT'), ('custom-direct', 'DIRECT'),
           ('custom-proxy', '节点'), ('custom-ai', 'AI')]
-ROUTES = [('private', 'DIRECT'), ('lan-ip', 'DIRECT'), *CUSTOM, ('ads', '广告过滤'),
+ROUTES = [('private', 'DIRECT'), ('lan-ip', 'DIRECT'), *CUSTOM,
+          ('httpdns', 'HTTPDNS'), ('httpdns-ip', 'HTTPDNS'), ('hijack', '防劫持'),
+          ('privacy', '隐私保护'), ('privacy-extra', '隐私保护'), ('ads', '广告过滤'),
           ('ai', 'AI'),
           ('github', 'GitHub'), ('youtube', 'YouTube'), ('spotify', 'Spotify'),
           ('netflix', 'Netflix'), ('telegram', 'Telegram'), ('telegram-ip', 'Telegram'),
           ('bilibili', 'Bilibili'), ('disney', 'Disney+'), ('tiktok', 'TikTok'),
           ('speedtest', 'Speedtest'), ('download', '下载服务'), ('category-games', '游戏服务'),
-          ('google', 'Google'), ('china-media', '国内媒体'), ('apple', '苹果服务'), ('microsoft', '微软服务'),
+          ('google', 'Google'), ('china-media', '国内媒体'), ('apple', '苹果服务'),
+          ('onedrive', 'OneDrive'), ('microsoft', '微软服务'),
           ('media', '影音'), ('chat', '通讯'), ('global', '海外'),
           ('china', '大陆'), ('china-ip', '大陆')]
 
@@ -39,7 +42,7 @@ EXITS = ['自动选择', '故障转移', '全部节点', *FILTERS]
 
 def groups(domestic):
     defaults = {'大陆': 'DIRECT', '海外': '节点' if domestic else 'DIRECT',
-                '微软服务': 'DIRECT', '苹果服务': 'DIRECT', '国内媒体': '大陆',
+                '微软服务': 'DIRECT', 'OneDrive': '微软服务', '苹果服务': 'DIRECT', '国内媒体': '大陆',
                 'Google': '海外', 'TikTok': '影音', 'Disney+': '影音', 'Bilibili': '国内媒体',
                 'Speedtest': 'DIRECT', '下载服务': 'DIRECT', '游戏服务': '海外',
                 'GitHub': '海外', 'AI': '海外', '影音': '海外', 'YouTube': '影音',
@@ -52,12 +55,55 @@ def groups(domestic):
         result[name] = list(dict.fromkeys(options))
     result['兜底'] = ['海外', 'DIRECT'] if domestic else ['DIRECT', '海外']
     result['兜底'].extend(['节点', *EXITS])
-    result['广告过滤'] = ['REJECT', 'DIRECT', '兜底']
+    for name in ('广告过滤', '隐私保护', '防劫持', 'HTTPDNS'):
+        result[name] = ['REJECT', 'DIRECT', '兜底']
     return result
 
 
+LAN_DNS = ('lan', 'local', 'home.arpa', 'home', 'router.asus.com', 'routerlogin.net',
+           'orbilogin.com', 'router.synology.com', 'miwifi.com', 'tplogin.cn',
+           'tplinklogin.net', 'melogin.cn', 'falogin.cn', 'linksyssmartwifi.com')
+ALI = ('taobao.com', 'tmall.com', 'jd.com', 'qq.com', 'tencent.com', 'alicdn.com',
+       'aliyun.com', 'weixin.com', 'bilibili.com', 'bilivideo.com')
+TENCENT = ('163.com', '126.com', '126.net', '127.net', 'netease.com', 'mi.com',
+           'xiaomi.com', 'dl.google.com', 'dl.l.google.com')
+
+
+def dns_settings(domestic):
+    ips = ['223.5.5.5', '1.12.12.12'] if domestic else ['1.1.1.1', '8.8.8.8']
+    upstream = [f'https://{ip}/dns-query' for ip in ips]
+    policy = {name: 'system' for name in LAN_DNS}
+    if domestic:
+        policy.update(dict.fromkeys(ALI, upstream[0]))
+        policy.update(dict.fromkeys(TENCENT, upstream[1]))
+    return ips, upstream, policy
+
+
+def ini_dns(domestic, loon):
+    ips, upstream, policy = dns_settings(domestic)
+    key = 'doh-server' if loon else 'encrypted-dns-server'
+    lines = ['dns-server = ' + ','.join(ips if not domestic else ['223.5.5.5', '119.29.29.29']),
+             key + ' = ' + ','.join(upstream), 'hijack-dns = *:53']
+    if not loon:
+        lines += ['encrypted-dns-skip-cert-verification = false',
+                  'encrypted-dns-follow-outbound-mode = false', 'exclude-simple-hostnames = true']
+    lines += ['', '[Host]']
+    for name, resolver in policy.items():
+        if '.' in name:
+            lines.append(f'{name} = server:{resolver}')
+        lines.append(f'*.{name} = server:{resolver}')
+    return lines
+
+
+def yaml_dns(domestic):
+    _, upstream, policy = dns_settings(domestic)
+    return {'enable': True, 'default-nameserver': list(upstream),
+            'nameserver': upstream, 'proxy-server-nameserver': list(upstream),
+            'nameserver-policy': {'+.' + name: dns for name, dns in policy.items()}}
+
+
 def ini(domestic, loon):
-    lines = ['# 请先替换 example.invalid 订阅地址', '[General]', 'dns-server = system', '']
+    lines = ['# 请先替换 example.invalid 订阅地址', '[General]', *ini_dns(domestic, loon), '']
     if loon:
         lines += ['[Remote Proxy]', f'Subs = {SUB},enabled=true', '', '[Remote Filter]']
         lines.extend(f'{name}筛选 = NameRegex,Subs,FilterKey="{pattern}"'
@@ -105,7 +151,7 @@ def clash(domestic, scene):
             if group['type'] == 'url-test':
                 group['tolerance'] = 80
         selectors.append(group)
-    return yaml.safe_dump({'mode': 'rule', 'proxy-providers': {'Subs': nodes},
+    return yaml.safe_dump({'mode': 'rule', 'dns': yaml_dns(domestic), 'proxy-providers': {'Subs': nodes},
                            'proxy-groups': selectors +
                            [dict(name=k, type='select', proxies=v) for k, v in groups(domestic).items()],
                            'rule-providers': providers, 'rules': rules + ['MATCH,兜底']},

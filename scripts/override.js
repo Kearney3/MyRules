@@ -6,6 +6,7 @@ const domestic = {"节点": ["自动选择", "故障转移", "全部节点", "�
   "大陆": ["DIRECT", "节点", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "海外": ["节点", "DIRECT", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "微软服务": ["DIRECT", "节点", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
+  "OneDrive": ["微软服务", "节点", "DIRECT", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "苹果服务": ["DIRECT", "节点", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "国内媒体": ["大陆", "节点", "DIRECT", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "Google": ["海外", "节点", "DIRECT", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
@@ -24,11 +25,15 @@ const domestic = {"节点": ["自动选择", "故障转移", "全部节点", "�
   "通讯": ["海外", "节点", "DIRECT", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "Telegram": ["通讯", "海外", "节点", "DIRECT", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "兜底": ["海外", "DIRECT", "节点", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
-  "广告过滤": ["REJECT", "DIRECT", "兜底"]};
+  "广告过滤": ["REJECT", "DIRECT", "兜底"],
+  "隐私保护": ["REJECT", "DIRECT", "兜底"],
+  "防劫持": ["REJECT", "DIRECT", "兜底"],
+  "HTTPDNS": ["REJECT", "DIRECT", "兜底"]};
 const abroad = {"节点": ["自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "大陆": ["DIRECT", "节点", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "海外": ["DIRECT", "节点", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "微软服务": ["DIRECT", "节点", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
+  "OneDrive": ["微软服务", "节点", "DIRECT", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "苹果服务": ["DIRECT", "节点", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "国内媒体": ["大陆", "节点", "DIRECT", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "Google": ["海外", "节点", "DIRECT", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
@@ -47,7 +52,10 @@ const abroad = {"节点": ["自动选择", "故障转移", "全部节点", "香�
   "通讯": ["海外", "节点", "DIRECT", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "Telegram": ["通讯", "海外", "节点", "DIRECT", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
   "兜底": ["DIRECT", "海外", "节点", "自动选择", "故障转移", "全部节点", "香港节点", "台湾节点", "日本节点", "韩国节点", "新加坡节点", "美国节点", "英国节点", "大陆节点", "其他节点", "个人节点"],
-  "广告过滤": ["REJECT", "DIRECT", "兜底"]};
+  "广告过滤": ["REJECT", "DIRECT", "兜底"],
+  "隐私保护": ["REJECT", "DIRECT", "兜底"],
+  "防劫持": ["REJECT", "DIRECT", "兜底"],
+  "HTTPDNS": ["REJECT", "DIRECT", "兜底"]};
 const routes = [["private", "DIRECT"],
   ["lan-ip", "DIRECT"],
   ["custom-allow", "DIRECT"],
@@ -55,6 +63,11 @@ const routes = [["private", "DIRECT"],
   ["custom-direct", "DIRECT"],
   ["custom-proxy", "节点"],
   ["custom-ai", "AI"],
+  ["httpdns", "HTTPDNS"],
+  ["httpdns-ip", "HTTPDNS"],
+  ["hijack", "防劫持"],
+  ["privacy", "隐私保护"],
+  ["privacy-extra", "隐私保护"],
   ["ads", "广告过滤"],
   ["ai", "AI"],
   ["github", "GitHub"],
@@ -72,12 +85,95 @@ const routes = [["private", "DIRECT"],
   ["google", "Google"],
   ["china-media", "国内媒体"],
   ["apple", "苹果服务"],
+  ["onedrive", "OneDrive"],
   ["microsoft", "微软服务"],
   ["media", "影音"],
   ["chat", "通讯"],
   ["global", "海外"],
   ["china", "大陆"],
   ["china-ip", "大陆"]];
+
+const cnDNS = {
+  "enable": true,
+  "default-nameserver": [
+    "https://223.5.5.5/dns-query",
+    "https://1.12.12.12/dns-query"
+  ],
+  "nameserver": [
+    "https://223.5.5.5/dns-query",
+    "https://1.12.12.12/dns-query"
+  ],
+  "proxy-server-nameserver": [
+    "https://223.5.5.5/dns-query",
+    "https://1.12.12.12/dns-query"
+  ],
+  "nameserver-policy": {
+    "+.lan": "system",
+    "+.local": "system",
+    "+.home.arpa": "system",
+    "+.home": "system",
+    "+.router.asus.com": "system",
+    "+.routerlogin.net": "system",
+    "+.orbilogin.com": "system",
+    "+.router.synology.com": "system",
+    "+.miwifi.com": "system",
+    "+.tplogin.cn": "system",
+    "+.tplinklogin.net": "system",
+    "+.melogin.cn": "system",
+    "+.falogin.cn": "system",
+    "+.linksyssmartwifi.com": "system",
+    "+.taobao.com": "https://223.5.5.5/dns-query",
+    "+.tmall.com": "https://223.5.5.5/dns-query",
+    "+.jd.com": "https://223.5.5.5/dns-query",
+    "+.qq.com": "https://223.5.5.5/dns-query",
+    "+.tencent.com": "https://223.5.5.5/dns-query",
+    "+.alicdn.com": "https://223.5.5.5/dns-query",
+    "+.aliyun.com": "https://223.5.5.5/dns-query",
+    "+.weixin.com": "https://223.5.5.5/dns-query",
+    "+.bilibili.com": "https://223.5.5.5/dns-query",
+    "+.bilivideo.com": "https://223.5.5.5/dns-query",
+    "+.163.com": "https://1.12.12.12/dns-query",
+    "+.126.com": "https://1.12.12.12/dns-query",
+    "+.126.net": "https://1.12.12.12/dns-query",
+    "+.127.net": "https://1.12.12.12/dns-query",
+    "+.netease.com": "https://1.12.12.12/dns-query",
+    "+.mi.com": "https://1.12.12.12/dns-query",
+    "+.xiaomi.com": "https://1.12.12.12/dns-query",
+    "+.dl.google.com": "https://1.12.12.12/dns-query",
+    "+.dl.l.google.com": "https://1.12.12.12/dns-query"
+  }
+};
+const abroadDNS = {
+  "enable": true,
+  "default-nameserver": [
+    "https://1.1.1.1/dns-query",
+    "https://8.8.8.8/dns-query"
+  ],
+  "nameserver": [
+    "https://1.1.1.1/dns-query",
+    "https://8.8.8.8/dns-query"
+  ],
+  "proxy-server-nameserver": [
+    "https://1.1.1.1/dns-query",
+    "https://8.8.8.8/dns-query"
+  ],
+  "nameserver-policy": {
+    "+.lan": "system",
+    "+.local": "system",
+    "+.home.arpa": "system",
+    "+.home": "system",
+    "+.router.asus.com": "system",
+    "+.routerlogin.net": "system",
+    "+.orbilogin.com": "system",
+    "+.router.synology.com": "system",
+    "+.miwifi.com": "system",
+    "+.tplogin.cn": "system",
+    "+.tplinklogin.net": "system",
+    "+.melogin.cn": "system",
+    "+.falogin.cn": "system",
+    "+.linksyssmartwifi.com": "system"
+  }
+};
 
 function main(config) {
   const nodes = (config.proxies || []).map(p => p.name);
@@ -111,6 +207,11 @@ function main(config) {
   }
   config["proxy-groups"] = groups;
   config.mode = "rule";
+  // Keep listener, IP mode and fake-IP settings. Replace upstreams and stale domain routes.
+  const dns = {...(config.dns || {})};
+  for (const key of ["fallback", "fallback-filter", "direct-nameserver",
+                     "proxy-server-nameserver-policy", "direct-nameserver-follow-policy"]) delete dns[key];
+  config.dns = {...dns, ...(scene === "cn" ? cnDNS : abroadDNS)};
   config["rule-providers"] = {};
   config.rules = routes.map(([name, policy]) => {
     const ip = name.endsWith("-ip");

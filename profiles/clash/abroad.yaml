@@ -1,4 +1,30 @@
 mode: rule
+dns:
+  enable: true
+  default-nameserver:
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  nameserver:
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  proxy-server-nameserver:
+  - https://1.1.1.1/dns-query
+  - https://8.8.8.8/dns-query
+  nameserver-policy:
+    +.lan: system
+    +.local: system
+    +.home.arpa: system
+    +.home: system
+    +.router.asus.com: system
+    +.routerlogin.net: system
+    +.orbilogin.com: system
+    +.router.synology.com: system
+    +.miwifi.com: system
+    +.tplogin.cn: system
+    +.tplinklogin.net: system
+    +.melogin.cn: system
+    +.falogin.cn: system
+    +.linksyssmartwifi.com: system
 proxy-providers:
   Subs:
     type: http
@@ -165,6 +191,25 @@ proxy-groups:
   proxies:
   - DIRECT
   - 节点
+  - 自动选择
+  - 故障转移
+  - 全部节点
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 韩国节点
+  - 新加坡节点
+  - 美国节点
+  - 英国节点
+  - 大陆节点
+  - 其他节点
+  - 个人节点
+- name: OneDrive
+  type: select
+  proxies:
+  - 微软服务
+  - 节点
+  - DIRECT
   - 自动选择
   - 故障转移
   - 全部节点
@@ -529,6 +574,24 @@ proxy-groups:
   - REJECT
   - DIRECT
   - 兜底
+- name: 隐私保护
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+  - 兜底
+- name: 防劫持
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+  - 兜底
+- name: HTTPDNS
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+  - 兜底
 rule-providers:
   private:
     type: http
@@ -571,6 +634,36 @@ rule-providers:
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/custom-ai.yaml
     path: ./ruleset/myrules-custom-ai.yaml
+    interval: 86400
+  httpdns:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/httpdns.yaml
+    path: ./ruleset/myrules-httpdns.yaml
+    interval: 86400
+  httpdns-ip:
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/httpdns-ip.yaml
+    path: ./ruleset/myrules-httpdns-ip.yaml
+    interval: 86400
+  hijack:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/hijack.yaml
+    path: ./ruleset/myrules-hijack.yaml
+    interval: 86400
+  privacy:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/privacy.yaml
+    path: ./ruleset/myrules-privacy.yaml
+    interval: 86400
+  privacy-extra:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/privacy-extra.yaml
+    path: ./ruleset/myrules-privacy-extra.yaml
     interval: 86400
   ads:
     type: http
@@ -674,6 +767,12 @@ rule-providers:
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/apple.yaml
     path: ./ruleset/myrules-apple.yaml
     interval: 86400
+  onedrive:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/onedrive.yaml
+    path: ./ruleset/myrules-onedrive.yaml
+    interval: 86400
   microsoft:
     type: http
     behavior: domain
@@ -718,6 +817,11 @@ rules:
 - RULE-SET,custom-direct,DIRECT
 - RULE-SET,custom-proxy,节点
 - RULE-SET,custom-ai,AI
+- RULE-SET,httpdns,HTTPDNS
+- RULE-SET,httpdns-ip,HTTPDNS,no-resolve
+- RULE-SET,hijack,防劫持
+- RULE-SET,privacy,隐私保护
+- RULE-SET,privacy-extra,隐私保护
 - RULE-SET,ads,广告过滤
 - RULE-SET,ai,AI
 - RULE-SET,github,GitHub
@@ -735,6 +839,7 @@ rules:
 - RULE-SET,google,Google
 - RULE-SET,china-media,国内媒体
 - RULE-SET,apple,苹果服务
+- RULE-SET,onedrive,OneDrive
 - RULE-SET,microsoft,微软服务
 - RULE-SET,media,影音
 - RULE-SET,chat,通讯

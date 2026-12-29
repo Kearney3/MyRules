@@ -94,6 +94,21 @@
     "sha256": "c3c577777aedf0948e0d3b737f771e4c34df8c242f66f75f819b718858ab5f8e",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/google.list"
   },
+  "hijack": {
+    "count": 25,
+    "sha256": "b66b64ca08e17ee4718abbe0bbfdd7a56f5afd9b39f3c9c01e9abe43aaaea0e5",
+    "source": "scripts/update.py"
+  },
+  "httpdns": {
+    "count": 25,
+    "sha256": "f3e5bbfae86c69280a9ba976f83016b5553967ba776749e8034e859c5ebfb100",
+    "source": "scripts/update.py"
+  },
+  "httpdns-ip": {
+    "count": 4,
+    "sha256": "6e0e573b48f6e7b0aeee46cce29c170fd0aad47b8a82f7478e17a4e7f97f2168",
+    "source": "scripts/update.py"
+  },
   "lan-ip": {
     "count": 9,
     "sha256": "1f684359a240b756cbeda9e3702bc0e2a968af88fc8bcffccc36ec5f22e6893c",
@@ -113,6 +128,21 @@
     "count": 24,
     "sha256": "125b0767cd787387d77bb0b42444418e96d23eedd2f941188c00bd613de4f720",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/netflix.list"
+  },
+  "onedrive": {
+    "count": 11,
+    "sha256": "d0f783b6bfe8cba974cf091125441421293f8942a5fccc9f5d951d3079694dd0",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/onedrive.list"
+  },
+  "privacy": {
+    "count": 557,
+    "sha256": "6598a2b1324773b1ea4e875c8792d47eb1aa56cbfb233b6e78335006f39593a4",
+    "source": "https://raw.githubusercontent.com/easylist/easylist/f53f5851b3c39213cc669faeffb2735745333f10/easyprivacy/easyprivacy_trackingservers_general.txt"
+  },
+  "privacy-extra": {
+    "count": 19,
+    "sha256": "a9e7bfcc0401a8cd8313be6b0eb99b27a8b6a229c774006ef4f85ca75dc1abd1",
+    "source": "scripts/update.py"
   },
   "private": {
     "count": 132,

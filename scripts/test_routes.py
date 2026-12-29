@@ -4,7 +4,8 @@ import yaml
 from profiles import profiles, ROUTES
 from update import ROOT
 
-samples = {'login.microsoftonline.com':'微软服务', 'www.apple.com':'苹果服务',
+samples = {'onedrive.live.com':'OneDrive','a.1drv.ms':'OneDrive','storage.live.com':'OneDrive',
+           'contoso.sharepoint.com':'微软服务','login.microsoftonline.com':'微软服务', 'www.apple.com':'苹果服务',
            'www.icloud.com':'苹果服务', 'www.bilibili.com':'Bilibili', 'v.qq.com':'国内媒体',
            'www.youtube.com':'YouTube', 'r1.googlevideo.com':'YouTube',
            'open.spotify.com':'Spotify', 'www.netflix.com':'Netflix', 't.me':'Telegram',
@@ -27,7 +28,9 @@ for body in [v for k,v in profiles().items() if k.endswith('.yaml')]:
     assert groups['节点']['proxies'][0] == '自动选择'
     assert groups['全部节点']['use'] == ['Subs']
 assert ('telegram-ip','Telegram') in ROUTES
-pending = samples.copy()
+pending = {**samples, 'dns.jd.com':'HTTPDNS', 'httpdns.music.163.com':'HTTPDNS',
+           '17gouwuba.com':'防劫持', 'www.google-analytics.com':'隐私保护',
+           'ads.youtube.com':'广告过滤'}
 for name, policy in ROUTES:
     if name.endswith('-ip') or name.startswith('custom-'):
         continue
@@ -50,7 +53,7 @@ for key, expected in [('regions', FILTERS), ('domestic', policy_groups(True)),
     assert actual == expected, key
 
 # Catch-all routing stays independent of the overseas group. Ads precede services.
-assert ROUTES[:8] == [('private', 'DIRECT'), ('lan-ip', 'DIRECT'), *CUSTOM, ('ads', '广告过滤')]
+assert ROUTES[:7] == [('private', 'DIRECT'), ('lan-ip', 'DIRECT'), *CUSTOM]
 for filename, body in profiles().items():
     first = '海外' if '/cn.' in filename else 'DIRECT'
     if filename.endswith('.conf'):
@@ -65,6 +68,6 @@ for filename, body in profiles().items():
         assert choices['广告过滤'] == ['REJECT', 'DIRECT', '兜底']
         assert choices['兜底'][0] == first and set(regions) <= set(choices['兜底'])
         assert cfg['rules'][-1] == 'MATCH,兜底'
-        assert cfg['rules'][7] == 'RULE-SET,ads,广告过滤'
+        assert cfg['rules'][12] == 'RULE-SET,ads,广告过滤'
         assert cfg['rule-providers']['ads']['behavior'] == 'domain'
 print('Ad filtering and final policy checks passed')

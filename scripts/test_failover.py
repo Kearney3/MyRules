@@ -55,6 +55,8 @@ for scene in ("cn", "abroad"):
         api, port = free(), free()
         cfg["external-controller"] = f"127.0.0.1:{api}"
         cfg["port"] = port
+        # Keep the mock CONNECT target independent of the host machine’s hosts file.
+        cfg["dns"]["use-system-hosts"] = False
         for k, p in cfg["rule-providers"].items():
             p["type"] = "file"
             p.pop("url")

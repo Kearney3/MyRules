@@ -11,7 +11,7 @@
 | Stash | [cn.yaml](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/stash/cn.yaml) | [abroad.yaml](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/stash/abroad.yaml) | 含 proxies 的 YAML |
 | Clash / Mihomo | [cn.yaml](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/clash/cn.yaml) | [abroad.yaml](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/clash/abroad.yaml) | 含 proxies 的 YAML，需支持 rule-providers 和 proxy-providers |
 
-**已有 Clash Verge Rev 订阅**可直接添加[脚本覆写](https://raw.githubusercontent.com/Kearney3/MyRules/main/scripts/override.js)。脚本保留原有节点和节点提供者，替换策略组、规则集和规则，切换为规则模式。境外使用时将顶部 scene 改成 `"abroad"`。如果 DNS、链式代理等引用了旧策略组名，请先调整引用。
+**已有 Clash Verge Rev 订阅**可直接添加[脚本覆写](https://raw.githubusercontent.com/Kearney3/MyRules/main/scripts/override.js)。脚本保留原有节点和节点提供者，替换策略组、规则集和规则，切换为规则模式。覆写同时启用场景 DNS，替换原上游、域名解析策略和 fallback，保留监听地址、增强模式与 fake-IP 过滤。原有内网专用 DNS 需合并到新策略中。境外使用时将顶部 scene 改成 `"abroad"`。如果 DNS、链式代理等引用了旧策略组名，请先调整引用。
 
 ## 服务分流与地区节点
 
@@ -23,6 +23,10 @@
 | 海外 | 节点 | 直连 | 海外域名 |
 | 兜底 | 跟随海外 | 直连 | 所有前序规则均未命中的请求 |
 | 广告过滤 | REJECT | REJECT | anti-AD 域名，可手动放行 |
+| 隐私保护 | REJECT | REJECT | EasyPrivacy 通用跟踪域名和补充统计域名 |
+| 防劫持 | REJECT | REJECT | 已列出的跳转、导流域名 |
+| HTTPDNS | REJECT | REJECT | 已知应用 HTTPDNS 域名与指定 IP |
+| OneDrive | 跟随微软服务 | 跟随微软服务 | 个人网盘、短链和文件存储域名，可单选地区 |
 | 微软服务 | 直连 | 直连 | Microsoft 365、OneDrive、Windows 等 |
 | 苹果服务 | 直连 | 直连 | Apple、iCloud、App Store 等 |
 | 国内媒体 | 跟随大陆 | 跟随大陆 | 爱奇艺、腾讯视频、优酷、芒果 TV、网易云音乐等 |
@@ -38,6 +42,27 @@
 | YouTube、Spotify、Netflix | 各自跟随影音 | 各自跟随影音 | 三组可分别指定地区 |
 | 通讯 | 跟随海外 | 跟随海外 | WhatsApp、Signal、Discord 等 |
 | Telegram | 跟随通讯 | 跟随通讯 | Telegram 域名及 IPv4、IPv6 网段 |
+
+### 两套 DNS
+
+| 场景 | 默认加密解析 | 按域名指定解析器 |
+|---|---|---|
+| 国内 | 阿里 223.5.5.5、腾讯 1.12.12.12 | 淘宝、京东、QQ、Bilibili 等走阿里，网易、小米和指定 Google 下载域名走腾讯 |
+| 境外 | Cloudflare 1.1.1.1、Google 8.8.8.8 | 不强制将大陆网站发往境内解析器，保留本地网络例外 |
+
+两套都使用 HTTPS DNS 地址，路由器管理域名及 lan、local、home.arpa 等本地域名使用系统 DNS。仅影响实际交由客户端解析的请求。代理出口自行解析的域名不受本地 DNS 策略保证。多个解析器由客户端调度，不保证严格按先后顺序回退。
+
+- Surge 和 Loon 使用各自的加密 DNS 与 Host 指定解析器，接管经过客户端的 53 端口 DNS 请求。常规 DNS 保留用于引导或客户端回退，不能承诺所有查询都加密。
+- Stash 与 Mihomo 使用 nameserver-policy，节点域名和默认解析器均配置为所在场景的 DoH。模板不打开 TUN，也不修改操作系统 DNS。已启用的系统 hosts、插件或浏览器自带 DoH 可能独立影响结果。
+- 企业 VPN、分域内网和酒店登录页可能依赖特定解析器，请为其本地域名单独设置系统 DNS。不要将内部域名提交到公开仓库。
+
+### 独立保护与 OneDrive
+
+个人规则之后依次匹配 HTTPDNS、防劫持、隐私保护、广告过滤。每组都可以单独在 REJECT、DIRECT 和「兜底」间选择。**放行会走选定的出口，后续规则不会再次匹配**。同一域名出现在多个列表时，排序靠前的组生效。
+
+- HTTPDNS 仅拦截列表内的应用解析端点。应用加载异常时可先将 HTTPDNS 改为 DIRECT。该开关不改变客户端 DoH、53 端口接管或其他保护组。
+- 防劫持针对已列出的导流域名，无法识别任意劫持行为。隐私保护只转换无条件的域名规则，未使用路径、脚本及第三方上下文过滤。两者均不要求安装证书。
+- OneDrive 在微软服务之前，覆盖 onedrive.live.com、1drv.ms、storage.live.com 等。Microsoft 登录和企业 SharePoint 域名仍归微软服务，避免将所有 Office 流量切到网盘出口。
 
 ### 选择出口
 
@@ -56,7 +81,7 @@
 
 **分别指定地区**。例如 GitHub 选「日本节点」，Netflix 选「美国节点」，Telegram 选「新加坡节点」。境外只想看国内视频时，将「国内媒体」切到「大陆节点」即可，其他大陆网站继续直连。同一地区的服务共享该组当前选中的节点。
 
-**匹配顺序**。私有域名和局域网优先，其次为[个人规则](custom/README.md)、广告过滤、AI、GitHub、独立影音平台和 Telegram，随后匹配测速、下载、游戏、Google、国内媒体、苹果及微软服务，再匹配通用影音、通讯、海外域名、大陆域名及大陆 IPv4，最后由「兜底」决定出口。GitHub 优先于微软，独立平台优先于通用影音和通讯。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走兜底。
+**匹配顺序**。私有域名和局域网优先，其次为[个人规则](custom/README.md)、HTTPDNS、防劫持、隐私保护、广告过滤、AI、GitHub、独立影音平台和 Telegram，随后匹配测速、下载、游戏、Google、国内媒体、苹果、OneDrive 及微软服务，再匹配通用影音、通讯、海外域名、大陆域名及大陆 IPv4，最后由「兜底」决定出口。GitHub 优先于微软，独立平台优先于通用影音和通讯。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走兜底。
 
 ### 个人规则
 
@@ -80,7 +105,9 @@ GitHub Actions 每天北京时间 08:17 计划运行，也可在 [Actions](https
 
 - [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) 的 release 分支提供 private、direct、proxy、cncidr 和 telegramcidr。转换后保留精确域名与后缀语义，IP 加入 no-resolve。[GPL-3.0](licenses/surge-rules.txt)
 - [privacy-protection-tools/anti-AD](https://github.com/privacy-protection-tools/anti-AD) 提供 anti-ad-surge.txt，转换为两种广告列表。[MIT](licenses/anti-AD.txt)
-- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo/geosite) 提供 GitHub、微软、苹果、YouTube、Spotify、Netflix、Telegram、Google、TikTok、Disney+、Bilibili、Speedtest 和游戏域名，每日转换精确域名及后缀规则。[GPL-3.0](licenses/meta-rules-dat.txt)
+- [The EasyList authors](https://easylist.to/) 的 [EasyPrivacy 通用跟踪列表](https://github.com/easylist/easylist/blob/master/easyprivacy/easyprivacy_trackingservers_general.txt) 每天按提交提取完整的双竖线域名规则并转换为后缀匹配。[授权说明](https://easylist.to/pages/licence.html) · [GPL-3.0](licenses/surge-rules.txt)
+- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo/geosite) 提供 OneDrive、GitHub、微软、苹果、YouTube、Spotify、Netflix、Telegram、Google、TikTok、Disney+、Bilibili、Speedtest 和游戏域名，每日转换精确域名及后缀规则。[GPL-3.0](licenses/meta-rules-dat.txt)
+- HTTPDNS 端点、防劫持及隐私补充列表参考 [BlockHttpDNS](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/BlockHttpDNS)、[Hijacking](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Hijacking) 和 anti-AD，由本仓库维护，未引入归档仓库作为日更依赖。
 - 下载服务、国内媒体、AI、通用影音、通讯域名及局域网地址由本仓库[手动维护](scripts/update.py)，每日重建。每个来源的原始内容 SHA-256、固定版本链接及生成条数见[清单](rules/manifest.json)。
 - 设计参考 [GFW 星标列表](https://github.com/stars/Kearney3/lists/gfw) 中的 [powerfullz/override-rules](https://github.com/powerfullz/override-rules) 和 [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules)。未将已归档的 blackmatrix7/ios_rule_script 作为更新依赖。
 
@@ -102,6 +129,7 @@ python scripts/update.py
 python scripts/check.py
 python scripts/test_routes.py
 python scripts/test_policies.py
+python scripts/test_dns.py
 node scripts/check-js.js
 ```
 

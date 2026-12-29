@@ -12,15 +12,35 @@ from profiles import CUSTOM, profiles
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [('Loyalsoldier/surge-rules', 'release'), ('privacy-protection-tools/anti-AD', 'master'),
-           ('MetaCubeX/meta-rules-dat', 'meta')]
-FILES = {'private': ('private.txt', 60), 'china': ('direct.txt', 60000),
+           ('MetaCubeX/meta-rules-dat', 'meta'), ('easylist/easylist', 'master')]
+FILES = {'privacy': ('easyprivacy/easyprivacy_trackingservers_general.txt', 300),
+         'private': ('private.txt', 60), 'china': ('direct.txt', 60000),
          'global': ('proxy.txt', 15000), 'china-ip': ('cncidr.txt', 3000),
          'telegram-ip': ('telegramcidr.txt', 8), 'ads': ('anti-ad-surge.txt', 60000)}
-GEOSITES = {'github': 30, 'microsoft': 400, 'apple': 900, 'youtube': 90,
+GEOSITES = {'onedrive': 7, 'github': 30, 'microsoft': 400, 'apple': 900, 'youtube': 90,
             'spotify': 14, 'netflix': 14, 'telegram': 10, 'google': 450,
             'tiktok': 20, 'disney': 100, 'bilibili': 25, 'speedtest': 10, 'category-games': 600}
 FILES.update({k: (f'geo/geosite/{k}.list', minimum) for k, minimum in GEOSITES.items()})
 LOCAL = {
+    'privacy-extra': ('google-analytics.com analytics.google.com app-measurement.com '
+                      'analytics.facebook.com analytics.tiktok.com api.mixpanel.com '
+                      'api-js.mixpanel.com api.segment.io cdn.segment.com stats.g.doubleclick.net '
+                      'hm.baidu.com hmma.baidu.com cnzz.com w.cnzz.com log.umeng.com '
+                      'alog.umeng.com ulogs.umeng.com tracking.miui.com data.mistat.xiaomi.com'),
+    'hijack': ('17gouwuba.com 186078.com 189zj.cn 285680.com 4009997658.com 4336wang.cn '
+               '51chumoping.com 51mld.cn 51mypc.cn 58mingri.cn 58mingtian.cn 6d63d3.com '
+               '91veg.com 9s6q.cn gouwubang.com cishantao.com ishop789.com pinzhitmall.com '
+               'qutaobi.com taoggou.com tcxshop.com tt114.net urlaw.cn urlet.cn yitaopt.com'),
+    'httpdns': ('httpdns-api.aliyuncs.com httpdns-sc.aliyuncs.com httpdns.alicdn.com '
+                'httpdns.bilivideo.com httpdns.c.cdnhwc2.com httpdns.meituan.com '
+                'httpdns.music.163.com httpdns.n.netease.com httpdns-sdk.n.netease.com '
+                'music.httpdns.c.163.com lofter.httpdns.c.163.com httpdns.volcengineapi.com '
+                'httpdns.push.oppomobile.com httpdns.ocloud.oppomobile.com httpdns.browser.miui.com '
+                'httpdns.baidu.com httpdns.baidubce.com httpsdns.baidu.com httpdns.pro '
+                'httpdns.bcelive.com dns.jd.com dns.weibo.cn dns.weixin.qq.com '
+                'dns.weixin.qq.com.cn aedns.weixin.qq.com'),
+    'httpdns-ip': '119.29.29.98/32 119.29.29.99/32 203.107.1.1/32 203.107.1.33/32',
+
     'download': ('download.microsoft.com windowsupdate.com windowsupdate.microsoft.com '
                  'delivery.mp.microsoft.com dl.delivery.mp.microsoft.com download.windowsupdate.com '
                  'swcdn.apple.com swdownload.apple.com updates.cdn-apple.com mesu.apple.com '
@@ -70,6 +90,12 @@ def parse(name, raw):
                 raise ValueError(line)
             item = str(net)
         else:
+            if name == 'privacy':
+                # Only unconditional domain anchors. Do not broaden path or third-party filters.
+                match = re.fullmatch(r'\|\|([a-zA-Z0-9_-]+(?:\.[a-zA-Z0-9_-]+)+)\^', line)
+                if not match:
+                    continue
+                line = '.' + match[1]
             if name in GEOSITES:
                 line = line.removeprefix('+') if line.startswith('+.') else line
             if name == 'ads':
@@ -118,7 +144,7 @@ def build():
         refs = list(pool.map(revision, SOURCES))
         urls = {}
         for name, (filename, _) in FILES.items():
-            i = 2 if name in GEOSITES else int(name == 'ads')
+            i = 2 if name in GEOSITES else {'ads': 1, 'privacy': 3}.get(name, 0)
             urls[name] = f'https://raw.githubusercontent.com/{SOURCES[i][0]}/{refs[i]}/{filename}'
         data = dict(zip(urls, pool.map(fetch, urls.values())))
     for name, words in LOCAL.items():
