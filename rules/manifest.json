@@ -248,24 +248,24 @@
     }
   },
   "china": {
-    "base_count": 108094,
-    "count": 110387,
+    "base_count": 108549,
+    "count": 110847,
     "firefly": {
       "Domestic.list": {
-        "added": 2293,
+        "added": 2298,
         "count": 14258,
         "sha256": "88aeed757c590c9c137d16c2f84979c5b57c7c51b9ffdd5f44ce7efa3ef3d886",
         "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic.list"
       }
     },
-    "merged_sha256": "6539fc4e0ccecbec484433c34f315a092f8a3e2424649c699b8ed48ac4e46054",
-    "sha256": "a05b1ebf76207dfa44e404c254609fffcca59ca2c1f274739c32230b774f5c2c",
-    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/direct.txt"
+    "merged_sha256": "1b102b17896928b8f6b5ceb56f12a26ea20b75259b8f54ead1e79d6d056fc838",
+    "sha256": "0d08556052d3672a81a5531cf3d9649f7a8e4bf799597a3cca2a86fdcec9ee3b",
+    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/2c17be6d9e0182fb6da11ca946249f2e06fa6443/direct.txt"
   },
   "china-ip": {
     "count": 5404,
     "sha256": "8c272e3b98f142ef246d854aa08a2e8746ababb08b291cce5cee601ba0335511",
-    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/cncidr.txt"
+    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/2c17be6d9e0182fb6da11ca946249f2e06fa6443/cncidr.txt"
   },
   "china-media": {
     "base_count": 146,
@@ -565,8 +565,8 @@
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/github.list"
   },
   "global": {
-    "base_count": 26944,
-    "count": 27203,
+    "base_count": 27050,
+    "count": 27309,
     "firefly": {
       "Developer.list": {
         "added": 230,
@@ -797,9 +797,9 @@
         "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Zoho.list"
       }
     },
-    "merged_sha256": "13abeb90bcc2615b52b651329ca342f18749a6b1de76b8fd62585515f51b96b4",
-    "sha256": "5b01f2a7444d003e87621c72985f2769d12d1dc88170482abb07cacf0d217c99",
-    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/proxy.txt"
+    "merged_sha256": "6800556178652487b17b2412870a91d4c2214b24828764b20bdffd371eeadd17",
+    "sha256": "4ae50b96afa13a91f75f92eb2e17a2979ac73b84fd847f07f79a456ce5ee302b",
+    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/2c17be6d9e0182fb6da11ca946249f2e06fa6443/proxy.txt"
   },
   "google": {
     "base_count": 983,
@@ -1199,7 +1199,7 @@
   "privacy": {
     "count": 557,
     "sha256": "6598a2b1324773b1ea4e875c8792d47eb1aa56cbfb233b6e78335006f39593a4",
-    "source": "https://raw.githubusercontent.com/easylist/easylist/27d6279886f2e6f69200c8f37f04a15bbde47adf/easyprivacy/easyprivacy_trackingservers_general.txt"
+    "source": "https://raw.githubusercontent.com/easylist/easylist/4141d284351f707f286d0e70a3e8a2cc19dafb53/easyprivacy/easyprivacy_trackingservers_general.txt"
   },
   "privacy-extra": {
     "count": 19,
@@ -1209,7 +1209,7 @@
   "private": {
     "count": 132,
     "sha256": "d2028cded1294f9851d04263e111df9e94c4b2d262d855e778a8cf77f552392c",
-    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/private.txt"
+    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/2c17be6d9e0182fb6da11ca946249f2e06fa6443/private.txt"
   },
   "speedtest": {
     "base_count": 20,
@@ -1259,7 +1259,7 @@
   "telegram-ip": {
     "count": 12,
     "sha256": "0d7d5252552d4dfd75c5b76bab4bfdb3313c1946611e22039d06008c7ef3c678",
-    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/telegramcidr.txt"
+    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/2c17be6d9e0182fb6da11ca946249f2e06fa6443/telegramcidr.txt"
   },
   "tiktok": {
     "base_count": 40,
