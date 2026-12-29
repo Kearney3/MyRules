@@ -55,7 +55,7 @@
 | 精简版策略组 | 合并内容 |
 |---|---|
 | 🎬 国外影音 | YouTube、Spotify、Netflix、TikTok、Disney+、HBO、Prime Video 等 |
-| 📺 国内影音 | Bilibili 与其他国内影音 |
+| 📺 国内影音 | Bilibili、网易云音乐与其他国内影音 |
 | 💬 即时通信 | Telegram 域名和 IP，以及 WhatsApp、Signal、Discord |
 | 🌐 国外服务 | Google、游戏服务与其他海外流量 |
 | 📥 下载测速 | Speedtest 与下载服务，默认直连 |
@@ -125,6 +125,8 @@ GitHub、AI、OneDrive、微软服务、苹果服务、漏网之鱼和四项保�
 
 自动选择和故障转移使用同一个连通性测试地址 `https://www.gstatic.com/generate_204`。测试结果不能保证具体平台解锁，也不会迁移已建立的连接。名称只用于地区筛选，未匹配的线路归入其他节点。请勿选择没有可用线路的组。Clash 覆写仅有内联节点时会隐藏空地区组。
 
+**网易云音乐**在精简版和完整版都使用「📺 国内影音」，默认跟随「🇨🇳 中国大陆」。境外使用时可将国内影音切到大陆节点，网易邮箱仍沿用中国大陆策略。首次升级请保留本地节点并更新整份配置或覆写脚本。只刷新旧规则集能收到新增域名，但不会添加独立的 IP 规则引用。
+
 **分别指定地区**。例如 GitHub 选「日本节点」，国外影音选「美国节点」，即时通信选「新加坡节点」。若只希望 Netflix 或 Telegram 使用指定地区，请使用完整版。境外只想看国内视频时，将「国内影音」切到「大陆节点」即可，其他大陆网站继续直连。同一地区的服务共享该组当前选中的节点。
 
 **匹配顺序**。私有域名和局域网优先，其次为[个人规则](custom/README.md)、HTTPDNS、防劫持、隐私保护、广告过滤、AI、GitHub、独立影音平台和 Telegram，随后匹配测速、下载、游戏、Google、国内影音、苹果、OneDrive 及微软服务，再匹配国外影音、即时通信、海外域名、大陆域名及大陆 IPv4，最后由「🐟 漏网之鱼」决定出口。GitHub 优先于微软，独立平台优先于国外影音和即时通信。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走漏网之鱼。
@@ -155,7 +157,8 @@ GitHub Actions 每 6 小时检查一次上游（北京时间 02:17、08:17、14:
 - [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo/geosite) 提供 OneDrive、GitHub、微软、苹果、YouTube、Spotify、Netflix、Telegram、Google、TikTok、Disney+、Bilibili、Speedtest 和游戏域名，自动转换精确域名及后缀规则。[GPL-3.0](licenses/meta-rules-dat.txt)
 - HTTPDNS 端点、防劫持及隐私补充列表参考 [BlockHttpDNS](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/BlockHttpDNS)、[Hijacking](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Hijacking) 和 anti-AD，由本仓库维护，未引入归档仓库作为日更依赖。
 - AI、即时通信、国内影音和国外影音由多个 MetaCubeX 列表合并去重，每次从固定快照重建，上游删除的条目也会同步消失，其他来源仍收录的条目除外。各子列表独立校验。国内影音和 AI 另有本地补充，下载服务、局域网仍由本仓库[手动维护](scripts/update.py)。[清单](rules/manifest.json)记录各来源的固定版本、SHA-256 和条数。
-- 分场景配置及分类设计另参考 [Johnshall/Shadowrocket-ADBlock-Rules-Forever](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever) 与 [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules)，没有增加这两个上游的运行依赖。
+- [LM-Firefly/Rules 的网易云音乐列表](https://github.com/LM-Firefly/Rules/blob/master/Domestic-Services/NeteaseMusic.list) 随定时任务同步。精确域名与后缀合入 [china-media](rules/list/china-media.list)，IP 单独生成 [netease-music-ip](rules/list/netease-music-ip.list)，使用 no-resolve。两者来自同一提交，均排在广告过滤和 HTTPDNS 之后。为减少误分流，排除共享后缀 `163yun.com`、`hz.netease.com`、`mam.netease.com`、`yun-app.net`，不转换 User-Agent 规则。若上游新增超过两个地址的 IP 网段，暂停发布并等待核查。
+- 分场景配置及分类设计另参考 [Johnshall/Shadowrocket-ADBlock-Rules-Forever](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever)。
 - 设计参考 [GFW 星标列表](https://github.com/stars/Kearney3/lists/gfw) 中的 [powerfullz/override-rules](https://github.com/powerfullz/override-rules) 和 [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules)。未将已归档的 blackmatrix7/ios_rule_script 作为更新依赖。
 
 ### 本地使用

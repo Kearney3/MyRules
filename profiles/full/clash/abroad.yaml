@@ -748,6 +748,12 @@ rule-providers:
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/china-media.yaml
     path: ./ruleset/myrules-china-media.yaml
     interval: 21600
+  netease-music-ip:
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/netease-music-ip.yaml
+    path: ./ruleset/myrules-netease-music-ip.yaml
+    interval: 21600
   apple:
     type: http
     behavior: domain
@@ -825,6 +831,7 @@ rules:
 - RULE-SET,category-games,🎮 游戏服务
 - RULE-SET,google,🔎 Google
 - RULE-SET,china-media,📺 国内影音
+- RULE-SET,netease-music-ip,📺 国内影音,no-resolve
 - RULE-SET,apple,🍎 苹果服务
 - RULE-SET,onedrive,☁️ OneDrive
 - RULE-SET,microsoft,🪟 微软服务

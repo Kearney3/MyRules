@@ -22,7 +22,10 @@ regions = {'香港节点':'HK 01', '台湾节点':'台北 2', '日本节点':'�
 for filename, body in profiles().items():
     if not filename.endswith('.yaml'):
         continue
-    groups = {g['name']:g for g in yaml.safe_load(body)['proxy-groups']}
+    doc = yaml.safe_load(body)
+    assert doc['rule-providers']['netease-music-ip']['behavior'] == 'ipcidr'
+    assert 'RULE-SET,netease-music-ip,国内媒体,no-resolve' in doc['rules']
+    groups = {g['name']:g for g in doc['proxy-groups']}
     for service in set(samples.values()):
         if '/full/' not in filename:
             service = MERGE.get(service, service)
@@ -35,7 +38,11 @@ for filename, body in profiles().items():
     assert groups['节点']['proxies'][0] == '自动选择'
     assert groups['全部节点']['include-all'] is True
 assert ('telegram-ip','Telegram') in ROUTES
-pending = {**samples, 'dns.jd.com':'HTTPDNS', 'httpdns.music.163.com':'HTTPDNS',
+pending = {**samples, 'api.iplay.163.com':'国内媒体', 'music.163.com.163jiasu.com':'国内媒体',
+           'netease.ugcvideoss.ourdvs.com':'国内媒体', 'interface3.music.163.com':'国内媒体',
+           'music.163.com':'国内媒体', 'm801.music.126.net':'国内媒体',
+           'mail.163.com':'大陆', 'mail.126.com':'大陆', 'www.163yun.com':'大陆',
+           'ads.music.126.net':'广告过滤', 'dns.jd.com':'HTTPDNS', 'httpdns.music.163.com':'HTTPDNS',
            '17gouwuba.com':'防劫持', 'www.google-analytics.com':'隐私保护',
            'ads.youtube.com':'广告过滤'}
 for name, policy in ROUTES:
@@ -48,6 +55,8 @@ for name, policy in ROUTES:
             assert policy == expected, (host, policy, expected)
             del pending[host]
 assert not pending, pending
+assert ('netease-music-ip', '国内媒体') in ROUTES
+assert ROUTES.index(('netease-music-ip','国内媒体')) < ROUTES.index(('china-ip','大陆'))
 print('Service and region checks passed')
 
 # The standalone override must carry the same choices as the four templates.

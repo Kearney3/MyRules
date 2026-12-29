@@ -88,8 +88,8 @@
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/cncidr.txt"
   },
   "china-media": {
-    "count": 139,
-    "sha256": "5e3d9cc64c67619b5cb9ba263c8e77528c68a53d0b9b653c04cc0b64d218eaba",
+    "count": 146,
+    "sha256": "26824cefe0adf5b60f1708f97461232e95f60640a38752eee38a75a8a3f124f6",
     "sources": {
       "bilibili": {
         "count": 53,
@@ -110,6 +110,11 @@
         "count": 20,
         "sha256": "8415e4d5ee11b5c96d4477c70769a86afd08ae3324efcd64e7b4d58dba2814a9",
         "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/iqiyi.list"
+      },
+      "netease-music": {
+        "count": 9,
+        "sha256": "3ccc8169de9a59591ed9d77c79f1f4552b5f0f5e467b0f0c4b3092f69b55908c",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/NeteaseMusic.list"
       },
       "youku": {
         "count": 31,
@@ -240,6 +245,11 @@
     "sha256": "0c8778eff6cea2a7997bba0d27bcf327aaeecfb745644ec5a5d55746ff2f006f",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/microsoft.list"
   },
+  "netease-music-ip": {
+    "count": 30,
+    "sha256": "3ccc8169de9a59591ed9d77c79f1f4552b5f0f5e467b0f0c4b3092f69b55908c",
+    "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/NeteaseMusic.list"
+  },
   "netflix": {
     "count": 24,
     "sha256": "125b0767cd787387d77bb0b42444418e96d23eedd2f941188c00bd613de4f720",
@@ -253,7 +263,7 @@
   "privacy": {
     "count": 557,
     "sha256": "6598a2b1324773b1ea4e875c8792d47eb1aa56cbfb233b6e78335006f39593a4",
-    "source": "https://raw.githubusercontent.com/easylist/easylist/a999e1ae906e5308f960f824285ffa9ea3ab1d6e/easyprivacy/easyprivacy_trackingservers_general.txt"
+    "source": "https://raw.githubusercontent.com/easylist/easylist/5edc42cd322287ca50088999a0beba4ab10712da/easyprivacy/easyprivacy_trackingservers_general.txt"
   },
   "privacy-extra": {
     "count": 19,

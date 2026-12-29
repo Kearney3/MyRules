@@ -12,8 +12,11 @@ from profiles import CUSTOM, profiles
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [('Loyalsoldier/surge-rules', 'release'), ('privacy-protection-tools/anti-AD', 'master'),
-           ('MetaCubeX/meta-rules-dat', 'meta'), ('easylist/easylist', 'master')]
-FILES = {'privacy': ('easyprivacy/easyprivacy_trackingservers_general.txt', 300),
+           ('MetaCubeX/meta-rules-dat', 'meta'), ('easylist/easylist', 'master'),
+           ('LM-Firefly/Rules', 'master')]
+MUSIC_FILE = 'Domestic-Services/NeteaseMusic.list'
+FILES = {'netease-music': (MUSIC_FILE, 7), 'netease-music-ip': (MUSIC_FILE, 20),
+         'privacy': ('easyprivacy/easyprivacy_trackingservers_general.txt', 300),
          'private': ('private.txt', 60), 'china': ('direct.txt', 60000),
          'global': ('proxy.txt', 15000), 'china-ip': ('cncidr.txt', 3000),
          'telegram-ip': ('telegramcidr.txt', 8), 'ads': ('anti-ad-surge.txt', 60000)}
@@ -24,7 +27,7 @@ GEOSITES = {'onedrive': 7, 'github': 30, 'microsoft': 400, 'apple': 900, 'youtub
 BUNDLES = {
     'ai': ('openai', 'anthropic', 'google-gemini', 'perplexity', 'xai'),
     'chat': ('telegram', 'whatsapp', 'signal', 'discord'),
-    'china-media': ('bilibili', 'iqiyi', 'youku', 'douyu', 'huya'),
+    'china-media': ('bilibili', 'iqiyi', 'youku', 'douyu', 'huya', 'netease-music'),
     'media': ('youtube', 'netflix', 'spotify', 'disney', 'tiktok', 'hulu', 'hbo', 'primevideo'),
 }
 COMPONENTS = {'openai': 15, 'anthropic': 10, 'google-gemini': 25, 'perplexity': 2, 'xai': 2,
@@ -32,6 +35,8 @@ COMPONENTS = {'openai': 15, 'anthropic': 10, 'google-gemini': 25, 'perplexity': 
               'douyu': 3, 'huya': 1, 'hulu': 20, 'hbo': 30, 'primevideo': 10}
 GEOSITES.update(COMPONENTS)
 FILES.update({k: (f'geo/geosite/{k}.list', minimum) for k, minimum in GEOSITES.items()})
+# Only the domain half is merged. IP providers need their own behavior and no-resolve.
+BUNDLE_ONLY = set(COMPONENTS) | {'netease-music'}
 LOCAL = {
     'privacy-extra': ('google-analytics.com analytics.google.com app-measurement.com '
                       'analytics.facebook.com analytics.tiktok.com api.mixpanel.com '
@@ -60,7 +65,7 @@ LOCAL = {
                  'archive.ubuntu.com deb.debian.org mirrors.tuna.tsinghua.edu.cn mirrors.ustc.edu.cn '
                  'mirrors.aliyun.com mirrors.cloud.tencent.com'),
     'china-media': ('b22.top v.qq.com video.qq.com v.smtcdns.com video.gtimg.com vv.video.qq.com '
-                    'wetv.vip mgtv.com hunantv.com hitv.com music.163.com music.126.net y.qq.com '
+                    'wetv.vip mgtv.com hunantv.com hitv.com y.qq.com '
                     'music.qq.com qqmusic.qq.com kugou.com kuwo.cn ximalaya.com huyacdn.com '
                     'cctv.com cntv.cn yangshipin.cn cctvpic.com tv.sohu.com pptv.com le.com'),
     'ai': 'generativelanguage.googleapis.com',
@@ -81,6 +86,33 @@ def revision(source):
     if not re.fullmatch('[0-9a-f]{40}(?:[0-9a-f]{24})?', sha):
         raise ValueError(repo)
     return sha
+
+
+def music_parts(raw):
+    """Split LM-Firefly's mixed list without making shared NetEase services media."""
+    domains, networks = [], []
+    for row in raw.lstrip('\ufeff').splitlines():
+        row = row.strip()
+        if not row or row.startswith(('#', 'USER-AGENT,')):
+            continue
+        kind, value = row.split(',', 1)
+        if kind in ('DOMAIN', 'DOMAIN-SUFFIX'):
+            value = value.lower()
+            if not re.fullmatch(r'[a-z0-9_-]+(?:\.[a-z0-9_-]+)+', value):
+                raise ValueError(row)
+            if value in {'163yun.com', 'hz.netease.com', 'mam.netease.com', 'yun-app.net'}:
+                continue
+            if value in {'163.com', '126.com', '126.net', 'netease.com', 'ourdvs.com', '163jiasu.com'}:
+                raise ValueError(row)
+            domains.append(('.' if kind == 'DOMAIN-SUFFIX' else '') + value)
+        elif kind in ('IP-CIDR', 'IP-CIDR6'):
+            net = ipaddress.ip_network(value.removesuffix(',no-resolve'))
+            if not net.is_global or net.is_multicast or net.num_addresses > 2:
+                raise ValueError(row)
+            networks.append(f'{kind},{net}')
+        else:
+            raise ValueError(row)
+    return {'netease-music': '\n'.join(domains), 'netease-music-ip': '\n'.join(networks)}
 
 
 def parse(name, raw):
@@ -149,9 +181,14 @@ def build():
         refs = list(pool.map(revision, SOURCES))
         urls = {}
         for name, (filename, _) in FILES.items():
-            i = 2 if name in GEOSITES else {'ads': 1, 'privacy': 3}.get(name, 0)
+            i = 2 if name in GEOSITES else {'ads': 1, 'privacy': 3, 'netease-music': 4,
+                                             'netease-music-ip': 4}.get(name, 0)
             urls[name] = f'https://raw.githubusercontent.com/{SOURCES[i][0]}/{refs[i]}/{filename}'
-        data = dict(zip(urls, pool.map(fetch, urls.values())))
+        # Both NetEase outputs must use exactly the same bytes and provenance.
+        unique = list(dict.fromkeys(urls.values()))
+        snapshots = dict(zip(unique, pool.map(fetch, unique)))
+        data = {name: snapshots[url] for name, url in urls.items()}
+    music = music_parts(data['netease-music']) if 'netease-music' in data else {}
     for name, words in LOCAL.items():
         data[name] = '\n'.join(('' if name.endswith('-ip') else '.') + w for w in words.split())
     data.update(custom_data(ROOT / 'custom'))
@@ -159,7 +196,7 @@ def build():
     meta = {}
     parsed = {}
     for name, raw in data.items():
-        rules = parsed[name] = parse(name, raw)
+        rules = parsed[name] = parse(name, music.get(name, raw))
         if name in FILES:
             guard(name, len(rules), old.get(name, {}).get('count'))
     for name, parts in BUNDLES.items():
@@ -167,7 +204,7 @@ def build():
         for part in parts:
             rules.update(parsed[part])
     for name, rules in parsed.items():
-        if name in COMPONENTS:
+        if name in BUNDLE_ONLY:
             continue
         raw = data.get(name, '')
         meta[name] = dict(source=urls.get(name, f'custom/{name[7:]}.list' if name.startswith('custom-') else 'scripts/update.py'), count=len(rules),

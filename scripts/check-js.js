@@ -64,7 +64,9 @@ for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
       assert.ok(cfg.rules.includes("RULE-SET,telegram-ip,通讯,no-resolve"));
       assert.ok(cfg.rules.includes("RULE-SET,youtube,影音"));
     }
-    assert.equal(cfg.rules.length, 37);
+    assert.equal(cfg.rules.length, 38);
+    assert.ok(cfg.rules.includes("RULE-SET,netease-music-ip,国内媒体,no-resolve"));
+    assert.equal(cfg["rule-providers"]["netease-music-ip"].behavior, "ipcidr");
     assert.equal(cfg.rules.at(-1), "MATCH,兜底");
     assert.ok(cfg.rules.indexOf("RULE-SET,github,GitHub") < cfg.rules.indexOf("RULE-SET,microsoft,微软服务"));
     if (input.proxies) {
