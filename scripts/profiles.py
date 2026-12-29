@@ -41,31 +41,17 @@ EXITS = ['自动选择', '故障转移', '全部节点', *FILTERS]
 
 
 # Stable keys also identify icons. Insertion order controls the client menu only.
-LABELS = {
-    '节点': '🚀 节点选择', '大陆': '🇨🇳 中国大陆', '海外': '🌐 国外服务',
-    'AI': '🤖 AI 服务', 'GitHub': '🐙 GitHub', 'Google': '🔎 Google',
-    '苹果服务': '🍎 苹果服务', '微软服务': '🪟 微软服务', 'OneDrive': '☁️ OneDrive',
-    '国内媒体': '📺 国内影音', 'Bilibili': '📹 Bilibili', '影音': '🎬 国外影音',
-    'YouTube': '▶️ YouTube', 'Netflix': '🍿 Netflix', 'Spotify': '🎵 Spotify',
-    'Disney+': '🏰 Disney+', 'TikTok': '🎶 TikTok', '通讯': '💬 即时通信',
-    'Telegram': '✈️ Telegram', '游戏服务': '🎮 游戏服务', '下载测速': '📥 下载测速',
-    '下载服务': '📥 下载服务', 'Speedtest': '⏱️ Speedtest',
-    '广告过滤': '🚫 广告过滤', '隐私保护': '🛡️ 隐私保护', '防劫持': '🔒 防劫持',
-    'HTTPDNS': '🧭 HTTPDNS', '兜底': '🐟 漏网之鱼',
-    '香港节点': '🇭🇰 香港节点', '台湾节点': '🇨🇳 台湾节点',
-    '日本节点': '🇯🇵 日本节点', '韩国节点': '🇰🇷 韩国节点', '新加坡节点': '🇸🇬 新加坡节点',
-    '美国节点': '🇺🇸 美国节点', '英国节点': '🇬🇧 英国节点', '大陆节点': '🇨🇳 大陆节点',
-    '其他节点': '🌍 其他节点', '全部节点': '🗂️ 全部节点', '自动选择': '⚡ 自动选择',
-    '故障转移': '🔁 故障转移',
-}
+ICON_DIR = Path(__file__).resolve().parents[1] / 'icons'
+LABELS = json.loads((ICON_DIR / 'labels.json').read_text())
 
 
 def label(name):
     return name if name in ('DIRECT', 'REJECT') else LABELS[name]
 
 
-ICON_SET = Path(__file__).resolve().parents[1] / 'icons/MyRules.json'
-ICONS = {item['name']: item['url'] for item in json.loads(ICON_SET.read_text())['icons']}
+ICON_KEYS = {display: key for key, display in LABELS.items()}
+ICONS = {ICON_KEYS.get(item['name'], item['name']): item['url']
+         for item in json.loads((ICON_DIR / 'MyRules.json').read_text())['icons']}
 MERGE = {**dict.fromkeys(('YouTube', 'Netflix', 'Spotify', 'TikTok', 'Disney+'), '影音'),
          'Telegram': '通讯', 'Bilibili': '国内媒体', 'Google': '海外', '游戏服务': '海外',
          'Speedtest': '下载测速', '下载服务': '下载测速'}

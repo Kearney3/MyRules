@@ -25,7 +25,7 @@
 
 [图标集订阅](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/MyRules.json) · [图标预览与来源](icons/README.md)
 
-两版已为所有组配置图标，无需另行安装。Surge 按常用、服务、防护、最终分流、地区、节点切换分类。图标由本仓库提供，加载失败不影响分流。
+图标集前 40 项与两版策略组的名称、Emoji 和顺序一致。两版已为所有组配置图标，无需另行安装。Surge 按常用、服务、防护、最终分流、地区、节点切换分类。图标由本仓库提供，加载失败不影响分流。
 
 ### 添加节点
 
@@ -36,7 +36,7 @@
 
 ### Surge 图标排查
 
-导入图标集和给策略组指定图标是两个步骤。新版已在每个组写入 `icon-url`。若旧版只刷新了远程规则，策略定义不会跟着更新。先核对当前配置是否包含 `icon-url=`，再检查 [PNG 测试地址](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/nodes.png) 是否可访问。请在策略选择界面核对显示。托管配置使用更新功能，本地副本请保留原节点后重新导入。
+导入图标集和给策略组指定图标是两个步骤。新版已在每个组写入 `icon-url`。若旧版只刷新了远程规则，策略定义不会跟着更新。先核对当前配置是否包含 `icon-url=`，再检查 [PNG 测试地址](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/rocket.png) 是否可访问。若「🐟 漏网之鱼」仍显示救生圈，请更新整份配置并确认图标地址以 `/fish.png` 结尾。托管配置使用更新功能，本地副本请保留原节点后重新导入。
 
 **已有 Clash Verge Rev 订阅**可直接添加[脚本覆写](https://raw.githubusercontent.com/Kearney3/MyRules/main/scripts/override.js)。脚本保留原有节点和节点提供者，替换策略组、规则集和规则，切换为规则模式。覆写同时启用场景 DNS，替换原上游、域名解析策略和 fallback，保留监听地址、增强模式与 fake-IP 过滤。原有内网专用 DNS 需合并到新策略中。境外使用时将顶部 scene 改成 `"abroad"`，使用完整版时将 full 改成 `true`。如果 DNS、链式代理等引用了旧策略组名，请先调整引用。
 

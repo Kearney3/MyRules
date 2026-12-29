@@ -3,164 +3,164 @@
   "description": "MyRules · 策略与地区",
   "icons": [
     {
-      "name": "节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/nodes.png"
+      "name": "🚀 节点选择",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/rocket.png"
     },
     {
-      "name": "自动选择",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/auto.png"
+      "name": "🇨🇳 中国大陆",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/china.png"
     },
     {
-      "name": "故障转移",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fallback.png"
-    },
-    {
-      "name": "全部节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/manual.png"
-    },
-    {
-      "name": "大陆",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/mainland.png"
-    },
-    {
-      "name": "海外",
+      "name": "🌐 国外服务",
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/world.png"
     },
     {
-      "name": "兜底",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/final.png"
+      "name": "🤖 AI 服务",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/robot.png"
     },
     {
-      "name": "香港节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/hk.png"
-    },
-    {
-      "name": "台湾节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/cn.png"
-    },
-    {
-      "name": "日本节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/jp.png"
-    },
-    {
-      "name": "韩国节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/kr.png"
-    },
-    {
-      "name": "新加坡节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/sg.png"
-    },
-    {
-      "name": "美国节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/us.png"
-    },
-    {
-      "name": "英国节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/gb.png"
-    },
-    {
-      "name": "大陆节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/cn.png"
-    },
-    {
-      "name": "其他节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/others.png"
-    },
-    {
-      "name": "广告过滤",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ads.png"
-    },
-    {
-      "name": "隐私保护",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/privacy.png"
-    },
-    {
-      "name": "防劫持",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/hijack.png"
-    },
-    {
-      "name": "HTTPDNS",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/httpdns.png"
-    },
-    {
-      "name": "AI",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ai.png"
-    },
-    {
-      "name": "GitHub",
+      "name": "🐙 GitHub",
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/github.png"
     },
     {
-      "name": "微软服务",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/microsoft.png"
-    },
-    {
-      "name": "OneDrive",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/onedrive.png"
-    },
-    {
-      "name": "苹果服务",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/apple.png"
-    },
-    {
-      "name": "国内媒体",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/china-media.png"
-    },
-    {
-      "name": "影音",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/media.png"
-    },
-    {
-      "name": "通讯",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/chat.png"
-    },
-    {
-      "name": "下载测速",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/transfer.png"
-    },
-    {
-      "name": "Google",
+      "name": "🔎 Google",
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/google.png"
     },
     {
-      "name": "Telegram",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/telegram.png"
+      "name": "🍎 苹果服务",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/apple.png"
     },
     {
-      "name": "YouTube",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/youtube.png"
+      "name": "🪟 微软服务",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/microsoft.png"
     },
     {
-      "name": "Spotify",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/spotify.png"
+      "name": "☁️ OneDrive",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/onedrive.png"
     },
     {
-      "name": "Netflix",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/netflix.png"
+      "name": "📺 国内影音",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/china-media.png"
     },
     {
-      "name": "TikTok",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/tiktok.png"
-    },
-    {
-      "name": "Disney+",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/disney.png"
-    },
-    {
-      "name": "Bilibili",
+      "name": "📹 Bilibili",
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/bilibili.png"
     },
     {
-      "name": "Speedtest",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/speedtest.png"
+      "name": "🎬 国外影音",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/media.png"
     },
     {
-      "name": "下载服务",
+      "name": "▶️ YouTube",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/youtube.png"
+    },
+    {
+      "name": "🍿 Netflix",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/netflix.png"
+    },
+    {
+      "name": "🎵 Spotify",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/spotify.png"
+    },
+    {
+      "name": "🏰 Disney+",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/disney.png"
+    },
+    {
+      "name": "🎶 TikTok",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/tiktok.png"
+    },
+    {
+      "name": "💬 即时通信",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/chat.png"
+    },
+    {
+      "name": "✈️ Telegram",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/telegram.png"
+    },
+    {
+      "name": "🎮 游戏服务",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/games.png"
+    },
+    {
+      "name": "📥 下载测速",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/inbox.png"
+    },
+    {
+      "name": "📥 下载服务",
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/download.png"
     },
     {
-      "name": "游戏服务",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/games.png"
+      "name": "⏱️ Speedtest",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/speedtest.png"
+    },
+    {
+      "name": "🚫 广告过滤",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ads.png"
+    },
+    {
+      "name": "🛡️ 隐私保护",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/shield.png"
+    },
+    {
+      "name": "🔒 防劫持",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/lock.png"
+    },
+    {
+      "name": "🧭 HTTPDNS",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/compass.png"
+    },
+    {
+      "name": "🐟 漏网之鱼",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fish.png"
+    },
+    {
+      "name": "🇭🇰 香港节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/hk.png"
+    },
+    {
+      "name": "🇨🇳 台湾节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/cn.png"
+    },
+    {
+      "name": "🇯🇵 日本节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/jp.png"
+    },
+    {
+      "name": "🇰🇷 韩国节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/kr.png"
+    },
+    {
+      "name": "🇸🇬 新加坡节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/sg.png"
+    },
+    {
+      "name": "🇺🇸 美国节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/us.png"
+    },
+    {
+      "name": "🇬🇧 英国节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/gb.png"
+    },
+    {
+      "name": "🇨🇳 大陆节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/cn.png"
+    },
+    {
+      "name": "🌍 其他节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/earth.png"
+    },
+    {
+      "name": "🗂️ 全部节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/folders.png"
+    },
+    {
+      "name": "⚡ 自动选择",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/auto.png"
+    },
+    {
+      "name": "🔁 故障转移",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fallback.png"
     },
     {
       "name": "法国节点",

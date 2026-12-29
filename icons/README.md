@@ -4,17 +4,19 @@
 
 ![MyRules 图标预览](preview.png)
 
+前 40 项对应精简版和完整版的全部策略组，名称与菜单一致。🐟 漏网之鱼使用 [蓝底白鱼](png/fish.png)，旧版 final.png 同步更新。
+
 共 123 个条目、122 枚不同的 128 × 128 透明圆角 PNG。台湾节点与大陆节点共用 cn.png，旧地址 tw.png 也返回同一图案。地区采用扁平简化标识，名称与节点筛选保持独立。图标库还包含按需选用的开发、AI、云服务、社交、游戏和影音图标，不会额外创建策略组。两版配置都直接引用单个 PNG，无需先导入图标集。支持自定义图标集的客户端可复制上方订阅地址。图标显示取决于客户端及其版本，Mihomo 内核本身没有图形界面。
 
 | 客户端 | 配置字段 |
 |---|---|
-| [Surge](https://manual.nssurge.com/policy-groups/parameters.html) | icon-url，另设常用、服务、防护、地区分类 |
+| [Surge](https://manual.nssurge.com/policy-groups/parameters.html) | icon-url，另设常用、服务、防护、最终分流、地区、节点切换分类 |
 | [Loon](https://nsloon.app/docs/Policy/policygroup/) | img-url |
 | [Stash](https://stash.wiki/configuration/proxy-group-icon) 和 [Mihomo](https://wiki.metacubex.one/en/example/conf/) | icon |
 
 ## 素材和维护
 
-通用线形图标来自 [Lucide](https://lucide.dev/)（[许可](../licenses/lucide.txt)），地区标识由构建脚本绘制，部分服务标识来自 [Simple Icons](https://simpleicons.org/)（[许可](../licenses/simple-icons.md)）。商标归各自权利人所有，仅用于标识相关服务。微软、OneDrive 和 Disney+ 分别使用窗口、云和城堡图形。
+通用线形图标来自 [Lucide](https://lucide.dev/)（[许可](../licenses/lucide.txt)），地区标识、鱼形和下载收件箱由构建脚本绘制，部分服务标识来自 [Simple Icons](https://simpleicons.org/)（[许可](../licenses/simple-icons.md)）。商标归各自权利人所有，仅用于标识相关服务。微软、OneDrive 和 Disney+ 分别使用窗口、云和城堡图形。
 
 在仓库根目录运行以下命令重建图标。依赖安装到临时目录，日更直接读取已提交的清单和 PNG。
 
@@ -26,25 +28,26 @@ python scripts/profiles.py
 python scripts/test_icons.py
 ```
 
-更改图标名或文件名时同步更新 scripts/override.js 中的 icons 映射。CI 会比对配置、清单和覆写脚本。
+策略组名称、Emoji 和顺序由 [labels.json](labels.json) 统一定义。构建脚本同步生成订阅清单、预览、下方链接和 Clash 覆写映射。CI 会比对配置、清单和覆写脚本。
 
 ## 可选图标
 
 点击名称打开原始 PNG，复制链接即可单独使用。
 
-[节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/nodes.png) · [自动选择](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/auto.png) · [故障转移](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fallback.png) · [全部节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/manual.png) · [大陆](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/mainland.png) · [海外](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/world.png)
+<!-- catalog -->
+[🚀 节点选择](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/rocket.png) · [🇨🇳 中国大陆](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/china.png) · [🌐 国外服务](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/world.png) · [🤖 AI 服务](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/robot.png) · [🐙 GitHub](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/github.png) · [🔎 Google](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/google.png)
 
-[兜底](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/final.png) · [香港节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/hk.png) · [台湾节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/cn.png) · [日本节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/jp.png) · [韩国节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/kr.png) · [新加坡节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/sg.png)
+[🍎 苹果服务](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/apple.png) · [🪟 微软服务](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/microsoft.png) · [☁️ OneDrive](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/onedrive.png) · [📺 国内影音](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/china-media.png) · [📹 Bilibili](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/bilibili.png) · [🎬 国外影音](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/media.png)
 
-[美国节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/us.png) · [英国节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/gb.png) · [大陆节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/cn.png) · [其他节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/others.png) · [广告过滤](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ads.png) · [隐私保护](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/privacy.png)
+[▶️ YouTube](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/youtube.png) · [🍿 Netflix](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/netflix.png) · [🎵 Spotify](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/spotify.png) · [🏰 Disney+](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/disney.png) · [🎶 TikTok](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/tiktok.png) · [💬 即时通信](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/chat.png)
 
-[防劫持](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/hijack.png) · [HTTPDNS](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/httpdns.png) · [AI](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ai.png) · [GitHub](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/github.png) · [微软服务](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/microsoft.png) · [OneDrive](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/onedrive.png)
+[✈️ Telegram](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/telegram.png) · [🎮 游戏服务](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/games.png) · [📥 下载测速](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/inbox.png) · [📥 下载服务](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/download.png) · [⏱️ Speedtest](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/speedtest.png) · [🚫 广告过滤](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ads.png)
 
-[苹果服务](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/apple.png) · [国内媒体](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/china-media.png) · [影音](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/media.png) · [通讯](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/chat.png) · [下载测速](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/transfer.png) · [Google](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/google.png)
+[🛡️ 隐私保护](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/shield.png) · [🔒 防劫持](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/lock.png) · [🧭 HTTPDNS](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/compass.png) · [🐟 漏网之鱼](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fish.png) · [🇭🇰 香港节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/hk.png) · [🇨🇳 台湾节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/cn.png)
 
-[Telegram](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/telegram.png) · [YouTube](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/youtube.png) · [Spotify](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/spotify.png) · [Netflix](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/netflix.png) · [TikTok](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/tiktok.png) · [Disney+](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/disney.png)
+[🇯🇵 日本节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/jp.png) · [🇰🇷 韩国节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/kr.png) · [🇸🇬 新加坡节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/sg.png) · [🇺🇸 美国节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/us.png) · [🇬🇧 英国节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/gb.png) · [🇨🇳 大陆节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/cn.png)
 
-[Bilibili](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/bilibili.png) · [Speedtest](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/speedtest.png) · [下载服务](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/download.png) · [游戏服务](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/games.png) · [法国节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fr.png) · [德国节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/de.png)
+[🌍 其他节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/earth.png) · [🗂️ 全部节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/folders.png) · [⚡ 自动选择](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/auto.png) · [🔁 故障转移](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fallback.png) · [法国节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fr.png) · [德国节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/de.png)
 
 [意大利节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/it.png) · [荷兰节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/nl.png) · [俄罗斯节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ru.png) · [印度节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/in.png) · [印度尼西亚节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/id.png) · [波兰节点](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/pl.png)
 
