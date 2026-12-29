@@ -55,8 +55,8 @@
 | 精简版策略组 | 合并内容 |
 |---|---|
 | 🎬 国外影音 | YouTube、Spotify、Netflix、TikTok、Disney+、HBO、Prime Video 等 |
-| 📺 国内影音 | Bilibili、网易云音乐与其他国内影音 |
-| 💬 即时通信 | Telegram 域名和 IP，以及 WhatsApp、Signal、Discord |
+| 📺 国内影音 | Bilibili、网易云音乐、咪咕视频、AcFun、快手等 |
+| 💬 即时通信 | Telegram 域名和 IP，以及 WhatsApp、Signal、Discord、Slack |
 | 🌐 国外服务 | Google、游戏服务与其他海外流量 |
 | 📥 下载测速 | Speedtest 与下载服务，默认直连 |
 
@@ -83,10 +83,10 @@ GitHub、AI、OneDrive、微软服务、苹果服务、漏网之鱼和四项保�
 | 📥 下载服务 | 直连 | 直连 | 指定的系统更新、安装包和镜像站域名 |
 | 🎮 游戏服务 | 跟随国外服务 | 跟随国外服务 | Steam、Epic、PlayStation、Xbox 等 |
 | 🐙 GitHub | 跟随国外服务 | 跟随国外服务 | 主站、API、Raw、Pages、资源和 Copilot 等 |
-| 🤖 AI 服务 | 跟随国外服务 | 跟随国外服务 | ChatGPT、Claude、Gemini 等 |
-| 🎬 国外影音 | 跟随国外服务 | 跟随国外服务 | HBO、Prime Video 等，以及下列独立平台的默认出口 |
+| 🤖 AI 服务 | 跟随国外服务 | 跟随国外服务 | ChatGPT、Claude、Gemini、Cursor、Hugging Face、Groq 等 |
+| 🎬 国外影音 | 跟随国外服务 | 跟随国外服务 | HBO、Prime Video、Twitch、Vimeo、DAZN、TIDAL 等，以及独立影音平台的默认出口 |
 | YouTube、Spotify、Netflix | 各自跟随国外影音 | 各自跟随国外影音 | 三组可分别指定地区 |
-| 💬 即时通信 | 跟随国外服务 | 跟随国外服务 | WhatsApp、Signal、Discord 等 |
+| 💬 即时通信 | 跟随国外服务 | 跟随国外服务 | WhatsApp、Signal、Discord、Slack 等 |
 | ✈️ Telegram | 跟随即时通信 | 跟随即时通信 | Telegram 域名及 IPv4、IPv6 网段 |
 | 🐟 漏网之鱼 | 跟随国外服务 | 直连 | 所有前序规则均未命中的请求 |
 
@@ -161,6 +161,23 @@ GitHub Actions 每 6 小时检查一次上游（北京时间 02:17、08:17、14:
 - 分场景配置及分类设计另参考 [Johnshall/Shadowrocket-ADBlock-Rules-Forever](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever)。
 - 设计参考 [GFW 星标列表](https://github.com/stars/Kearney3/lists/gfw) 中的 [powerfullz/override-rules](https://github.com/powerfullz/override-rules) 和 [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules)。未将已归档的 blackmatrix7/ios_rule_script 作为更新依赖。
 
+### LM-Firefly 分流补充
+
+每 6 小时从 [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules) 的同一提交读取[已选列表](scripts/firefly.py)，合入 19 个现有域名规则集。精简版仍为 29 组，完整版仍为 39 组。已有配置刷新远程规则即可生效。新列表须先指定归属，已接入的列表随上游自动增删。
+
+| 现有规则集 | 补充范围 |
+|---|---|
+| 国内影音、Bilibili | 咪咕、AcFun、快手、酷狗、酷我、喜马拉雅、央视及哔哩哔哩等 |
+| 国外影音、YouTube、Netflix、Spotify、Disney+、TikTok | Twitch、Vimeo、DAZN、AbemaTV、KKBOX、TIDAL、各独立平台及专用 CDN |
+| AI 服务、即时通信、Telegram | Cursor、Groq、Hugging Face、ElevenLabs、Poe、Slack、Discord 等 |
+| GitHub、Google、苹果服务、微软服务 | 各平台专用域名。GitHub Copilot 保留在 GitHub，OneDrive 优先于微软服务 |
+| 游戏服务、Speedtest | 游戏平台和可明确识别的测速主机。精简版分别沿用国外服务和下载测速 |
+| 中国大陆、国外服务 | 国内网站、开发工具、云服务、国际网站等 |
+
+**合并边界**。新增列表只取精确域名和域名后缀，过滤公共后缀、未知顶级域、部分共享认证、支付及 CDN 域名。跳过进程、关键词、正则、User-Agent 和通用 IP 段，保留原有独立 IP 规则。已命中专用服务的域名优先保留原归属。上游文件缺失、解析异常或条数异常时保留上一版。
+
+[规则清单](rules/manifest.json)中，`base_count` 是补充前条数，`firefly` 按文件记录固定来源、原文校验值、筛选后条数和去重后实际增加的条数。若某个来源已被其他规则完全覆盖，`added` 会是 0。
+
 ### 本地使用
 
 使用 Python 3.10+，在仓库根目录运行。个人配置输出到 Git 忽略的 local 目录，文件包含明文订阅地址，请妥善保管。已有同名文件时停止写入。
@@ -179,6 +196,7 @@ python scripts/update.py
 python scripts/check.py
 python scripts/test_labels.py
 python scripts/test_sync.py
+python scripts/test_firefly.py
 python scripts/test_routes.py
 python scripts/test_policies.py
 python scripts/test_dns.py

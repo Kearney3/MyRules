@@ -8,6 +8,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import firefly
 from profiles import CUSTOM, profiles
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -174,11 +175,12 @@ def custom_data(folder):
     return result
 
 
-def build():
+def build(*, feeds=firefly.FEEDS):
     manifest = ROOT / 'rules/manifest.json'
     old = json.loads(manifest.read_text()) if manifest.exists() else {}
     with ThreadPoolExecutor(6) as pool:
         refs = list(pool.map(revision, SOURCES))
+        extra = pool.submit(firefly.snapshot, refs[4], feeds)
         urls = {}
         for name, (filename, _) in FILES.items():
             i = 2 if name in GEOSITES else {'ads': 1, 'privacy': 3, 'netease-music': 4,
@@ -198,11 +200,14 @@ def build():
     for name, raw in data.items():
         rules = parsed[name] = parse(name, music.get(name, raw))
         if name in FILES:
-            guard(name, len(rules), old.get(name, {}).get('count'))
+            previous = old.get(name, {})
+            guard(name, len(rules), previous.get('base_count', previous.get('count')))
     for name, parts in BUNDLES.items():
         rules = parsed.setdefault(name, {})
         for part in parts:
             rules.update(parsed[part])
+    base_counts = {name: len(rows) for name, rows in parsed.items()}
+    additions = firefly.merge(parsed, feeds, extra.result(), refs[4], old)
     for name, rules in parsed.items():
         if name in BUNDLE_ONLY:
             continue
@@ -212,7 +217,7 @@ def build():
         if name in BUNDLES:
             sources = {}
             for part in BUNDLES[name]:
-                source = dict(source=urls[part], count=len(parsed[part]),
+                source = dict(source=urls[part], count=base_counts[part],
                               sha256=hashlib.sha256(data[part].encode()).hexdigest())
                 previous = old.get(name, {}).get('sources', {}).get(part, {})
                 guard(part, source['count'], previous.get('count'))
@@ -221,6 +226,9 @@ def build():
                               sha256=hashlib.sha256('\n'.join(rules).encode()).hexdigest())
             if raw:
                 meta[name]['supplement'] = 'scripts/update.py'
+        if name in additions:
+            meta[name].update(additions[name])
+            meta[name]['merged_sha256'] = hashlib.sha256('\n'.join(rules).encode()).hexdigest()
         output[f'rules/list/{name}.list'] = ''.join(x + (',no-resolve' if name.endswith('-ip') else '') + '\n' for x in rules)
         output[f'rules/yaml/{name}.yaml'] = 'payload:\n' + ''.join(f"  - '{x}'\n" for x in rules.values())
         print(name, len(rules))

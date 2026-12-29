@@ -5,8 +5,126 @@
     "source": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/035a8c1756a96248cfe7ea664260891299fe802e/anti-ad-surge.txt"
   },
   "ai": {
-    "count": 124,
-    "sha256": "472b8dac6df2195477aa10e509123dfde75169e4cbb1fb9888dfd63fb204fe48",
+    "base_count": 124,
+    "count": 232,
+    "firefly": {
+      "AI-Oversea/AIServices-Oversea.list": {
+        "added": 63,
+        "count": 68,
+        "sha256": "89b3e9a34c51b6a1a63852a7226edc7a3973ef61c3fb057128654603a40e95ae",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/AIServices-Oversea.list"
+      },
+      "AI-Oversea/Anthropic.list": {
+        "added": 0,
+        "count": 17,
+        "sha256": "8867bbe81310c0c820696b421eb2a16065ef8ae8eb9a56c6578121c810fb0ce1",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/Anthropic.list"
+      },
+      "AI-Oversea/ByteDanceAIOverseas.list": {
+        "added": 7,
+        "count": 7,
+        "sha256": "f8b10554e17348528f0678549d2e9fe2f27d5648ea5d824ab49807a9f5b18998",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/ByteDanceAIOverseas.list"
+      },
+      "AI-Oversea/Cerebras.list": {
+        "added": 1,
+        "count": 1,
+        "sha256": "e12293163bf19a2940c9cbd000295f8e47fe6d5030860eafd1ecdb9fa9c1a7f2",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/Cerebras.list"
+      },
+      "AI-Oversea/Comfy.list": {
+        "added": 4,
+        "count": 4,
+        "sha256": "88ff08d98c5efc79e1f114c992c9e9c247629c58cff7d87deb650143e9c222a4",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/Comfy.list"
+      },
+      "AI-Oversea/Cursor.list": {
+        "added": 5,
+        "count": 5,
+        "sha256": "6f98f3d63509839301d2262e459a7d2af2217b85ad5d17663dcae44e560aaa63",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/Cursor.list"
+      },
+      "AI-Oversea/ElevenLabs.list": {
+        "added": 3,
+        "count": 3,
+        "sha256": "fedaa694efc277311fe70d9d02c22e5efb55db453606e661af5b7d730eceb92c",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/ElevenLabs.list"
+      },
+      "AI-Oversea/GoogleDeepMind.list": {
+        "added": 0,
+        "count": 60,
+        "sha256": "56e0a6b2b9617a231e66905796ee0a9bf9a4d2cc5250416b44aac890c27ff5f9",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/GoogleDeepMind.list"
+      },
+      "AI-Oversea/Groq.list": {
+        "added": 1,
+        "count": 1,
+        "sha256": "d57bc0a89f60e394dcff3eecd5a8ce9b7e81f2eae967d506a23c8b3698329f66",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/Groq.list"
+      },
+      "AI-Oversea/HuggingFace.list": {
+        "added": 2,
+        "count": 2,
+        "sha256": "a37bb9c0bc58eeaca6a3d1b0b9ff778a5363ff49eafd40cf0dd9462cc3cb2f79",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/HuggingFace.list"
+      },
+      "AI-Oversea/JetBrainsAI.list": {
+        "added": 4,
+        "count": 4,
+        "sha256": "51c8dcfbbb37c9ecc1918b4084112fd0f77a70fd7d94e847add23d2b8599eefe",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/JetBrainsAI.list"
+      },
+      "AI-Oversea/Manus.list": {
+        "added": 2,
+        "count": 2,
+        "sha256": "8357c03442b21ab2a8c134b902dc22b6abd61c235bbf9cc56e0b83d12e4c3784",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/Manus.list"
+      },
+      "AI-Oversea/MetaAI.list": {
+        "added": 7,
+        "count": 7,
+        "sha256": "1ab5073c59134f3fe0fd410b4686714a548ac611f52f0fb9c7be8237d6d43c14",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/MetaAI.list"
+      },
+      "AI-Oversea/OpenAI.list": {
+        "added": 1,
+        "count": 13,
+        "sha256": "d703ddaaa519d868bc2d76b192c11ec1a80142e05e8476a9ada043e44a4a6e61",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/OpenAI.list"
+      },
+      "AI-Oversea/Perplexity.list": {
+        "added": 0,
+        "count": 3,
+        "sha256": "f6ec5bc5a37e54e3acfc16a4cf70231043bbbd56ca392eaed8f0dafb48108815",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/Perplexity.list"
+      },
+      "AI-Oversea/Poe.list": {
+        "added": 2,
+        "count": 2,
+        "sha256": "b1349fbfe60a8e646ea27507f84b24e71c627339b3837e33cdf75980c35627a3",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/Poe.list"
+      },
+      "AI-Oversea/Windsurf.list": {
+        "added": 3,
+        "count": 3,
+        "sha256": "816d2a2760a64274a7168e30cf53ff11d5975b55967a52bca96e5e4095bbbcf6",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/Windsurf.list"
+      },
+      "AI-Oversea/XAI.list": {
+        "added": 0,
+        "count": 5,
+        "sha256": "8beab71d771a4948ebde37c4d8e9c233eb7c6bcd983dfaa6c07839eabd09a549",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/XAI.list"
+      },
+      "AI-Oversea/YouMind.list": {
+        "added": 3,
+        "count": 3,
+        "sha256": "8fa93308a402bd763b593a5666aba7018193fc71c5a04b5bbb71d4969ecf673f",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/AI-Oversea/YouMind.list"
+      }
+    },
+    "merged_sha256": "7a8b3e983cf5b10658d8c52eba684a2ec2fc9f543fce6d0dc19c118ade37995c",
+    "sha256": "7a8b3e983cf5b10658d8c52eba684a2ec2fc9f543fce6d0dc19c118ade37995c",
     "sources": {
       "anthropic": {
         "count": 21,
@@ -37,23 +155,75 @@
     "supplement": "scripts/update.py"
   },
   "apple": {
-    "count": 1669,
+    "base_count": 1669,
+    "count": 1671,
+    "firefly": {
+      "Apple.list": {
+        "added": 2,
+        "count": 852,
+        "sha256": "3eef4e8d49c9d145c975125f2c8c7f2e69ba86099d98f357294f94696a0a160b",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Apple.list"
+      }
+    },
+    "merged_sha256": "960458a5ff304a86a723204648adce5d9672c118522da3da3717831d576c12a7",
     "sha256": "286d00f68035354a76da493fd72ab2c4ac7470cb98fc27684657224036306a8a",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/apple.list"
   },
   "bilibili": {
-    "count": 53,
+    "base_count": 53,
+    "count": 115,
+    "firefly": {
+      "Domestic-Services/BiliBili.list": {
+        "added": 61,
+        "count": 111,
+        "sha256": "81da71c5a49ffe9c98c27815d112450394873063d299a429dc33532f8d9991f5",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/BiliBili.list"
+      },
+      "Global-Services/BiliBiliHMT.list": {
+        "added": 1,
+        "count": 4,
+        "sha256": "f3940644db4983295e40d8d4ed2d91176a7cae52c7c28e416369016ca44b09d2",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/BiliBiliHMT.list"
+      }
+    },
+    "merged_sha256": "cdec72749e81a4656394e3da357f5b51c37d450dd5cff876cd97921a2019e5eb",
     "sha256": "935569fa4a809980b0de890675479bb69b475877bb4cba3228e449beb7420d69",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/bilibili.list"
   },
   "category-games": {
-    "count": 1216,
+    "base_count": 1216,
+    "count": 1243,
+    "firefly": {
+      "Game.list": {
+        "added": 27,
+        "count": 585,
+        "sha256": "2dc133f0845f4307b30f67444453708939257f2c5b7a6f1209bb3c807de81919",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Game.list"
+      }
+    },
+    "merged_sha256": "11f20648ee6af372180542c664f7337cf1e352f4e26dc79eb140e60fb3c32d0c",
     "sha256": "cec9ef53a782bfb515714a9ff5127fc60ba1b15264d6ba56bb23c590b641a89b",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/category-games.list"
   },
   "chat": {
-    "count": 69,
-    "sha256": "80ce56e4666f4c75a8bfa04d40141168293d0e7b1697e30a1d143042b1a76296",
+    "base_count": 69,
+    "count": 80,
+    "firefly": {
+      "PROXY/Discord.list": {
+        "added": 0,
+        "count": 28,
+        "sha256": "23ff6947a3085a4ac88db23469e337f9b966b26197d6805f02d011a330e69157",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Discord.list"
+      },
+      "PROXY/Slack.list": {
+        "added": 11,
+        "count": 11,
+        "sha256": "d2dbeff944a530af72c91e18589dd7eb0e2f6aeae33f5277499988545223cf1c",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Slack.list"
+      }
+    },
+    "merged_sha256": "128157f8ab14c52aaa5c725821f6e056b370ad38881b5d3c6440b2ad53fc60c4",
+    "sha256": "128157f8ab14c52aaa5c725821f6e056b370ad38881b5d3c6440b2ad53fc60c4",
     "sources": {
       "discord": {
         "count": 28,
@@ -78,7 +248,17 @@
     }
   },
   "china": {
-    "count": 108094,
+    "base_count": 108094,
+    "count": 110387,
+    "firefly": {
+      "Domestic.list": {
+        "added": 2293,
+        "count": 14258,
+        "sha256": "88aeed757c590c9c137d16c2f84979c5b57c7c51b9ffdd5f44ce7efa3ef3d886",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic.list"
+      }
+    },
+    "merged_sha256": "6539fc4e0ccecbec484433c34f315a092f8a3e2424649c699b8ed48ac4e46054",
     "sha256": "a05b1ebf76207dfa44e404c254609fffcca59ca2c1f274739c32230b774f5c2c",
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/direct.txt"
   },
@@ -88,8 +268,162 @@
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/cncidr.txt"
   },
   "china-media": {
-    "count": 146,
-    "sha256": "26824cefe0adf5b60f1708f97461232e95f60640a38752eee38a75a8a3f124f6",
+    "base_count": 146,
+    "count": 1177,
+    "firefly": {
+      "Domestic-Services/AcFun.list": {
+        "added": 98,
+        "count": 98,
+        "sha256": "08c28e0a814de2600e086cddb53b1bf72e35392eb7ee6c5333a5ca800399ba89",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/AcFun.list"
+      },
+      "Domestic-Services/BaoFengYingYin.list": {
+        "added": 16,
+        "count": 16,
+        "sha256": "ee12c2f9f89009feddc8241b85558e2e3f1a4ec3ee5adf302848c0ecf4331044",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/BaoFengYingYin.list"
+      },
+      "Domestic-Services/BesTV.list": {
+        "added": 7,
+        "count": 7,
+        "sha256": "80e7c26d69f68b832f969c50f6b27ab48131037041c1eae38ff65b94ab50cb33",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/BesTV.list"
+      },
+      "Domestic-Services/CCTV.list": {
+        "added": 40,
+        "count": 44,
+        "sha256": "89f6e5c2cb8bb08ceff20eec84ce658135ec0557ff4f42f948caf64767d0cc7e",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/CCTV.list"
+      },
+      "Domestic-Services/CETV.list": {
+        "added": 3,
+        "count": 3,
+        "sha256": "40a216d81be11ed82974817ee6d49b106850bd78a4469edd74163ce41c77d5d2",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/CETV.list"
+      },
+      "Domestic-Services/CIBN.list": {
+        "added": 71,
+        "count": 71,
+        "sha256": "339c90ea1fcf71427c83a7360ff24a106a863f3a8989416cd554a868b3fde687",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/CIBN.list"
+      },
+      "Domestic-Services/Dandanplay.list": {
+        "added": 4,
+        "count": 4,
+        "sha256": "1b05d0d7e6f6dd314472232b4b7dfdb88f69247417dd72d6f1e3bde4315daf5e",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/Dandanplay.list"
+      },
+      "Domestic-Services/DouYu.list": {
+        "added": 5,
+        "count": 12,
+        "sha256": "e67e2c420ac2f226c68dfa79bcd7b65a403039908e86690036afe3bb730ab555",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/DouYu.list"
+      },
+      "Domestic-Services/Funshion.list": {
+        "added": 10,
+        "count": 10,
+        "sha256": "be21ab48f99514bf087c7c25a534f5683c3f891d4bfce263a8aee4f24a255429",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/Funshion.list"
+      },
+      "Domestic-Services/HibyMusic.list": {
+        "added": 3,
+        "count": 3,
+        "sha256": "6d6a48df614fa5d69f0c952b955539823d2c0df784c06d926be2641ba48ad5fa",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/HibyMusic.list"
+      },
+      "Domestic-Services/HuYa.list": {
+        "added": 5,
+        "count": 7,
+        "sha256": "3769a29cc49848d26dfb2a9fde1bd2a49b580f080d72a68a7c3769ac2ad926ac",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/HuYa.list"
+      },
+      "Domestic-Services/HuaShuTV.list": {
+        "added": 6,
+        "count": 6,
+        "sha256": "a58c497ce73eb492386023438924ab6126589a06ae1bc1a3db30a19f693e699b",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/HuaShuTV.list"
+      },
+      "Domestic-Services/HunanTV.list": {
+        "added": 5,
+        "count": 8,
+        "sha256": "c05eb823600cc067cbdfe073ffcb5416ccc46ebaedc8f1f28e5ce6c6f7374e24",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/HunanTV.list"
+      },
+      "Domestic-Services/Ku6.list": {
+        "added": 11,
+        "count": 11,
+        "sha256": "cf82f141d42cff8d657d67f51f77be5f06087d87ce7ea0c595bc58b9ab9fe7dd",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/Ku6.list"
+      },
+      "Domestic-Services/KuKeMusic.list": {
+        "added": 3,
+        "count": 3,
+        "sha256": "beb47b0f0a86d93acd66e15c57108db014d16ae1610e05da07d8c2307f6bbe4a",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/KuKeMusic.list"
+      },
+      "Domestic-Services/KuaiShou.list": {
+        "added": 591,
+        "count": 689,
+        "sha256": "e41380f020d7b50f65db48458248d9a3bfcedae9d72e77ccf28fe18f06d0fada",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/KuaiShou.list"
+      },
+      "Domestic-Services/Kugou&Kuwo.list": {
+        "added": 26,
+        "count": 28,
+        "sha256": "c90393d0f669c49bb022a571ed41676d05baa4178c566d0fb841d8594b24b3c2",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/Kugou&Kuwo.list"
+      },
+      "Domestic-Services/LeTV.list": {
+        "added": 15,
+        "count": 16,
+        "sha256": "1f116ad6dd8452589612016c585728d325120b7a754914554b6b45e465540330",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/LeTV.list"
+      },
+      "Domestic-Services/Migu.list": {
+        "added": 13,
+        "count": 13,
+        "sha256": "563d95820a6d56e0ddd6cd610a5d95ab0b64972eeb41444d44cf19283a8d7b1a",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/Migu.list"
+      },
+      "Domestic-Services/PPTV.list": {
+        "added": 18,
+        "count": 19,
+        "sha256": "9a4fffc479ef1f72e830ba923e962f9a8718056af5f63f5733b229906d3fc87a",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/PPTV.list"
+      },
+      "Domestic-Services/SMG.list": {
+        "added": 4,
+        "count": 4,
+        "sha256": "fa0b3b4f822e42728af7787f1eb5afefba86cdd515330808170d744caddf08e0",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/SMG.list"
+      },
+      "Domestic-Services/TaiheMusic.list": {
+        "added": 11,
+        "count": 11,
+        "sha256": "928efcd3926dc786cb7817257f92023f81f74503a6bbc56fe83e3f72d6cbe72a",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/TaiheMusic.list"
+      },
+      "Domestic-Services/XiMaLaYa.list": {
+        "added": 15,
+        "count": 16,
+        "sha256": "f996f07d4c94f71b1b716184e8336ff61ef73a02a08892479211a8c778c8d440",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/XiMaLaYa.list"
+      },
+      "Domestic-Services/Youku&Tudou.list": {
+        "added": 28,
+        "count": 34,
+        "sha256": "be0c387e48e318afe8647aedaa11fdb01229fdfcc9639c37d3768223c1630394",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/Youku&Tudou.list"
+      },
+      "Domestic-Services/iQIYI.list": {
+        "added": 23,
+        "count": 32,
+        "sha256": "e44b0eb381601b577480a62acf3a8f205a41356994ba86562333889669c20f44",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/iQIYI.list"
+      }
+    },
+    "merged_sha256": "2dd2422fe4284e278f4a110d9769326de57e5f809472a2d9feb06d5c60c6d9e5",
+    "sha256": "2dd2422fe4284e278f4a110d9769326de57e5f809472a2d9feb06d5c60c6d9e5",
     "sources": {
       "bilibili": {
         "count": 53,
@@ -150,7 +484,17 @@
     "source": "custom/reject.list"
   },
   "disney": {
-    "count": 222,
+    "base_count": 222,
+    "count": 225,
+    "firefly": {
+      "Global-Services/Disney.list": {
+        "added": 3,
+        "count": 178,
+        "sha256": "bea5c2b2039c20a6956cc8cf6db30966ccd9ef9dce4b06478b60a2fc4952d500",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/Disney.list"
+      }
+    },
+    "merged_sha256": "04e6e0ca150f79d879eae99557a17fb44bf96bc7b9a94b922349ec83fc43ff25",
     "sha256": "47350cdea5176fb1a595d5da00b3ee76cad8701278f359541712d6fa40a84da9",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/disney.list"
   },
@@ -160,17 +504,269 @@
     "source": "scripts/update.py"
   },
   "github": {
-    "count": 44,
+    "base_count": 44,
+    "count": 47,
+    "firefly": {
+      "PROXY/Github.list": {
+        "added": 3,
+        "count": 32,
+        "sha256": "399f9f8bd65b99e38b59bd0838e0bfb9aeb8f25a471c719846ee6d67919896a1",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Github.list"
+      }
+    },
+    "merged_sha256": "9ec37e570c9daddb59c977176aad61df0d380425604b8b810e212861d2bfa815",
     "sha256": "d7a8168c3a3bf500247bacb7870119610368fea7d0b23533a188852edd30ee62",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/github.list"
   },
   "global": {
-    "count": 26944,
+    "base_count": 26944,
+    "count": 27203,
+    "firefly": {
+      "Developer.list": {
+        "added": 230,
+        "count": 921,
+        "sha256": "09a30809e664bd3c923714066a6d8e856f75951549feb2316543ac04f5ad9674",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Developer.list"
+      },
+      "PROXY/Adobe.list": {
+        "added": 0,
+        "count": 120,
+        "sha256": "2ffabb9f563c920f10eca984cad642304e12e83f07219b6af4d0312acd531a50",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Adobe.list"
+      },
+      "PROXY/Amazon.list": {
+        "added": 1,
+        "count": 168,
+        "sha256": "5d36284a863ae8e303e8910e05d9efa6a171a2d76ebd7c33b948f7ddf6d41e21",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Amazon.list"
+      },
+      "PROXY/Apkpure.list": {
+        "added": 0,
+        "count": 6,
+        "sha256": "9fa383ec7cc0e2e70f668daa4bfa39cfd3848c765454532df1edb95c82abb079",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Apkpure.list"
+      },
+      "PROXY/Atlassian.list": {
+        "added": 0,
+        "count": 10,
+        "sha256": "5c41066a1bb16dd8a500054837fee32d03b93083cc5db83e3c691f9bc5871725",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Atlassian.list"
+      },
+      "PROXY/Bitwarden.list": {
+        "added": 0,
+        "count": 4,
+        "sha256": "8b27ab71ea9d9ebbbb68606638cd34c5cfaea45e703adbe4a3a0a71ed0dff945",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Bitwarden.list"
+      },
+      "PROXY/Bloomberg.list": {
+        "added": 0,
+        "count": 58,
+        "sha256": "ec28ac6f675d4a2a238df8443d9e3df563a3ea83cc6ab10c98b58a1f37e0208f",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Bloomberg.list"
+      },
+      "PROXY/DigitalOcean.list": {
+        "added": 0,
+        "count": 5,
+        "sha256": "25751376bf3ecebed2348ce1cb4093d34e032302a4f8af625a08af203b2146f2",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/DigitalOcean.list"
+      },
+      "PROXY/Docker.list": {
+        "added": 0,
+        "count": 6,
+        "sha256": "65880fc12e52b0976fd29319dba9a5780144cacbb54d21b7d3e84b63de2084e3",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Docker.list"
+      },
+      "PROXY/Dropbox.list": {
+        "added": 0,
+        "count": 24,
+        "sha256": "7011a27bd2b9ea954b68602b72902a7e8e6fd1dc1516f219add281f50d225db6",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Dropbox.list"
+      },
+      "PROXY/Duckduckgo.list": {
+        "added": 0,
+        "count": 44,
+        "sha256": "7e3d0bce0eec9b65317c4ae74c64a9fdbee600dfc32d420c62954a718759d96f",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Duckduckgo.list"
+      },
+      "PROXY/Facebook.list": {
+        "added": 3,
+        "count": 548,
+        "sha256": "e2a9ef6e826d626fc9e0c4db165a00ee18daced8b9314fb8236912a149445cd7",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Facebook.list"
+      },
+      "PROXY/Gitlab.list": {
+        "added": 0,
+        "count": 6,
+        "sha256": "92fef66633c45ea05d3046f225ad10f4b81821fb5b092d54df43545ef422d6fb",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Gitlab.list"
+      },
+      "PROXY/HashiCorp.list": {
+        "added": 0,
+        "count": 8,
+        "sha256": "c2753125e2d834b737d4134c6efc84f788148bebaf35a66a9433e4bdeb626909",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/HashiCorp.list"
+      },
+      "PROXY/IBM.list": {
+        "added": 0,
+        "count": 10,
+        "sha256": "5dda18c3dec045b36a8f1230504a67414cda488020d441b7a3d7768bd5716138",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/IBM.list"
+      },
+      "PROXY/Imgur.list": {
+        "added": 0,
+        "count": 3,
+        "sha256": "e6d0b50f215249980d1edd2592da3818d937f113301db38db2b4b8212bdd6441",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Imgur.list"
+      },
+      "PROXY/Jetbrains.list": {
+        "added": 0,
+        "count": 24,
+        "sha256": "6d9c1c5d0783770b197e0545ad182bcf96d165dc6599508a75b3fcd137e3c1f2",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Jetbrains.list"
+      },
+      "PROXY/MEGA.list": {
+        "added": 0,
+        "count": 6,
+        "sha256": "a72cd73df47dcae428d9a0c04e9bbd8f2fdde63b8db59ddce9e557afb7d47977",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/MEGA.list"
+      },
+      "PROXY/Mozilla.list": {
+        "added": 2,
+        "count": 75,
+        "sha256": "2de6c71cf6407eac2a5ea2144e541d7b69f535b10fa26bfcb2c7e92fdffe65dd",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Mozilla.list"
+      },
+      "PROXY/Notion.list": {
+        "added": 0,
+        "count": 4,
+        "sha256": "1af6aa52fa843e29a620a4a8e8d9e968fa743be72fcd91f866e54ec64bd379c5",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Notion.list"
+      },
+      "PROXY/Nvidia.list": {
+        "added": 0,
+        "count": 59,
+        "sha256": "055ea98d6abb4dcfaee296f99c49c4875c988c817398e3b3ec84263d617a49ed",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Nvidia.list"
+      },
+      "PROXY/Oracle.list": {
+        "added": 5,
+        "count": 24,
+        "sha256": "a55d49e88c6fe065a7a2fa1cd90bae63b88a264608447b32bbd845d075367154",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Oracle.list"
+      },
+      "PROXY/PayPal.list": {
+        "added": 0,
+        "count": 232,
+        "sha256": "e7069e58681b8ca2d0d8090f5de4d95d8151e66921a238b766c2a43b781df63c",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/PayPal.list"
+      },
+      "PROXY/Pinterest.list": {
+        "added": 0,
+        "count": 38,
+        "sha256": "4f66cd791ec34c14fa1262a69695a0529fc5c3c372a830410a0b66bcbf12f188",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Pinterest.list"
+      },
+      "PROXY/Pixiv.list": {
+        "added": 1,
+        "count": 12,
+        "sha256": "c988ab73a28e5c210d359d046a02996724d068115268868194f81638db427ddd",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Pixiv.list"
+      },
+      "PROXY/Protonmail.list": {
+        "added": 0,
+        "count": 8,
+        "sha256": "15d1a43246a94049703853a9dfed5284338fde41ebd0c16304c3e2cd43ed271c",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Protonmail.list"
+      },
+      "PROXY/Reddit.list": {
+        "added": 0,
+        "count": 14,
+        "sha256": "95d6e3de260e4447dd5674891dbd9748bcd5fa5e96c2c782472556c765e3029a",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Reddit.list"
+      },
+      "PROXY/Salesforce.list": {
+        "added": 5,
+        "count": 46,
+        "sha256": "e5e1e5e456ed8c402f8e5fc3a6db846741307bb78ed375a8f681eeb033af5327",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Salesforce.list"
+      },
+      "PROXY/Shopify.list": {
+        "added": 0,
+        "count": 7,
+        "sha256": "11bdc1cd26e8a4c7524b2b746fa68343fb049bc180a2a7d1f49584c1ead0cb50",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Shopify.list"
+      },
+      "PROXY/Snap.list": {
+        "added": 0,
+        "count": 6,
+        "sha256": "a93f279b00d18f059c35e175d441db0ade367fda8a94224e4f0f3d12a9622887",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Snap.list"
+      },
+      "PROXY/Stackexchange.list": {
+        "added": 0,
+        "count": 25,
+        "sha256": "b713e3cb2298fd7040862ae16109a74983e11db42466a776d8fa240faccb053a",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Stackexchange.list"
+      },
+      "PROXY/Twitter.list": {
+        "added": 2,
+        "count": 26,
+        "sha256": "6e3a5d80f1febb4e9a2bf23fd599e357821c64a971b7c8065b4a863e4bc9337e",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Twitter.list"
+      },
+      "PROXY/Vercel.list": {
+        "added": 0,
+        "count": 31,
+        "sha256": "72d1b89701a2027cb78e539fb83cdffee12034ec9acbf7040b2edcfaa2cc6b9d",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Vercel.list"
+      },
+      "PROXY/Wikimedia.list": {
+        "added": 0,
+        "count": 17,
+        "sha256": "4ceebb04b6e9eeaaea39752b8d600734a8d31b426aaec29684145fc7c5565e50",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Wikimedia.list"
+      },
+      "PROXY/Wordpress.list": {
+        "added": 0,
+        "count": 10,
+        "sha256": "0b41af5f26e1f4dd30247a7f1aefd8e750a8cffbf9ab0c237d146ec3099e65de",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Wordpress.list"
+      },
+      "PROXY/Yahoo.list": {
+        "added": 10,
+        "count": 194,
+        "sha256": "1849b9a7f7af73d96d083ec39917c53fbb32118a3d86db82341ff54bdc46da7e",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Yahoo.list"
+      },
+      "PROXY/Zendesk.list": {
+        "added": 0,
+        "count": 6,
+        "sha256": "6b157af9b86541574b4d881be64ae658f4158e0d8b620931e65db041831de39e",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Zendesk.list"
+      },
+      "PROXY/Zoho.list": {
+        "added": 0,
+        "count": 13,
+        "sha256": "02f489f5e7930350b29801641c136ac90b0341785663a4bc62f140bd76c1160c",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Zoho.list"
+      }
+    },
+    "merged_sha256": "13abeb90bcc2615b52b651329ca342f18749a6b1de76b8fd62585515f51b96b4",
     "sha256": "5b01f2a7444d003e87621c72985f2769d12d1dc88170482abb07cacf0d217c99",
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/proxy.txt"
   },
   "google": {
-    "count": 983,
+    "base_count": 983,
+    "count": 1014,
+    "firefly": {
+      "PROXY/Google.list": {
+        "added": 31,
+        "count": 781,
+        "sha256": "cd8c515c14f66b0c7a46d0ca4f044de7b8e70e595bdb339b3ae633bc1f2dbda4",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Google.list"
+      }
+    },
+    "merged_sha256": "a192181c81457965fa22783582af3bfe1ae31e48ac4cffea0baa985949bad17e",
     "sha256": "021147bf42111edd2b2b6b8c8b501475dde58de8c419dcf19874176b44ffa6f0",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/google.list"
   },
@@ -195,8 +791,282 @@
     "source": "scripts/update.py"
   },
   "media": {
-    "count": 598,
-    "sha256": "500d9724e145aa5798b5f1cbff564fc8c7e4f318a8221fc1801ba57c3f9f1fe1",
+    "base_count": 598,
+    "count": 1190,
+    "firefly": {
+      "Global-Services/ATTWatchTV.list": {
+        "added": 6,
+        "count": 6,
+        "sha256": "7adff0cb77847c1b341a7b6e8fd1ec0f1f6637a47bfdffb095ebc98bfc00cea6",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/ATTWatchTV.list"
+      },
+      "Global-Services/AbemaTV.list": {
+        "added": 16,
+        "count": 16,
+        "sha256": "441dbb3de0c0ffed66ea1fc61e064a77c3f4b80316def2c1f892299570aeeddd",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/AbemaTV.list"
+      },
+      "Global-Services/All4.list": {
+        "added": 2,
+        "count": 2,
+        "sha256": "431061e208bfa256d598b3884d3e355754c01c16933cc9510f02d5a5d397c042",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/All4.list"
+      },
+      "Global-Services/AmazonPrimeVideo.list": {
+        "added": 1,
+        "count": 17,
+        "sha256": "416b26ca19d7331658320a587ddf7ce18add2c2f39fdb38f03bf94181de1b19f",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/AmazonPrimeVideo.list"
+      },
+      "Global-Services/BBC.list": {
+        "added": 16,
+        "count": 20,
+        "sha256": "2839b58bcc6a7ffe183c2b6c47866b7e1d2d720b5582612e8150ffe4db956f67",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/BBC.list"
+      },
+      "Global-Services/Bahamut.list": {
+        "added": 4,
+        "count": 4,
+        "sha256": "aacef1117a65a7576dca59805e2c8f15795fab7f732347eb2a6a9be7bbf2dec0",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/Bahamut.list"
+      },
+      "Global-Services/CBS.list": {
+        "added": 34,
+        "count": 34,
+        "sha256": "0d1f976bd60d77cde4a5c4800f0d8640b8a78916a4267213cc5fc5aee0c84c69",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/CBS.list"
+      },
+      "Global-Services/CWSeed.list": {
+        "added": 4,
+        "count": 4,
+        "sha256": "0cf48be8817513c98bafb0d79268d6c779cfdee39dd43d7da9cac012bd37c1fd",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/CWSeed.list"
+      },
+      "Global-Services/CableTV.list": {
+        "added": 4,
+        "count": 4,
+        "sha256": "8c28e0f67745a663f78aaeb25e3e4dd8f07599d8de3b9fea834ddc74fad370a4",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/CableTV.list"
+      },
+      "Global-Services/DAZN.list": {
+        "added": 12,
+        "count": 15,
+        "sha256": "b827cf3a943c27f6341f8ba05b0a49f5b574030b513cbc7616ecf840d2e0b8bb",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/DAZN.list"
+      },
+      "Global-Services/Dailymotion.list": {
+        "added": 5,
+        "count": 5,
+        "sha256": "7551395f26fd82bc0c08c39badcefd8af60e81b86e9f8fe736a46520842ddd3f",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/Dailymotion.list"
+      },
+      "Global-Services/Deezer.list": {
+        "added": 2,
+        "count": 2,
+        "sha256": "c97e8aedd31262a31ba0e945ef18412b4033176a29a6d125af3a4625585cf4e8",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/Deezer.list"
+      },
+      "Global-Services/DiscoveryPlus.list": {
+        "added": 10,
+        "count": 10,
+        "sha256": "2a8bac11f905bd2398d8000eb079f9f44250be49c9df8a6f67f1020d605d4af5",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/DiscoveryPlus.list"
+      },
+      "Global-Services/Fox.list": {
+        "added": 248,
+        "count": 251,
+        "sha256": "daa19db026470f3e4c9800cc148ee4e674dfd4db01dd1b691c9063914fff1bf3",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/Fox.list"
+      },
+      "Global-Services/FuboTV.list": {
+        "added": 2,
+        "count": 2,
+        "sha256": "99b0caa805df5482ae64d823e0bff83ec30c403e1c1052dccbae2c87cd528dc6",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/FuboTV.list"
+      },
+      "Global-Services/HBO.list": {
+        "added": 12,
+        "count": 75,
+        "sha256": "5d30c5c2789150a090c54892eb198d95cc3fe5fe4ef683de46be65afe350eb19",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/HBO.list"
+      },
+      "Global-Services/HamiVideo.list": {
+        "added": 6,
+        "count": 6,
+        "sha256": "c5c9f76e81f82ca35b2e82e320ff0b16f6c00f34b7117985625a8ec3ad22d350",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/HamiVideo.list"
+      },
+      "Global-Services/Hulu.list": {
+        "added": 7,
+        "count": 55,
+        "sha256": "d57d74ec0ae7d367c7214c9bfe6ba6452da4e8e53b344631cf35e0112166a0c3",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/Hulu.list"
+      },
+      "Global-Services/ITV.list": {
+        "added": 2,
+        "count": 2,
+        "sha256": "4d904b18a84ffc2a53cebd7a82c32c49a9c62055229b90f2c782661d92057a40",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/ITV.list"
+      },
+      "Global-Services/JOOX.list": {
+        "added": 1,
+        "count": 1,
+        "sha256": "16489f79bcd93359f894e72f2ffec1f18e6e3775210162f168b9beca511bb1e6",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/JOOX.list"
+      },
+      "Global-Services/KKBOX.list": {
+        "added": 9,
+        "count": 9,
+        "sha256": "2688d6884f86a429854fac207ad46f36f3e355047ae934b7a0b67e2f06538a06",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/KKBOX.list"
+      },
+      "Global-Services/LiTV.list": {
+        "added": 3,
+        "count": 3,
+        "sha256": "75508de83832d56fb254402666b66fd406389e25d91b5134178eb528186c3cd9",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/LiTV.list"
+      },
+      "Global-Services/LineTV.list": {
+        "added": 4,
+        "count": 4,
+        "sha256": "d6d8cb0883cec9408ba3f70005d8f66647e53003ba3b2662b2d5338a201562ac",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/LineTV.list"
+      },
+      "Global-Services/MOOV.list": {
+        "added": 1,
+        "count": 2,
+        "sha256": "bfde99bd9ba74dda1295664215eeb67222f3db42a3bd19ef164559af2f93b01b",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/MOOV.list"
+      },
+      "Global-Services/MeWatch.list": {
+        "added": 1,
+        "count": 1,
+        "sha256": "81f753752d60a9a5a63744690755f31a926958978edafc87ec089317aa155972",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/MeWatch.list"
+      },
+      "Global-Services/My5.list": {
+        "added": 2,
+        "count": 2,
+        "sha256": "ef11cfff13fd63a12751752f9990f7b67294a6aa2bb83feaeff49f43e58640f3",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/My5.list"
+      },
+      "Global-Services/NBC.list": {
+        "added": 44,
+        "count": 44,
+        "sha256": "ac05d42ed2087732a517cd5e19a70d0adfe7ce77531b434f7043c9057628f28b",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/NBC.list"
+      },
+      "Global-Services/NaverTV.list": {
+        "added": 2,
+        "count": 2,
+        "sha256": "f471a95ec935969b7f95b8b01b8510114eb87df7b0a4e733edf2dc83e2316a13",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/NaverTV.list"
+      },
+      "Global-Services/Niconico.list": {
+        "added": 11,
+        "count": 11,
+        "sha256": "2bd4c4ee951abd3d6f3c528f3e19a46d5b12ef5f9a9f06a5aba823813cbe7dae",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/Niconico.list"
+      },
+      "Global-Services/PBS.list": {
+        "added": 1,
+        "count": 1,
+        "sha256": "aadda645e64bb288daf3a66ea9613d3d16119859c64a089c4bb75331c5849cc9",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/PBS.list"
+      },
+      "Global-Services/Pandora.list": {
+        "added": 2,
+        "count": 2,
+        "sha256": "bacad01a9cbce78d43662449eb72e166952588351edd6d6611d99ab0c8a6df02",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/Pandora.list"
+      },
+      "Global-Services/Qobuz.list": {
+        "added": 31,
+        "count": 31,
+        "sha256": "7f950ee0eab3067627309dd8f904579efabf89cb7d3a760e017bddf1e1e6e679",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/Qobuz.list"
+      },
+      "Global-Services/RTHK.list": {
+        "added": 2,
+        "count": 2,
+        "sha256": "1fee6ad0ae79f0b0c1f4d1b68eca1c4b04292469cbe2e009d6c7d574763f65ce",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/RTHK.list"
+      },
+      "Global-Services/SkyGO.list": {
+        "added": 12,
+        "count": 13,
+        "sha256": "5b81661d79a6272eba1992559553459944a212cd2406c2af341884fc0ea2248b",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/SkyGO.list"
+      },
+      "Global-Services/SoundCloud.list": {
+        "added": 3,
+        "count": 4,
+        "sha256": "672e40596d741f4b4b82fa894062f2b327cd3bbf1f6d6c5a4bad4a6e67ea6865",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/SoundCloud.list"
+      },
+      "Global-Services/TIDAL.list": {
+        "added": 3,
+        "count": 3,
+        "sha256": "159bff69eaaf4aeef548d577e9b0346cf3171ca905658f7c1952652f2c097cb9",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/TIDAL.list"
+      },
+      "Global-Services/TVB.list": {
+        "added": 19,
+        "count": 19,
+        "sha256": "a0a17fa891dc2414f0e0d279044bd580835058767f99ed4a272c9fa1bf6e2881",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/TVB.list"
+      },
+      "Global-Services/TVER.list": {
+        "added": 5,
+        "count": 6,
+        "sha256": "38460ee59771c04abf7827a58c660cfe3875dce776c832e0463946aa3e43928c",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/TVER.list"
+      },
+      "Global-Services/VidolTV.list": {
+        "added": 1,
+        "count": 1,
+        "sha256": "6818b2ab24cf6b7b70934ba52231a13d90f4b4141136e0a7ab7c0f5a76b4dff5",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/VidolTV.list"
+      },
+      "Global-Services/Viki.list": {
+        "added": 6,
+        "count": 6,
+        "sha256": "e5206be172eb8f6063a1d497d4be48e6085c8965b5341d6294eb87ce87923d6e",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/Viki.list"
+      },
+      "Global-Services/Vimeo.list": {
+        "added": 16,
+        "count": 16,
+        "sha256": "7cbdcc62e6cf0f79d5328ea4a7c092a578e46e6fe2d159246e92518b71362798",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/Vimeo.list"
+      },
+      "Global-Services/ViuTV.list": {
+        "added": 2,
+        "count": 3,
+        "sha256": "7692465e8b39c4aee9950adb8eda0ec0e66e6484be5f99f197d0ec9332dc7785",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/ViuTV.list"
+      },
+      "Global-Services/ZeeTV.list": {
+        "added": 9,
+        "count": 9,
+        "sha256": "635d35752c7852b16d6d64883fbc384791f907d5db29b3230edab6de588d1fc2",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/ZeeTV.list"
+      },
+      "Global-Services/iQIYI-Intl.list": {
+        "added": 0,
+        "count": 5,
+        "sha256": "345bc309a8d0e4aaa0b1b707c011ea838d321c1fd9fec6ac9b5811154799b6da",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/iQIYI-Intl.list"
+      },
+      "PROXY/Twitch.list": {
+        "added": 9,
+        "count": 9,
+        "sha256": "405808501d5444ef358663567bec6e21ab5005bb5a0d809ca0786a87777e7081",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Twitch.list"
+      }
+    },
+    "merged_sha256": "13488cc67eb13534125bd4d1d9fe5519622f20c6a9fa9769c92699b6ad0daf29",
+    "sha256": "13488cc67eb13534125bd4d1d9fe5519622f20c6a9fa9769c92699b6ad0daf29",
     "sources": {
       "disney": {
         "count": 222,
@@ -241,7 +1111,17 @@
     }
   },
   "microsoft": {
-    "count": 713,
+    "base_count": 713,
+    "count": 819,
+    "firefly": {
+      "Microsoft.list": {
+        "added": 106,
+        "count": 636,
+        "sha256": "4f7dedba2ab8e247c03c464f51f4b31c1dba7e83cab82340976c8e58be8eef8e",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Microsoft.list"
+      }
+    },
+    "merged_sha256": "11f06ff0168afe15bb384eb6dacbbe6e3ff027ce80b6b8d3f0cecc129042fc7e",
     "sha256": "0c8778eff6cea2a7997bba0d27bcf327aaeecfb745644ec5a5d55746ff2f006f",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/microsoft.list"
   },
@@ -251,7 +1131,17 @@
     "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Domestic-Services/NeteaseMusic.list"
   },
   "netflix": {
-    "count": 24,
+    "base_count": 24,
+    "count": 27,
+    "firefly": {
+      "Global-Services/Netflix.list": {
+        "added": 3,
+        "count": 27,
+        "sha256": "937ffd72b279d3d440135a710f5401ad51c183846439613e7ac228b87884a151",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/Netflix.list"
+      }
+    },
+    "merged_sha256": "18a72bd58d660958535e7285094507e62a3d7612509c5a0da24b35a814a09fbe",
     "sha256": "125b0767cd787387d77bb0b42444418e96d23eedd2f941188c00bd613de4f720",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/netflix.list"
   },
@@ -263,7 +1153,7 @@
   "privacy": {
     "count": 557,
     "sha256": "6598a2b1324773b1ea4e875c8792d47eb1aa56cbfb233b6e78335006f39593a4",
-    "source": "https://raw.githubusercontent.com/easylist/easylist/c38284304337ec621047f0915a54f104d286cb36/easyprivacy/easyprivacy_trackingservers_general.txt"
+    "source": "https://raw.githubusercontent.com/easylist/easylist/b9507ffe51f910e620365af3c65623952c31035f/easyprivacy/easyprivacy_trackingservers_general.txt"
   },
   "privacy-extra": {
     "count": 19,
@@ -276,17 +1166,47 @@
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/private.txt"
   },
   "speedtest": {
-    "count": 20,
+    "base_count": 20,
+    "count": 65,
+    "firefly": {
+      "SpeedTest.list": {
+        "added": 45,
+        "count": 47,
+        "sha256": "14c6319d6122b24a09ebbc89bcacf2758af9e50e563f9aecb6c2b2907a9fe199",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/SpeedTest.list"
+      }
+    },
+    "merged_sha256": "e7489d14d7d63c261e5978b3487da560906061112f7d31e75d9465725b8c5d6b",
     "sha256": "945e2a003086fdbe829770c25b7dca7a7e40492ac54f287f0e11a7a4f7fe0188",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/speedtest.list"
   },
   "spotify": {
-    "count": 28,
+    "base_count": 28,
+    "count": 29,
+    "firefly": {
+      "Global-Services/Spotify.list": {
+        "added": 1,
+        "count": 20,
+        "sha256": "5882d54e9cba5748b0675a83df5ebf6ef4d324ad1f16f06f5edcd567d927bb0a",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/Spotify.list"
+      }
+    },
+    "merged_sha256": "745a407198758c978d1151b80615177a43cde36242dbc77ad0a9a67d449945e4",
     "sha256": "c176d1b754c3796d7ac0a0416560210d320af9adc47bd01f06c536739c06be90",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/spotify.list"
   },
   "telegram": {
-    "count": 22,
+    "base_count": 22,
+    "count": 23,
+    "firefly": {
+      "PROXY/Telegram.list": {
+        "added": 1,
+        "count": 23,
+        "sha256": "52261bcccfd600b9c3b311295c7ec25d3125ee7bde17c88ad424c6a9eb8b5f78",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/PROXY/Telegram.list"
+      }
+    },
+    "merged_sha256": "0f3cbbeb782594335d997ea019857f8b38a1e561488e6710fd5459e2d83efe8a",
     "sha256": "88a543b8d6a68db65f5afb0f6f792eaf4f8441486c17cdf2ef284f3231d09343",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/telegram.list"
   },
@@ -296,12 +1216,32 @@
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/telegramcidr.txt"
   },
   "tiktok": {
-    "count": 40,
+    "base_count": 40,
+    "count": 46,
+    "firefly": {
+      "Global-Services/TikTok.list": {
+        "added": 6,
+        "count": 37,
+        "sha256": "50206343fd738f1f819d9f1ba62d04991153bd50722eb992774c26d5c7f37bcc",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/TikTok.list"
+      }
+    },
+    "merged_sha256": "5e94b7789a8dc84c7d2ae5b215debff442c71867e0e31b36dfa5538402fb6672",
     "sha256": "ec31533b1af61befaa7201b608cb9edefa74fe1ff11925d8a822868751ad6045",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/tiktok.list"
   },
   "youtube": {
+    "base_count": 194,
     "count": 194,
+    "firefly": {
+      "Global-Services/YouTube.list": {
+        "added": 0,
+        "count": 175,
+        "sha256": "795320ac04eb2bf8054f1627a3204976b07ddc2b60a55f5e65ce1505d6c69be5",
+        "source": "https://raw.githubusercontent.com/LM-Firefly/Rules/46309c3990de5e8dfeb1a009e598dbee77cad28f/Global-Services/YouTube.list"
+      }
+    },
+    "merged_sha256": "a37ca09e9a3c16aa3d8d33cfcfd6912a65404f8b57a873921799a955049646a8",
     "sha256": "e3769fa6de58b061f60aa28ee3d216ef3d5e4ec8b1e9732338e934bf352cb3ec",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/youtube.list"
   }

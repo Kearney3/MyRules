@@ -220,3 +220,6 @@ DOMAIN,disney.my.sentry.io
 DOMAIN,disneyplus.com.ssl.sc.omtrdc.net
 DOMAIN,espn.hb.omtrdc.net
 DOMAIN,espndotcom.tt.omtrdc.net
+DOMAIN-SUFFIX,dssedge.com
+DOMAIN-SUFFIX,abcnews.edgesuite.net
+DOMAIN-SUFFIX,dlp-media.com

@@ -5,7 +5,12 @@ from test_support import logical_profiles as profiles
 from profiles import ROUTES, MERGE, ICONS
 from update import ROOT
 
-samples = {'onedrive.live.com':'OneDrive','a.1drv.ms':'OneDrive','storage.live.com':'OneDrive',
+samples = {'www.cursor.com':'AI', 'huggingface.co':'AI', 'elevenlabs.io':'AI',
+           'api.groq.com':'AI', 'www.miguvideo.com':'国内媒体', 'www.acfun.cn':'国内媒体',
+           'www.twitch.tv':'影音', 'player.vimeo.com':'影音', 'www.dazn.com':'影音',
+           'tidal.com':'影音', 'www.kkbox.com':'影音', 'abema.tv':'影音', 'slack.com':'通讯',
+           'app.slack.com':'通讯', 'githubcopilot.com':'GitHub',
+           'onedrive.live.com':'OneDrive','a.1drv.ms':'OneDrive','storage.live.com':'OneDrive',
            'contoso.sharepoint.com':'微软服务','login.microsoftonline.com':'微软服务', 'www.apple.com':'苹果服务',
            'www.icloud.com':'苹果服务', 'www.bilibili.com':'Bilibili', 'v.qq.com':'国内媒体',
            'www.youtube.com':'YouTube', 'r1.googlevideo.com':'YouTube',

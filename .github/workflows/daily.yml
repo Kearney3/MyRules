@@ -30,6 +30,7 @@ jobs:
           python scripts/check.py
           python scripts/test_labels.py
           python scripts/test_sync.py
+          python scripts/test_firefly.py
           python scripts/test_routes.py
           python scripts/test_policies.py
           python scripts/test_dns.py

@@ -221,3 +221,6 @@ payload:
   - 'disneyplus.com.ssl.sc.omtrdc.net'
   - 'espn.hb.omtrdc.net'
   - 'espndotcom.tt.omtrdc.net'
+  - '+.dssedge.com'
+  - '+.abcnews.edgesuite.net'
+  - '+.dlp-media.com'

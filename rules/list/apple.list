@@ -1667,3 +1667,5 @@ DOMAIN,www.apple.com.edgekey.net.globalredir.akadns.net
 DOMAIN,www.apple.com
 DOMAIN,www.support.apple.com
 DOMAIN,xp.apple.com
+DOMAIN-SUFFIX,appstore.com
+DOMAIN-SUFFIX,reform-apple.com

@@ -1668,3 +1668,5 @@ payload:
   - 'www.apple.com'
   - 'www.support.apple.com'
   - 'xp.apple.com'
+  - '+.appstore.com'
+  - '+.reform-apple.com'

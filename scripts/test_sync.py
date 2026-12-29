@@ -17,12 +17,12 @@ with TemporaryDirectory() as temp:
           patch.object(update, 'FILES', {'openai': update.FILES['openai']}),
           patch.object(update, 'BUNDLES', {'ai': ('openai',)}),
           patch.object(update, 'fetch', return_value=source) as fetch):
-        update.build()
+        update.build(feeds={})
         ini = root / 'rules/list/ai.list'
         clash = root / 'rules/yaml/ai.yaml'
         assert 'DOMAIN-SUFFIX,host0.example.org' in ini.read_text()
         fetch.return_value = source.replace('+.host0.', 'new.')
-        update.build()
+        update.build(feeds={})
         assert 'DOMAIN,new.example.org\n' in ini.read_text() and 'host0.' not in ini.read_text()
         payload = yaml.safe_load(clash.read_text())['payload']
         assert 'new.example.org' in payload and '+.host0.example.org' not in payload
@@ -33,7 +33,7 @@ with TemporaryDirectory() as temp:
         for bad in ['', source + 'bad,REJECT', ''.join(source.splitlines(True)[:15])]:
             fetch.return_value = bad
             try:
-                update.build()
+                update.build(feeds={})
             except ValueError:
                 pass
             else:
@@ -55,7 +55,7 @@ with TemporaryDirectory() as temp:
           patch.object(update, 'FILES', sources),
           patch.object(update, 'BUNDLES', {'china-media': ('netease-music',)}),
           patch.object(update, 'fetch', return_value=music) as fetch):
-        update.build()
+        update.build(feeds={})
         fetch.assert_called_once_with('https://raw.githubusercontent.com/LM-Firefly/Rules/' +
                                       'b' * 40 + '/Domestic-Services/NeteaseMusic.list')
         domain_file = root / 'rules/yaml/china-media.yaml'
@@ -65,17 +65,50 @@ with TemporaryDirectory() as temp:
         assert '+.163yun.com' not in values and not any('/32' in entry for entry in values)
         assert ip_file.read_text().splitlines()[0] == 'IP-CIDR,39.105.63.0/32,no-resolve'
         fetch.return_value = music.replace('exact.', 'other.').replace('39.105.63.', '39.105.64.')
-        update.build()
+        update.build(feeds={})
         assert 'exact.example.org' not in domain_file.read_text() and 'other.example.org' in domain_file.read_text()
         assert '39.105.63.' not in ip_file.read_text() and '39.105.64.' in ip_file.read_text()
         for bad in ['DOMAIN-SUFFIX,163.com', 'IP-CIDR,1.1.1.0/24,no-resolve',
                     'IP-CIDR,127.0.0.1/32,no-resolve', 'FINAL,DIRECT']:
             fetch.return_value = music + bad
             try:
-                update.build()
+                update.build(feeds={})
             except ValueError:
                 pass
             else:
                 raise AssertionError('unsafe music rule accepted')
             assert 'other.example.org' in domain_file.read_text() and '39.105.64.' in ip_file.read_text()
 print('NetEase Music domain and IP synchronization passed')
+
+# The previous merged count must never be used to validate the primary source.
+with TemporaryDirectory() as temp:
+    root = Path(temp)
+    shutil.copytree(update.ROOT / 'custom', root / 'custom')
+    primary = ''.join(f'+.base{i}.org\n' for i in range(35))
+    supplement = ''.join(f'DOMAIN,extra{i}.net\n' for i in range(25)).encode()
+    feeds = {'github': ('PROXY/Github.list',)}
+    with (patch.object(update, 'ROOT', root),
+          patch.object(update, 'revision', return_value='c' * 40),
+          patch.object(update, 'FILES', {'github': update.FILES['github']}),
+          patch.object(update, 'BUNDLES', {}),
+          patch.object(update, 'fetch', return_value=primary),
+          patch.object(update.firefly, 'snapshot', return_value={'PROXY/Github.list': supplement}) as lm):
+        update.build(feeds=feeds)
+        manifest = root / 'rules/manifest.json'
+        stats = json.loads(manifest.read_text())['github']
+        assert stats['base_count'] == 35 and stats['count'] == 60
+        lm.return_value = {'PROXY/Github.list': supplement.replace(b'extra0.', b'new.')}
+        update.build(feeds=feeds)
+        outputs = [root / 'rules/list/github.list', root / 'rules/yaml/github.yaml']
+        for path in outputs:
+            assert 'new.net' in path.read_text() and 'extra0.net' not in path.read_text()
+        saved = {p:p.read_bytes() for p in [*outputs, manifest]}
+        lm.return_value = {'PROXY/Github.list': b'DOMAIN,broken.net\n'}
+        try:
+            update.build(feeds=feeds)
+        except ValueError:
+            pass
+        else:
+            raise AssertionError('truncated LM-Firefly list accepted')
+        assert all(p.read_bytes() == data for p, data in saved.items())
+print('Combined primary and supplemental refresh passed')

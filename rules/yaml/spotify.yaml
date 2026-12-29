@@ -27,3 +27,4 @@ payload:
   - 'heads4-ak-spotify-com.akamaized.net'
   - 'spotify.map.fastly.net'
   - 'spotify.map.fastlylb.net'
+  - '+.spotify.app.link'
