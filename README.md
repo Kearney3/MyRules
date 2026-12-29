@@ -13,20 +13,29 @@
 
 **已有 Clash Verge Rev 订阅**可直接添加[脚本覆写](https://raw.githubusercontent.com/Kearney3/MyRules/main/scripts/override.js)。脚本保留原有节点和节点提供者，替换策略组、规则集和规则，切换为规则模式。境外使用时将顶部 scene 改成 `"abroad"`。如果 DNS、链式代理等引用了旧策略组名，请先调整引用。
 
-## 六个策略组
+## 服务分流与地区节点
 
-| 策略组 | 国内默认 | 境外默认 | 用途 |
+更新旧配置时，请重新下载模板并填入原订阅，或更新 Clash 覆写脚本。仅刷新规则集不会创建新策略组。
+
+| 策略组 | 国内默认 | 境外默认 | 覆盖范围 |
 |---|---|---|---|
-| 节点 | 自选 | 自选 | 选择订阅中的一个出口 |
-| 大陆 | 直连 | 直连 | 大陆域名及已知大陆 IPv4 |
-| 海外 | 节点 | 直连 | 海外域名及未命中流量 |
+| 大陆 | 直连 | 直连 | 大陆域名和已知大陆 IPv4 |
+| 海外 | 节点 | 直连 | 海外域名和未命中流量 |
+| 微软服务 | 直连 | 直连 | Microsoft 365、OneDrive、Windows 等 |
+| 苹果服务 | 直连 | 直连 | Apple、iCloud、App Store 等 |
+| 国内媒体 | 跟随大陆 | 跟随大陆 | 哔哩哔哩、爱奇艺、腾讯视频、优酷、芒果 TV、网易云音乐等 |
+| GitHub | 跟随海外 | 跟随海外 | 主站、API、Raw、Pages、资源和 Copilot 等 |
 | AI | 跟随海外 | 跟随海外 | ChatGPT、Claude、Gemini 等 |
-| 影音 | 跟随海外 | 跟随海外 | YouTube、Netflix、Spotify 等 |
-| 通讯 | 跟随海外 | 跟随海外 | Telegram、WhatsApp、Signal、Discord 等 |
+| 影音 | 跟随海外 | 跟随海外 | 影音通用选择、Disney+ 等 |
+| YouTube、Spotify、Netflix | 各自跟随影音 | 各自跟随影音 | 三组可分别指定地区 |
+| 通讯 | 跟随海外 | 跟随海外 | WhatsApp、Signal、Discord 等 |
+| Telegram | 跟随通讯 | 跟随通讯 | Telegram 域名及 IPv4、IPv6 网段 |
 
-在境外需要回国时，先在「节点」选大陆出口，再把「大陆」切到「节点」。普通海外流量继续直连。六组共用一个节点选择器，无法同时固定两个不同代理出口。切换场景后若客户端保留了旧选择，请核对「海外」和「大陆」。
+**选择出口**。「节点」默认使用「全部节点」，也可选香港、台湾、日本、韩国、新加坡、美国、英国或中国大陆。地区组按照订阅名称中的地区、城市、代码和旗帜筛选，组内手选节点。无法识别的线路仍在「全部节点」。名称不代表真实出口，未匹配到线路的地区请勿选用。Clash 覆写仅有内联节点时会隐藏空地区组。
 
-优先级从高到低为私有域名和局域网地址、AI、影音、通讯、Telegram IP、海外域名、大陆域名、大陆 IPv4、海外兜底。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走兜底。模板沿用客户端基础网络能力，不开启 MITM 或安装证书。
+**分别指定地区**。例如 GitHub 选「日本节点」，Netflix 选「美国节点」，Telegram 选「新加坡节点」。境外只想看国内视频时，将「国内媒体」切到「大陆节点」即可，其他大陆网站继续直连。同一地区的服务共享该组当前选中的节点。
+
+**匹配顺序**。私有域名和局域网优先，其次为 AI、GitHub、独立影音平台、Telegram 域名和 IP、国内媒体、苹果服务、微软服务，再匹配通用影音、通讯、海外域名、大陆域名及大陆 IPv4，最后由海外兜底。GitHub 优先于微软，独立平台优先于通用影音和通讯。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走兜底。
 
 ## 独立规则集
 
@@ -66,7 +75,8 @@ GitHub Actions 每天北京时间 08:17 计划运行，也可在 [Actions](https
 
 - [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) 的 release 分支提供 private、direct、proxy、cncidr 和 telegramcidr。转换后保留精确域名与后缀语义，IP 加入 no-resolve。[GPL-3.0](licenses/surge-rules.txt)
 - [privacy-protection-tools/anti-AD](https://github.com/privacy-protection-tools/anti-AD) 提供 anti-ad-surge.txt，转换为两种广告列表。[MIT](licenses/anti-AD.txt)
-- AI、影音、通讯域名及局域网地址由本仓库[手动维护](scripts/update.py)，每日重建。每个来源的原始内容 SHA-256、固定版本链接及生成条数见[清单](rules/manifest.json)。
+- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo/geosite) 提供 GitHub、微软、苹果、YouTube、Spotify、Netflix 和 Telegram 域名，每日转换精确域名及后缀规则。[GPL-3.0](licenses/meta-rules-dat.txt)
+- 国内媒体、AI、通用影音、通讯域名及局域网地址由本仓库[手动维护](scripts/update.py)，每日重建。每个来源的原始内容 SHA-256、固定版本链接及生成条数见[清单](rules/manifest.json)。
 - 设计参考 [GFW 星标列表](https://github.com/stars/Kearney3/lists/gfw) 中的 [powerfullz/override-rules](https://github.com/powerfullz/override-rules) 和 [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules)。未将已归档的 blackmatrix7/ios_rule_script 作为更新依赖。
 
 ### 本地使用
@@ -85,6 +95,7 @@ python scripts/personalize.py surge cn
 ```sh
 python scripts/update.py
 python scripts/check.py
+python scripts/test_routes.py
 node scripts/check-js.js
 ```
 

@@ -11,11 +11,23 @@ from pathlib import Path
 from profiles import profiles
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = [('Loyalsoldier/surge-rules', 'release'), ('privacy-protection-tools/anti-AD', 'master')]
+SOURCES = [('Loyalsoldier/surge-rules', 'release'), ('privacy-protection-tools/anti-AD', 'master'),
+           ('MetaCubeX/meta-rules-dat', 'meta')]
 FILES = {'private': ('private.txt', 60), 'china': ('direct.txt', 60000),
          'global': ('proxy.txt', 15000), 'china-ip': ('cncidr.txt', 3000),
          'telegram-ip': ('telegramcidr.txt', 8), 'ads': ('anti-ad-surge.txt', 60000)}
+GEOSITES = {'github': 30, 'microsoft': 400, 'apple': 900, 'youtube': 90,
+            'spotify': 14, 'netflix': 14, 'telegram': 10}
+FILES.update({k: (f'geo/geosite/{k}.list', minimum) for k, minimum in GEOSITES.items()})
 LOCAL = {
+    'china-media': ('bilibili.com bilibili.tv bilibili.cn bilivideo.com bilivideo.cn bilivideo.net '
+                    'biliapi.net biliapi.com bilicdn1.com hdslb.com acgvideo.com b23.tv b22.top '
+                    'iqiyi.com iqiyipic.com qiyi.com qiyipic.com qy.net 71.am 71edge.com '
+                    'youku.com ykimg.com tudou.com soku.com v.qq.com video.qq.com v.smtcdns.com '
+                    'video.gtimg.com vv.video.qq.com wetv.vip mgtv.com hunantv.com hitv.com '
+                    'music.163.com music.126.net y.qq.com music.qq.com qqmusic.qq.com '
+                    'kugou.com kuwo.cn ximalaya.com douyu.com douyucdn.cn huya.com huyacdn.com '
+                    'cctv.com cntv.cn yangshipin.cn cctvpic.com tv.sohu.com pptv.com le.com'),
     'ai': 'openai.com chatgpt.com oaistatic.com oaiusercontent.com anthropic.com claude.ai claude.com claudeusercontent.com gemini.google.com generativelanguage.googleapis.com aistudio.google.com perplexity.ai grok.com x.ai',
     'media': 'youtube.com youtu.be youtube-nocookie.com googlevideo.com ytimg.com youtubei.googleapis.com netflix.com netflix.net nflxvideo.net nflximg.net nflxext.com nflxso.net disneyplus.com disney-plus.net dssott.com spotify.com scdn.co',
     'chat': 'telegram.org telegram.me telegram.dog t.me telegra.ph tdesktop.com whatsapp.com whatsapp.net wa.me signal.org discord.com discord.gg discordapp.com discordapp.net',
@@ -50,6 +62,8 @@ def parse(name, raw):
                 raise ValueError(line)
             item = str(net)
         else:
+            if name in GEOSITES:
+                line = line.removeprefix('+') if line.startswith('+.') else line
             if name == 'ads':
                 if not line.startswith('DOMAIN-SUFFIX,'):
                     raise ValueError(line)
@@ -76,7 +90,7 @@ def build():
         refs = list(pool.map(revision, SOURCES))
         urls = {}
         for name, (filename, _) in FILES.items():
-            i = int(name == 'ads')
+            i = 2 if name in GEOSITES else int(name == 'ads')
             urls[name] = f'https://raw.githubusercontent.com/{SOURCES[i][0]}/{refs[i]}/{filename}'
         data = dict(zip(urls, pool.map(fetch, urls.values())))
     for name, words in LOCAL.items():

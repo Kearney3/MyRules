@@ -28,6 +28,7 @@ jobs:
       - name: Validate profiles, rules and override
         run: |
           python scripts/check.py
+          python scripts/test_routes.py
           node scripts/check-js.js
       - name: Commit only validated changes
         run: |

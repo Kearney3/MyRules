@@ -1,13 +1,18 @@
 {
   "ads": {
-    "count": 105430,
-    "sha256": "49dc503e3aad7570e71a3d5d530f0d4a50024d40c64d6b8add98ef805abd1328",
-    "source": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/87ecaab199af369ead068829dae9f2e950e86365/anti-ad-surge.txt"
+    "count": 107233,
+    "sha256": "3f748cd5d5369b71935c511d0f2f083fa3600c0768d3363f5112367b908e277b",
+    "source": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/035a8c1756a96248cfe7ea664260891299fe802e/anti-ad-surge.txt"
   },
   "ai": {
     "count": 14,
     "sha256": "cf352d20c4e27b3709036f98cb25f30d7a49c3ee11c5e462a472a1a5aa5af0f5",
     "source": "scripts/update.py"
+  },
+  "apple": {
+    "count": 1668,
+    "sha256": "00129455f5fd9055fea7e7f2d6b6fa2b851a00640b560b44e95400dec2c2219b",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/apple.list"
   },
   "chat": {
     "count": 14,
@@ -24,6 +29,16 @@
     "sha256": "8c272e3b98f142ef246d854aa08a2e8746ababb08b291cce5cee601ba0335511",
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/cncidr.txt"
   },
+  "china-media": {
+    "count": 52,
+    "sha256": "929e9122c4f630f71056e5be5120e7927a2eaf8ac484abe5cfad009a58815927",
+    "source": "scripts/update.py"
+  },
+  "github": {
+    "count": 64,
+    "sha256": "c054d358e0ae0d07f18a48e6da19c6ac1d5d193a20e7520d54226509ab662c9a",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/github.list"
+  },
   "global": {
     "count": 26944,
     "sha256": "5b01f2a7444d003e87621c72985f2769d12d1dc88170482abb07cacf0d217c99",
@@ -39,14 +54,39 @@
     "sha256": "4643170cafb58e2c722e0907c01f7dd50c00b60baabaae863dde0171baa0e227",
     "source": "scripts/update.py"
   },
+  "microsoft": {
+    "count": 713,
+    "sha256": "0c8778eff6cea2a7997bba0d27bcf327aaeecfb745644ec5a5d55746ff2f006f",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/microsoft.list"
+  },
+  "netflix": {
+    "count": 24,
+    "sha256": "125b0767cd787387d77bb0b42444418e96d23eedd2f941188c00bd613de4f720",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/netflix.list"
+  },
   "private": {
     "count": 132,
     "sha256": "d2028cded1294f9851d04263e111df9e94c4b2d262d855e778a8cf77f552392c",
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/private.txt"
   },
+  "spotify": {
+    "count": 28,
+    "sha256": "c176d1b754c3796d7ac0a0416560210d320af9adc47bd01f06c536739c06be90",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/spotify.list"
+  },
+  "telegram": {
+    "count": 21,
+    "sha256": "2448b2699519cd258b10232fcacd01e89b7db04c8ce7fc860a4962518370a329",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/telegram.list"
+  },
   "telegram-ip": {
     "count": 12,
     "sha256": "0d7d5252552d4dfd75c5b76bab4bfdb3313c1946611e22039d06008c7ef3c678",
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/telegramcidr.txt"
+  },
+  "youtube": {
+    "count": 179,
+    "sha256": "f49ac374f30def59e3265156447309953b8bae7a25ae9694eafeec434f85b9b1",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/youtube.list"
   }
 }
