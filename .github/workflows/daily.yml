@@ -32,6 +32,7 @@ jobs:
           python scripts/test_policies.py
           python scripts/test_dns.py
           python scripts/test_icons.py
+          python scripts/test_sources.py
           node scripts/check-js.js
       - name: Commit only validated changes
         run: |

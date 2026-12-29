@@ -31,16 +31,12 @@
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/final.png"
     },
     {
-      "name": "个人节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/personal.png"
-    },
-    {
       "name": "香港节点",
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/hk.png"
     },
     {
       "name": "台湾节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/tw.png"
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/cn.png"
     },
     {
       "name": "日本节点",
@@ -165,6 +161,338 @@
     {
       "name": "游戏服务",
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/games.png"
+    },
+    {
+      "name": "法国节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fr.png"
+    },
+    {
+      "name": "德国节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/de.png"
+    },
+    {
+      "name": "意大利节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/it.png"
+    },
+    {
+      "name": "荷兰节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/nl.png"
+    },
+    {
+      "name": "俄罗斯节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ru.png"
+    },
+    {
+      "name": "印度节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/in.png"
+    },
+    {
+      "name": "印度尼西亚节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/id.png"
+    },
+    {
+      "name": "波兰节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/pl.png"
+    },
+    {
+      "name": "乌克兰节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ua.png"
+    },
+    {
+      "name": "越南节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/vn.png"
+    },
+    {
+      "name": "泰国节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/th.png"
+    },
+    {
+      "name": "瑞典节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/se.png"
+    },
+    {
+      "name": "芬兰节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fi.png"
+    },
+    {
+      "name": "瑞士节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ch.png"
+    },
+    {
+      "name": "西班牙节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/es.png"
+    },
+    {
+      "name": "爱尔兰节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ie.png"
+    },
+    {
+      "name": "比利时节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/be.png"
+    },
+    {
+      "name": "奥地利节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/at.png"
+    },
+    {
+      "name": "丹麦节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/dk.png"
+    },
+    {
+      "name": "巴西节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/br.png"
+    },
+    {
+      "name": "土耳其节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/tr.png"
+    },
+    {
+      "name": "Instagram",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/instagram.png"
+    },
+    {
+      "name": "WhatsApp",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/whatsapp.png"
+    },
+    {
+      "name": "Reddit",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/reddit.png"
+    },
+    {
+      "name": "Twitch",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/twitch.png"
+    },
+    {
+      "name": "Discord",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/discord.png"
+    },
+    {
+      "name": "Signal",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/signal.png"
+    },
+    {
+      "name": "X",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/x.png"
+    },
+    {
+      "name": "Facebook",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/facebook.png"
+    },
+    {
+      "name": "微信",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/wechat.png"
+    },
+    {
+      "name": "LINE",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/line.png"
+    },
+    {
+      "name": "ProtonMail",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/protonmail.png"
+    },
+    {
+      "name": "Gmail",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/gmail.png"
+    },
+    {
+      "name": "Chrome",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/googlechrome.png"
+    },
+    {
+      "name": "Google云端硬盘",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/googledrive.png"
+    },
+    {
+      "name": "GooglePlay",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/googleplay.png"
+    },
+    {
+      "name": "GoogleCloud",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/googlecloud.png"
+    },
+    {
+      "name": "Gemini",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/googlegemini.png"
+    },
+    {
+      "name": "Claude",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/claude.png"
+    },
+    {
+      "name": "Anthropic",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/anthropic.png"
+    },
+    {
+      "name": "Perplexity",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/perplexity.png"
+    },
+    {
+      "name": "HuggingFace",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/huggingface.png"
+    },
+    {
+      "name": "Cloudflare",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/cloudflare.png"
+    },
+    {
+      "name": "Docker",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/docker.png"
+    },
+    {
+      "name": "GitLab",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/gitlab.png"
+    },
+    {
+      "name": "Bitbucket",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/bitbucket.png"
+    },
+    {
+      "name": "npm",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/npm.png"
+    },
+    {
+      "name": "Python",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/python.png"
+    },
+    {
+      "name": "Linux",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/linux.png"
+    },
+    {
+      "name": "Android",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/android.png"
+    },
+    {
+      "name": "Steam",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/steam.png"
+    },
+    {
+      "name": "EpicGames",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/epicgames.png"
+    },
+    {
+      "name": "PlayStation",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/playstation.png"
+    },
+    {
+      "name": "Ubisoft",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ubisoft.png"
+    },
+    {
+      "name": "Crunchyroll",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/crunchyroll.png"
+    },
+    {
+      "name": "Plex",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/plex.png"
+    },
+    {
+      "name": "Emby",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/emby.png"
+    },
+    {
+      "name": "Jellyfin",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/jellyfin.png"
+    },
+    {
+      "name": "SoundCloud",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/soundcloud.png"
+    },
+    {
+      "name": "Deezer",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/deezer.png"
+    },
+    {
+      "name": "HBO",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/hbo.png"
+    },
+    {
+      "name": "Max",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/max.png"
+    },
+    {
+      "name": "AppleMusic",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/applemusic.png"
+    },
+    {
+      "name": "AppleTV",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/appletv.png"
+    },
+    {
+      "name": "知乎",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/zhihu.png"
+    },
+    {
+      "name": "百度",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/baidu.png"
+    },
+    {
+      "name": "阿里云",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/alibabacloud.png"
+    },
+    {
+      "name": "ChatGPT",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/chatgpt.png"
+    },
+    {
+      "name": "开发工具",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/developer.png"
+    },
+    {
+      "name": "云存储",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/storage.png"
+    },
+    {
+      "name": "局域网",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/lan.png"
+    },
+    {
+      "name": "邮件",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/mail.png"
+    },
+    {
+      "name": "白名单",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/allow.png"
+    },
+    {
+      "name": "屏蔽列表",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/block.png"
+    },
+    {
+      "name": "RSS",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/rss.png"
+    },
+    {
+      "name": "音乐",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/music.png"
+    },
+    {
+      "name": "购物",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/shopping.png"
+    },
+    {
+      "name": "DNS",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/dns.png"
+    },
+    {
+      "name": "直连",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/direct.png"
+    },
+    {
+      "name": "代理",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/proxy.png"
+    },
+    {
+      "name": "回国",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/return-cn.png"
+    },
+    {
+      "name": "故障诊断",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/diagnostics.png"
+    },
+    {
+      "name": "订阅",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/subscription.png"
     }
   ]
 }

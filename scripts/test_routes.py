@@ -30,7 +30,7 @@ for filename, body in profiles().items():
         assert [n for n in [*regions.values(), 'Russia', 'Australia', 'Business', '未知线路'] if re.search(pattern,n)] == [node]
     assert groups['国内媒体']['proxies'][0] == '大陆'
     assert groups['节点']['proxies'][0] == '自动选择'
-    assert groups['全部节点']['use'] == ['Subs']
+    assert groups['全部节点']['include-all'] is True
 assert ('telegram-ip','Telegram') in ROUTES
 pending = {**samples, 'dns.jd.com':'HTTPDNS', 'httpdns.music.163.com':'HTTPDNS',
            '17gouwuba.com':'防劫持', 'www.google-analytics.com':'隐私保护',

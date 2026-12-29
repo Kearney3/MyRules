@@ -3,7 +3,6 @@ from pathlib import Path
 import yaml
 
 BASE = 'https://raw.githubusercontent.com/Kearney3/MyRules/main/rules'
-SUB = 'https://example.invalid/subscription'
 PROBE = 'https://www.gstatic.com/generate_204'
 CUSTOM = [('custom-allow', 'DIRECT'), ('custom-reject', 'REJECT'), ('custom-direct', 'DIRECT'),
           ('custom-proxy', '节点'), ('custom-ai', 'AI')]
@@ -35,9 +34,8 @@ REGIONS = {name: f'(?i)({words}|(^|[^a-z])({codes})([^a-z]|$))'
            for name, (codes, words) in CODES.items()}
 
 
-PERSONAL = '(?i)(个人|自建|私有|私人|private|personal|(^|[^a-z])vps([^a-z]|$))'
-OTHER = '(?i)^(?!.*(?:' + '|'.join(x[4:] for x in [*REGIONS.values(), PERSONAL]) + ')).+$'
-FILTERS = {**REGIONS, '其他节点': OTHER, '个人节点': PERSONAL}
+OTHER = '(?i)^(?!.*(?:' + '|'.join(x[4:] for x in REGIONS.values()) + ')).+$'
+FILTERS = {**REGIONS, '其他节点': OTHER}
 EXITS = ['自动选择', '故障转移', '全部节点', *FILTERS]
 
 
@@ -53,7 +51,7 @@ def routes(full):
 
 
 def category(name):
-    if name in ('节点', '全部节点', '自动选择', '故障转移', '大陆', '海外', '兜底', '个人节点'):
+    if name in ('节点', '全部节点', '自动选择', '故障转移', '大陆', '海外', '兜底'):
         return '常用'
     if name in FILTERS:
         return '地区'
@@ -127,23 +125,30 @@ def yaml_dns(domestic):
             'nameserver-policy': {'+.' + name: dns for name, dns in policy.items()}}
 
 
-def ini(domestic, loon, full=False):
-    lines = ['# 请先替换 example.invalid 订阅地址', '[General]', *ini_dns(domestic, loon), '']
+def ini(domestic, loon, full=False, subscription=None):
+    lines = ['# 在本地添加节点或订阅后使用。', '[General]', *ini_dns(domestic, loon), '',
+             '[Proxy]', '# 在此添加本地节点', '']
     if loon:
-        lines += ['[Remote Proxy]', f'Subs = {SUB},enabled=true', '', '[Remote Filter]']
-        lines.extend(f'{name}筛选 = NameRegex,Subs,FilterKey="{pattern}"'
+        lines += ['[Remote Proxy]']
+        if subscription:
+            lines.append(f'Subs = {subscription},enabled=true')
+        lines += ['', '[Remote Filter]', '可用节点 = NameRegex,FilterKey=".*"']
+        lines.extend(f'{name}筛选 = NameRegex,FilterKey="{pattern}"'
                      for name, pattern in FILTERS.items())
-        lines += ['', '[Proxy Group]', '全部节点 = select,Subs']
-
+        lines += ['', '[Proxy Group]', '全部节点 = select,可用节点']
+        source = '可用节点'
     else:
-        lines += ['[Proxy Group]', f'全部节点 = select,policy-path={SUB},update-interval=86400']
-    source = 'Subs' if loon else 'include-other-group=全部节点'
+        members = 'include-all-proxies=true'
+        if subscription:
+            members += f',policy-path={subscription},update-interval=86400'
+        lines += ['[Proxy Group]', f'全部节点 = select,{members}']
+        source = 'include-other-group=全部节点'
     test = f'url={PROBE},interval=300'
     lines += [f'自动选择 = url-test,{source},{test},tolerance=80',
               f'故障转移 = fallback,{source},{test}']
     for name, pattern in FILTERS.items():
         members = f'{name}筛选' if loon else f'{source},policy-regex-filter="{pattern}"'
-        policy = f'select,{members}' if name == '个人节点' else f'url-test,{members},{test},tolerance=80'
+        policy = f'url-test,{members},{test},tolerance=80'
         lines.append(f'{name} = {policy}')
     lines.extend(f"{k} = select,{','.join(v)}" for k, v in groups(domestic, full).items())
     for i in range(lines.index('[Proxy Group]') + 1, len(lines)):
@@ -160,7 +165,7 @@ def ini(domestic, loon, full=False):
     return '\n'.join(lines + ['FINAL,兜底' if loon else 'FINAL,兜底,dns-failed', ''])
 
 
-def clash(domestic, scene, full=False):
+def clash(domestic, scene, full=False, subscription=None):
     providers, rules = {}, []
     for name, policy in routes(full):
         ip = name.endswith('-ip')
@@ -168,29 +173,32 @@ def clash(domestic, scene, full=False):
                                url=f'{BASE}/yaml/{name}.yaml',
                                path=f'./ruleset/myrules-{name}.yaml', interval=86400)
         rules.append(f'RULE-SET,{name},{policy}' + (',no-resolve' if ip else ''))
-    nodes = dict(type='http', url=SUB, interval=86400, path=f'./providers/myrules-{scene}.yaml',
-                 **{'health-check': dict(enable=True, url=PROBE, interval=300)})
-    selectors = [dict(name='全部节点', type='select', use=['Subs'])]
+    nodes = {'proxies': [], 'proxy-providers': {}}
+    if subscription:
+        nodes['proxy-providers']['Subs'] = {
+            'type': 'http', 'url': subscription, 'interval': 86400,
+            'path': f'./providers/myrules-{scene}.yaml',
+            'health-check': dict(enable=True, url=PROBE, interval=300)}
+    selectors = [dict(name='全部节点', type='select', **{'include-all': True})]
     for name, pattern in {'自动选择': '', '故障转移': '', **FILTERS}.items():
-        group = dict(name=name, type='select', use=['Subs'])
+        group = {'name': name, 'include-all': True, 'url': PROBE, 'interval': 300,
+                 'type': 'fallback' if name == '故障转移' else 'url-test'}
         if pattern:
             group['filter'] = pattern
-        if name != '个人节点':
-            group.update(type='fallback' if name == '故障转移' else 'url-test', url=PROBE, interval=300)
-            if group['type'] == 'url-test':
-                group['tolerance'] = 80
+        if group['type'] == 'url-test':
+            group['tolerance'] = 80
         selectors.append(group)
     selectors.extend(dict(name=k, type='select', proxies=v) for k, v in groups(domestic, full).items())
     for item in selectors:
         item['icon'] = ICONS[item['name']]
     selectors.sort(key=lambda g: ['常用', '服务', '防护', '地区'].index(category(g['name'])))
-    return yaml.safe_dump({'mode': 'rule', 'dns': yaml_dns(domestic), 'proxy-providers': {'Subs': nodes},
+    return yaml.safe_dump({'mode': 'rule', 'dns': yaml_dns(domestic), **nodes,
                            'proxy-groups': selectors,
                            'rule-providers': providers, 'rules': rules + ['MATCH,兜底']},
                           allow_unicode=True, sort_keys=False)
 
 
-def profiles():
+def profiles(subscription=None):
     files = {}
     for scene in ['cn', 'abroad']:
         domestic = scene == 'cn'
@@ -200,7 +208,7 @@ def profiles():
             for full in (False, True):
                 folder = 'profiles/full' if full else 'profiles'
                 files[f'{folder}/{client}/{scene}.{ext}'] = (
-                    ini(domestic, client == 'loon', full) if is_ini else clash(domestic, scene, full))
+                    ini(domestic, client == 'loon', full, subscription) if is_ini else clash(domestic, scene, full, subscription))
     return files
 
 

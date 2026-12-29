@@ -3,7 +3,7 @@ import argparse
 import getpass
 from pathlib import Path
 from urllib.parse import urlsplit
-from profiles import SUB, profiles
+from profiles import profiles
 
 parser = argparse.ArgumentParser()
 parser.add_argument('client', choices=['loon', 'surge', 'stash', 'clash'])
@@ -19,5 +19,5 @@ name = ('full/' if args.full else '') + f'{args.client}/{args.scene}.{ext}'
 out = Path(__file__).resolve().parents[1] / 'local' / name
 out.parent.mkdir(parents=True, exist_ok=True)
 with out.open('x') as f:
-    f.write(profiles()['profiles/' + name].replace(SUB, url))
+    f.write(profiles(url)['profiles/' + name])
 print(out)

@@ -16,7 +16,9 @@ for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
     assert.ok(!cfg.dns.fallback);
     assert.equal(cfg.dns.nameserver[0],scene === "cn" ? "https://223.5.5.5/dns-query" : "https://1.1.1.1/dns-query");
     const groups = Object.fromEntries(cfg["proxy-groups"].map(g => [g.name, g]));
-    assert.equal(cfg["proxy-groups"].length, (input.proxies && !input["proxy-providers"] ? 34 : 40) - (full ? 0 : 10));
+    assert.equal(cfg["proxy-groups"].length, (input.proxies && !input["proxy-providers"] ? 34 : 39) - (full ? 0 : 10));
+    assert.ok(!groups["个人节点"]);
+    assert.equal(groups["台湾节点"]?.icon, groups["大陆节点"]?.icon);
     assert.equal(groups["海外"].proxies[0], scene === "cn" ? "节点" : "DIRECT");
     assert.equal(groups["兜底"].proxies[0], scene === "cn" ? "海外" : "DIRECT");
     assert.deepEqual([...groups["广告过滤"].proxies], ["REJECT", "DIRECT", "兜底"]);

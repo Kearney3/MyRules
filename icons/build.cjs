@@ -6,8 +6,8 @@ const rows = [
   ["节点","nodes","route","2474ed"],["自动选择","auto","zap","009a88"],
   ["故障转移","fallback","repeat-2","d97813"],["全部节点","manual","list-checks","506580"],
   ["大陆","mainland","house","d34b51"],["海外","world","globe","167ccc"],
-  ["兜底","final","life-buoy","7959c7"],["个人节点","personal","server","3c5879"],
-  ["香港节点","hk"],["台湾节点","tw"],["日本节点","jp"],["韩国节点","kr"],
+  ["兜底","final","life-buoy","7959c7"],
+  ["香港节点","hk"],["台湾节点","cn"],["日本节点","jp"],["韩国节点","kr"],
   ["新加坡节点","sg"],["美国节点","us"],["英国节点","gb"],["大陆节点","cn"],
   ["其他节点","others","map-pin","637996"],["广告过滤","ads","ban","df4049"],
   ["隐私保护","privacy","eye-off","7c51ba"],["防劫持","hijack","shield-check","008f75"],
@@ -23,21 +23,79 @@ const rows = [
   ["Speedtest","speedtest","gauge","4a4397"],["下载服务","download","download","126cbe"],
   ["游戏服务","games","gamepad-2","5246b8"]
 ];
+// Flat geographic badges, drawn for small policy menus.
+const rect = (color, x=0, y=0, w=128, h=128) =>
+  `<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="#${color}"/>`;
+const circle = (color, x, y, r) => `<circle fill="#${color}" cx="${x}" cy="${y}" r="${r}"/>`;
+function star(color,x,y,r) {
+  const points = Array.from({length:10},(_,i)=>{
+    const a = Math.PI*i/5-Math.PI/2, d = i%2 ? .43*r : r;
+    return [x+Math.cos(a)*d,y+Math.sin(a)*d].join(",");
+  });
+  return `<polygon fill="#${color}" points="${points.join(" ")}"/>`;
+}
+const stripes = (colors,vertical=false) => colors.split(" ").map((c,i,a)=>{
+  const n=128/a.length;
+  return vertical ? rect(c,n*i,0,n+1) : rect(c,0,n*i,128,n+1);
+}).join("");
+const red="e43340", white="ffffff", blue="21418b", green="17985a", gold="ffda35";
+const cross = (c,w,x=64) => rect(c,x-w/2,0,w)+rect(c,0,64-w/2,128,w);
+const badges = {
+  cn:rect("e32c32")+star(gold,43,64,35)+[[76,24],[98,47],[98,81],[76,104]].map(([x,y])=>star(gold,x,y,10)).join(""),
+  hk:rect("e42339")+Array.from({length:5},(_,i)=>`<path transform="rotate(${72*i} 64 64)" fill="white" d="M64 62Q26 34 71 14Q59 30 74 41Q82 51 64 62"/>`).join(""),
+  jp:rect(white)+circle("c91d42",64,64,35),
+  kr:rect(white)+'<g transform="rotate(30 64 64)"><circle cx="64" cy="64" r="36" fill="#184599"/><path fill="#e32c43" d="M28 64a36 36 0 0 1 72 0a18 18 0 0 0-36 0a18 18 0 0 1-36 0"/></g>',
+  sg:stripes(red+" "+white)+circle(white,45,34,24)+circle(red,54,31,21)+star(white,83,31,15),
+  us:stripes("cf3449 ffffff cf3449 ffffff cf3449 ffffff cf3449")+rect("223776",0,0,69,73)+star(white,34,36,24),
+  gb:rect(blue)+'<path stroke="#fff" stroke-width="17" d="M0 0L128 128M0 128L128 0"/>'+cross(white,38)+cross(red,22),
+  fr:stripes("183884 ffffff e33747",true),de:stripes("202437 db3239 ffcc22"),
+  it:stripes("159558 ffffff df3542",true),nl:stripes("c93440 ffffff 204887"),
+  ru:stripes("ffffff 2251aa e13a41"),in:stripes("ff913f ffffff 19894b")+circle(blue,64,64,14)+circle(white,64,64,8),
+  id:stripes("e42d3e ffffff"),pl:stripes("ffffff e5344b"),ua:stripes("1672ce ffd633"),
+  vn:rect("df2635")+star(gold,64,64,43),th:stripes("da2739 ffffff 27367d 27367d ffffff da2739"),
+  se:rect("116daf")+cross(gold,22,49),fi:rect(white)+cross("175298",25,50),
+  ch:rect("df2936")+rect(white,51,22,26,84)+rect(white,22,51,84,26),
+  es:stripes("c62939 ffc32b ffc32b c62939"),ie:stripes("149462 ffffff ff8834",true),
+  be:stripes("1e2028 ffda35 e43340",true),at:stripes("e73243 ffffff e73243"),
+  dk:rect("c92242")+cross(white,20,48),br:rect("10934f")+'<path fill="#ffdb39" d="M7 64L64 19L121 64L64 109Z"/>'+circle(blue,64,64,24),
+  tr:rect(red)+circle(white,52,64,36)+circle(red,63,64,30)+star(white,91,64,17)
+};
+rows.push(...Object.entries({fr:"法国",de:"德国",it:"意大利",nl:"荷兰",ru:"俄罗斯",in:"印度",id:"印度尼西亚",pl:"波兰",ua:"乌克兰",vn:"越南",th:"泰国",se:"瑞典",fi:"芬兰",ch:"瑞士",es:"西班牙",ie:"爱尔兰",be:"比利时",at:"奥地利",dk:"丹麦",br:"巴西",tr:"土耳其"}).map(([id,n])=>[n+"节点",id]));
+const brands = {
+  instagram:"Instagram e14081",whatsapp:"WhatsApp 10aa63",reddit:"Reddit f45223",twitch:"Twitch 8549e8",
+  discord:"Discord 5965ed",signal:"Signal 3078e8",x:"X 15171b",facebook:"Facebook 2672ed",
+  wechat:"微信 10ad52",line:"LINE 09ae47",protonmail:"ProtonMail 7253df",gmail:"Gmail de4140",
+  googlechrome:"Chrome 3475d8",googledrive:"Google云端硬盘 169763",googleplay:"GooglePlay 009fba",
+  googlecloud:"GoogleCloud 357cea",googlegemini:"Gemini 6260da",claude:"Claude d5724f",
+  anthropic:"Anthropic 302b29",perplexity:"Perplexity 117d80",huggingface:"HuggingFace e09a12",
+  cloudflare:"Cloudflare ec8215",docker:"Docker 167bd5",gitlab:"GitLab e75b25",bitbucket:"Bitbucket 235bd2",
+  npm:"npm c83636",python:"Python 336e9e",linux:"Linux 303440",android:"Android 138e5b",
+  steam:"Steam 143b59",epicgames:"EpicGames 242832",playstation:"PlayStation 194eb5",ubisoft:"Ubisoft 252c3b",
+  crunchyroll:"Crunchyroll f47424",plex:"Plex c68609",emby:"Emby 439b38",jellyfin:"Jellyfin 6159bc",
+  soundcloud:"SoundCloud ee5610",deezer:"Deezer 8640da",hbo:"HBO 322654",max:"Max 2045bb",
+  applemusic:"AppleMusic ec3e5d",appletv:"AppleTV 222632",zhihu:"知乎 2079ec",baidu:"百度 314bd8",alibabacloud:"阿里云 ef681b"
+};
+for (const [id,s] of Object.entries(brands)) {
+  const [name,color]=s.split(" ");
+  rows.push([name,id,"@"+id,color]);
+}
+rows.push(["ChatGPT","chatgpt","bot","129681"],["开发工具","developer","terminal","304b69"],
+ ["云存储","storage","hard-drive","2d78b6"],["局域网","lan","router","388777"],
+ ["邮件","mail","mail","4687da"],["白名单","allow","list-checks","199966"],
+ ["屏蔽列表","block","shield-ban","d73c4b"],["RSS","rss","rss","f18715"],
+ ["音乐","music","headphones","d14176"],["购物","shopping","shopping-bag","e56531"],
+ ["DNS","dns","database","5264bc"],["直连","direct","arrow-up-right","13986a"],
+ ["代理","proxy","send","346ddd"],["回国","return-cn","house","bf3043"],
+ ["故障诊断","diagnostics","stethoscope","287995"],["订阅","subscription","cloud-download","1869b9"]);
+
 const render = svg => new Resvg(svg).render().asPng();
 const assets = [], icons = [];
 const read = id => fs.readFileSync(require.resolve(id),"utf8");
 for (const [name, id, glyph, color] of rows) {
   let art;
   if (!glyph) {
-    let flag = read("flag-icons/flags/1x1/"+id+".svg");
-    if (id === "us") {
-      // Expand SVG markers explicitly for rasterizers without marker support.
-      let stars = "";
-      for (let y=0; y<9; y++) for (let x=0; x<6-y%2; x++)
-        stars += `<path transform="translate(${17+65*x+32.5*(y%2)} ${1+30.6*y})" fill="#fff" d="m15 0 9.3 28.6L0 11h30L5.7 28.6Z"/>`;
-      flag = flag.slice(0,flag.indexOf("<marker"))+stars+"</svg>";
-    }
-    art = '<g clip-path="url(#tile)"><g transform="scale(.25)">'+flag.slice(flag.indexOf(">")+1,flag.lastIndexOf("</svg>"))+'</g></g>';
+    if (!badges[id]) throw Error(id);
+    art = '<g clip-path="url(#tile)">'+badges[id]+'</g>';
   } else {
     const brand = glyph.startsWith("@");
     const svg = read(brand ? "simple-icons/icons/"+glyph.slice(1)+".svg" : "lucide-static/icons/"+glyph+".svg");
@@ -48,8 +106,11 @@ for (const [name, id, glyph, color] of rows) {
   const png = render('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128"><defs><clipPath id="tile"><rect width="128" height="128" rx="30"/></clipPath><linearGradient id="shine" x2="0" y2="1"><stop stop-color="white" stop-opacity=".13"/><stop offset="1" stop-opacity=".08"/></linearGradient></defs>'+art+'<rect x="1" y="1" width="126" height="126" rx="29" fill="none" stroke="#0f2235" stroke-opacity=".13" stroke-width="2"/></svg>');
   fs.writeFileSync(path.join(__dirname,"png",id+".png"),png);
   icons.push({name,url:"https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/"+id+".png"});
+  if (name === "台湾节点") continue;
   const i=assets.length;
-  assets.push('<image x="'+(20+i%7*92)+'" y="'+(20+Math.floor(i/7)*92)+'" width="72" height="72" xlink:href="data:image/png;base64,'+png.toString('base64')+'"/>');
+  assets.push('<image x="'+(20+i%12*78)+'" y="'+(20+Math.floor(i/12)*78)+'" width="58" height="58" xlink:href="data:image/png;base64,'+png.toString('base64')+'"/>');
 }
+// Keep older published Taiwan URLs visually consistent.
+fs.copyFileSync(path.join(__dirname,"png/cn.png"),path.join(__dirname,"png/tw.png"));
 fs.writeFileSync(path.join(__dirname,"MyRules.json"),JSON.stringify({name:"MyRules",description:"MyRules · 策略与地区",icons},null,2)+"\n");
-fs.writeFileSync(path.join(__dirname,"preview.png"),render('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="664" height="572"><rect width="100%" height="100%" rx="24" fill="#eef2f8"/>'+assets.join("")+'</svg>'));
+fs.writeFileSync(path.join(__dirname,"preview.png"),render('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="956" height="'+(20+78*Math.ceil(assets.length/12))+'"><rect width="100%" height="100%" rx="24" fill="#eef2f8"/>'+assets.join("")+'</svg>'));

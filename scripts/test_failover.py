@@ -126,12 +126,12 @@ for scene in ("cn", "abroad"):
                     scene,
                     [
                         (g, request(g)["now"])
-                        for g in ["自动选择", "故障转移", "其他节点", "个人节点"]
+                        for g in ["自动选择", "故障转移", "其他节点"]
                     ],
                     flush=True,
                 )
-                assert request("其他节点")["all"] == ["法国"]
-                assert request("个人节点")["all"] == ["VPS 私人"]
+                assert set(request("其他节点")["all"]) == {"法国", "VPS 私人"}
+                assert "VPS 私人" in request("全部节点")["all"]
                 assert request("自动选择")["now"] == "JP02"
                 assert request("故障转移")["now"] == "HK01"
                 request("节点", "故障转移")
