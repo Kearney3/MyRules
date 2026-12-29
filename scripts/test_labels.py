@@ -1,9 +1,10 @@
 """Check actual client-visible names, order, references and refresh settings."""
 import yaml
-from profiles import profiles, routes, groups, FILTERS
+from profiles import profiles, routes, groups, regions
 
 for path, body in profiles().items():
     full = '/full/' in path
+    active = regions(full)
     loon = '/loon/' in path
     if path.endswith('.yaml'):
         doc = yaml.safe_load(body)
@@ -19,23 +20,32 @@ for path, body in profiles().items():
                    for r in rows if ' = select,' in r and '全部节点 = ' not in r}
         if loon:
             assert '节点筛选' not in body
-            for region in FILTERS:
+            for region in active:
                 assert f'\n{region} = NameRegex,' in body and f' = url-test,{region},' in body
             targets = [r.split('policy=')[1].split(',')[0] for r in body.splitlines() if ',policy=' in r]
         else:
-            assert body.count('include-other-group=🗂️ 全部节点,') == 11
+            assert body.count('include-other-group=🗂️ 全部节点,') == len(active) + 2
             targets = [r.split(',')[2] for r in body.splitlines() if r.startswith('RULE-SET,')]
             assert body.count('update-interval=21600') == len(targets)
         assert 'FINAL,🐟 漏网之鱼' in body
-    assert names[-14:-11] == ['🧭 HTTPDNS', '🐟 漏网之鱼', '🇭🇰 香港节点']
+    assert names[-len(active)-5:-len(active)-2] == ['🧭 HTTPDNS', '🐟 漏网之鱼', '🗂️ 全部节点']
     if '/surge/' in path:
-        assert ',category=最终分流,' in rows[-13]
+        assert ',category=最终分流,' in rows[-len(active)-4]
     assert choices['🚀 节点选择'][0] == '⚡ 自动选择'
-    assert choices['🚀 节点选择'][-1] == 'DIRECT' and choices['🚀 节点选择'].count('DIRECT') == 1
-    assert names[0] == '🚀 节点选择' and names[-3:] == ['🗂️ 全部节点','⚡ 自动选择','🔁 故障转移']
+    assert choices['🚀 节点选择'][2] == 'DIRECT' and choices['🚀 节点选择'].count('DIRECT') == 1
+    assert names[0] == '🚀 节点选择' and names[-len(active)-3:-len(active)] == ['🗂️ 全部节点','⚡ 自动选择','🔁 故障转移']
     from profiles import LABELS, label
-    assert names == [v for k,v in LABELS.items() if k in groups('/cn.' in path,full) or k in FILTERS or k in ('全部节点','自动选择','故障转移')]
-    assert names[-12:-3] == [label(k) for k in FILTERS]
+    assert names == [v for k,v in LABELS.items() if k in groups('/cn.' in path,full) or k in active or k in ('全部节点','自动选择','故障转移')]
+    assert names[-len(active):] == [label(k) for k in active]
+    assert sum(map(len, choices.values())) == (118 if full else 65)
+    assert all(v.count('DIRECT') == 1 for v in choices.values())
+    def visit(name, path=()):
+        assert name not in path
+        for option in choices.get(name, []):
+            assert option in names or option in ('DIRECT', 'REJECT')
+            visit(option, (*path, name))
+    for name in choices:
+        visit(name)
     assert len(set(names)) == len(names) and all(ord(n[0]) >= 0x2000 and ' ' in n for n in names)
     assert targets == [label(p) for _,p in routes(full)]
     assert choices == {label(k):list(map(label,v)) for k,v in groups('/cn.' in path,full).items()}

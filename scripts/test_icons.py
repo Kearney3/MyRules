@@ -14,10 +14,10 @@ assert not set(LABELS).intersection(icons)
 assert icons[label('台湾节点')] == icons[label('大陆节点')]
 assert icons['🐟 漏网之鱼'].endswith('/fish.png')
 # Independent menu-order check catches swapped artwork even if every client agrees.
-expected = ('rocket china world robot github google apple microsoft onedrive china-media '
+expected = ('rocket world china robot github google apple microsoft onedrive china-media '
             'bilibili media youtube netflix spotify disney tiktok chat telegram games '
-            'inbox download speedtest ads shield lock compass fish hk cn '
-            'jp kr sg us gb cn earth folders auto fallback').split()
+            'inbox download speedtest ads shield lock compass fish folders auto fallback hk cn '
+            'jp sg us kr gb cn earth').split()
 assert [Path(icons[n]).stem for n in LABELS.values()] == expected
 for old, new in {'final':'fish', 'nodes':'rocket', 'ai':'robot', 'manual':'folders',
                  'privacy':'shield', 'hijack':'lock', 'httpdns':'compass', 'others':'earth',
@@ -50,7 +50,7 @@ for path, text in files.items():
         lines = text.split('[Proxy Group]\n')[1].split('\n\n')[0].splitlines()
         lookup = {line.split(' = ')[0]:line.split(key)[1].split(',')[0] for line in lines}
         assert len(lines)==len(lookup)
-    assert len(lookup) == (39 if full else 29)
+    assert len(lookup) == (39 if full else 26)
     assert all(icons[k]==v for k,v in lookup.items())
     assert set(map(label, ('GitHub','OneDrive','AI','广告过滤','隐私保护','防劫持','HTTPDNS','兜底'))) <= lookup.keys()
     used.update(lookup)

@@ -31,15 +31,26 @@ CODES = {
     '新加坡节点': ('SG|SGP|SIN', '新加坡|狮城|獅城|Singapore|🇸🇬'),
     '美国节点': ('US|USA|LAX|SJC|SEA|NYC', '美国|美國|洛杉矶|洛杉磯|纽约|紐約|西雅图|硅谷|United States|Los Angeles|San Jose|Seattle|New York|🇺🇸'),
     '英国节点': ('UK|GB|GBR|LHR', '英国|英國|伦敦|倫敦|United Kingdom|London|🇬🇧'),
-    '大陆节点': ('CN|CHN|SHA|PEK', '中国大陆|中國大陸|大陆|大陸|回国|回國|北京|上海|广州|廣州|深圳|Mainland China|Beijing|Shanghai|Guangzhou|Shenzhen|🇨🇳'),
+    '大陆节点': ('CN(?!2(?:[^0-9]|$))|CHN|SHA|PEK', '中国大陆|中國大陸|大陆|大陸|回国|回國|回中|北京|上海|广州|廣州|深圳|Mainland China|China Mainland|回大陆|回大陸|Beijing|Shanghai|Guangzhou|Shenzhen|🇨🇳'),
 }
 REGIONS = {name: f'(?i)({words}|(^|[^a-z])({codes})([^a-z]|$))'
            for name, (codes, words) in CODES.items()}
 
 
-OTHER = '(?i)^(?!.*(?:' + '|'.join(x[4:] for x in REGIONS.values()) + ')).+$'
-FILTERS = {**REGIONS, '其他节点': OTHER}
-EXITS = ['自动选择', '故障转移', '全部节点', *FILTERS]
+# Match subscription notices without discarding unknown but usable node names.
+NOTICE = (r'剩余流量|流量剩余|剩餘流量|流量剩餘|到期时间|到期時間|套餐到期|过期时间|'
+          r'套餐已过期|订阅已过期|订阅过期|已到期|剩余[:：]|到期[:：]|重置时间|距离下次重置|下次重置|官网地址|订阅到期|流量已用完|'
+          r'traffic remaining|remaining traffic|expires? (?:on|at)|expiry date')
+VALID = f'(?i)^(?!.*(?:{NOTICE})).+'
+AUTO = f"(?i)^(?!.*(?:{NOTICE}|{REGIONS['大陆节点'][4:]})).+"
+CORE = ['香港节点', '台湾节点', '日本节点', '新加坡节点', '美国节点', '大陆节点']
+OTHER = '|'.join(x[4:] for x in REGIONS.values())
+FILTERS = {k: f'(?i)^(?!.*(?:{NOTICE})).*{v[4:]}' for k, v in REGIONS.items()}
+FILTERS['其他节点'] = f'(?i)^(?!.*(?:{NOTICE}|{OTHER})).+$'
+
+
+def regions(full):
+    return {k: FILTERS[k] for k in LABELS if k in FILTERS and (full or k in CORE)}
 
 
 # Stable keys also identify icons. Insertion order controls the client menu only.
@@ -87,14 +98,22 @@ def groups(domestic, full=True):
     if not full:
         defaults = {k: v for k, v in defaults.items() if k not in MERGE}
         defaults['下载测速'] = 'DIRECT'
-    result = {'节点': [*EXITS, 'DIRECT']}
+    media = ['香港节点', '台湾节点', '日本节点', '新加坡节点', '美国节点']
+    extra = {
+        '大陆': ['大陆节点'], '国内媒体': ['大陆节点'],
+        'Bilibili': ['大陆节点', '香港节点', '台湾节点'],
+        'AI': ['美国节点', '日本节点', '新加坡节点'],
+        '影音': media, 'Netflix': media, 'Disney+': media,
+        'TikTok': ['日本节点', '新加坡节点', '美国节点'],
+        '通讯': ['香港节点', '新加坡节点'],
+        '游戏服务': ['香港节点', '日本节点', '新加坡节点', '美国节点'],
+        'Speedtest': ['全部节点'],
+    }
+    result = {'节点': ['自动选择', '故障转移', 'DIRECT', '全部节点', *regions(full)]}
     for name, first in defaults.items():
-        options = [first, '节点', 'DIRECT', *EXITS]
-        if first in ['影音', '通讯']:
-            options.insert(1, '海外')
+        options = [first, 'DIRECT', '节点', *extra.get(name, [])]
         result[name] = list(dict.fromkeys(options))
-    result['兜底'] = ['海外', 'DIRECT'] if domestic else ['DIRECT', '海外']
-    result['兜底'].extend(['节点', *EXITS])
+    result['兜底'] = ['海外', 'DIRECT', '节点'] if domestic else ['DIRECT', '海外', '节点']
     for name in ('广告过滤', '隐私保护', '防劫持', 'HTTPDNS'):
         result[name] = ['REJECT', 'DIRECT', '兜底']
     return result
@@ -149,21 +168,24 @@ def ini(domestic, loon, full=False, subscription=None):
         lines += ['[Remote Proxy]']
         if subscription:
             lines.append(f'Subs = {subscription},enabled=true')
-        lines += ['', '[Remote Filter]', '可用节点 = NameRegex,FilterKey=".*"']
+        lines += ['', '[Remote Filter]', f'可用节点 = NameRegex,FilterKey="{VALID}"',
+                  f'代理线路 = NameRegex,FilterKey="{AUTO}"']
         lines.extend(f'{name} = NameRegex,FilterKey="{pattern}"'
-                     for name, pattern in FILTERS.items())
+                     for name, pattern in regions(full).items())
         lines.append('')
         members = '可用节点'
-        source = '可用节点'
+        source = '代理线路'
     else:
         members = 'include-all-proxies=true'
         if subscription:
             members += f',policy-path={subscription},update-interval=86400'
         source = 'include-other-group=' + label('全部节点')
+        members += f',policy-regex-filter="{VALID}"'
+    automatic = source if loon else f'{source},policy-regex-filter="{AUTO}"'
     test = f'url={PROBE},interval=300'
-    definitions = {'全部节点': f'select,{members}', '自动选择': f'url-test,{source},{test},tolerance=80',
-                   '故障转移': f'fallback,{source},{test}'}
-    for name, pattern in FILTERS.items():
+    definitions = {'全部节点': f'select,{members}', '自动选择': f'url-test,{automatic},{test},tolerance=80',
+                   '故障转移': f'fallback,{automatic},{test}'}
+    for name, pattern in regions(full).items():
         members = name if loon else f'{source},policy-regex-filter="{pattern}"'
         definitions[name] = f'url-test,{members},{test},tolerance=80'
     for name, options in groups(domestic, full).items():
@@ -197,8 +219,8 @@ def clash(domestic, scene, full=False, subscription=None):
             'type': 'http', 'url': subscription, 'interval': 86400,
             'path': f'./providers/myrules-{scene}.yaml',
             'health-check': dict(enable=True, url=PROBE, interval=300)}
-    selectors = [dict(name='全部节点', type='select', **{'include-all': True})]
-    for name, pattern in {'自动选择': '', '故障转移': '', **FILTERS}.items():
+    selectors = [dict(name='全部节点', type='select', filter=VALID, **{'include-all': True})]
+    for name, pattern in {'自动选择': AUTO, '故障转移': AUTO, **regions(full)}.items():
         group = {'name': name, 'include-all': True, 'url': PROBE, 'interval': 300,
                  'type': 'fallback' if name == '故障转移' else 'url-test'}
         if pattern:

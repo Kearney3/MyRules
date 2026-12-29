@@ -9,7 +9,7 @@ from profiles import ROUTES
 for path, text in profiles().items():
     if path.endswith(".conf"):
         assert "自动选择 = url-test," in text and "故障转移 = fallback," in text
-        assert "节点 = select,自动选择,故障转移,全部节点," in text
+        assert "节点 = select,自动选择,故障转移,DIRECT,全部节点," in text
         assert "香港节点 = url-test," in text and "个人节点" not in text
         assert text.index("/custom-allow.list") < text.index("/ads.list")
         continue
@@ -23,7 +23,7 @@ for path, text in profiles().items():
         g = groups[name]
         assert g["type"] == kind and g["include-all"] is True and g["interval"] == 300
         assert g["url"].endswith("/generate_204")
-    assert groups["节点"]["proxies"][:3] == ["自动选择", "故障转移", "全部节点"]
+    assert groups["节点"]["proxies"][:4] == ["自动选择", "故障转移", "DIRECT", "全部节点"]
     services = [
         "Google",
         "TikTok",
@@ -34,9 +34,10 @@ for path, text in profiles().items():
         "游戏服务",
     ] if "/full/" in path else ["海外", "影音", "国内媒体", "通讯", "下载测速"]
     for name in services:
-        assert {"自动选择", "故障转移", "其他节点", "全部节点"} <= set(
-            groups[name]["proxies"]
-        )
+        options = groups[name]["proxies"]
+        assert {"节点", "DIRECT"} <= set(options)
+        assert not {"自动选择", "故障转移", "其他节点"}.intersection(options)
+        assert ("全部节点" in options) == (name == "Speedtest")
     if "/full/" in path:
         assert groups["Bilibili"]["proxies"][0] == "国内媒体"
         assert groups["Speedtest"]["proxies"][0] == groups["下载服务"]["proxies"][0] == "DIRECT"

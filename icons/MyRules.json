@@ -7,12 +7,12 @@
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/rocket.png"
     },
     {
-      "name": "🇨🇳 中国大陆",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/china.png"
-    },
-    {
       "name": "🌐 国外服务",
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/world.png"
+    },
+    {
+      "name": "🇨🇳 中国大陆",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/china.png"
     },
     {
       "name": "🤖 AI 服务",
@@ -115,6 +115,18 @@
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fish.png"
     },
     {
+      "name": "🗂️ 全部节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/folders.png"
+    },
+    {
+      "name": "⚡ 自动选择",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/auto.png"
+    },
+    {
+      "name": "🔁 故障转移",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fallback.png"
+    },
+    {
       "name": "🇭🇰 香港节点",
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/hk.png"
     },
@@ -127,16 +139,16 @@
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/jp.png"
     },
     {
-      "name": "🇰🇷 韩国节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/kr.png"
-    },
-    {
       "name": "🇸🇬 新加坡节点",
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/sg.png"
     },
     {
       "name": "🇺🇸 美国节点",
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/us.png"
+    },
+    {
+      "name": "🇰🇷 韩国节点",
+      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/kr.png"
     },
     {
       "name": "🇬🇧 英国节点",
@@ -149,18 +161,6 @@
     {
       "name": "🌍 其他节点",
       "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/earth.png"
-    },
-    {
-      "name": "🗂️ 全部节点",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/folders.png"
-    },
-    {
-      "name": "⚡ 自动选择",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/auto.png"
-    },
-    {
-      "name": "🔁 故障转移",
-      "url": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fallback.png"
     },
     {
       "name": "法国节点",

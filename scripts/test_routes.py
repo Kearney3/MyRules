@@ -60,8 +60,18 @@ for filename, body in profiles().items():
         if '/full/' not in filename:
             service = MERGE.get(service, service)
         assert service in groups, service
-        assert set(regions) <= set(groups[service]['proxies'])
+        assert {'DIRECT', '节点'} <= set(groups[service]['proxies'])
+    for k in ('自动选择', '故障转移'):
+        pattern = groups[k]['filter']
+        assert all(re.search(pattern,n) for n in ['HK01','USA','Russia','VPS 私人','Tokyo','香港 CN2 GIA'])
+        assert not any(re.search(pattern,n) for n in ['CN01','上海 01','回国 2','剩余流量 1GB','套餐到期'])
+    assert re.search(groups['全部节点']['filter'], '回国 2')
+    assert not re.search(groups['全部节点']['filter'], '剩余流量 1GB')
     for region, node in regions.items():
+        if '/full/' not in filename and region in ('韩国节点','英国节点'):
+            assert region not in groups
+            continue
+        assert region in groups['节点']['proxies']
         pattern = groups[region]['filter']
         assert [n for n in [*regions.values(), 'Russia', 'Australia', 'Business', '未知线路'] if re.search(pattern,n)] == [node]
     assert groups['国内媒体']['proxies'][0] == '大陆'
@@ -91,9 +101,10 @@ print('Service and region checks passed')
 
 # The standalone override must carry the same choices as the four templates.
 import json
-from profiles import LABELS, FILTERS, CUSTOM, groups as policy_groups
+from profiles import LABELS, FILTERS, CORE, AUTO, VALID, CUSTOM, groups as policy_groups
 source = (ROOT / 'scripts/override.js').read_text()
-for key, expected in [('labels', LABELS), ('icons', ICONS), ('merge', MERGE), ('regions', FILTERS), ('domestic', policy_groups(True)),
+for key, expected in [('labels', LABELS), ('icons', ICONS), ('merge', MERGE), ('regions', FILTERS), ('coreRegions', CORE),
+                      ('validNode', VALID), ('autoNode', AUTO), ('domestic', policy_groups(True)),
                       ('abroad', policy_groups(False)), ('routes', [list(r) for r in ROUTES])]:
     actual = json.loads(source.split('const ' + key + ' = ', 1)[1].split(';', 1)[0])
     assert actual == expected, key
@@ -114,7 +125,7 @@ for filename, body in profiles().items():
         cfg = yaml.safe_load(body)
         choices = {g['name']:g.get('proxies', []) for g in cfg['proxy-groups']}
         assert choices['广告过滤'] == ['REJECT', 'DIRECT', '兜底']
-        assert choices['兜底'][0] == first and set(regions) <= set(choices['兜底'])
+        assert choices['兜底'][0] == first and set(choices['兜底']) == {'海外','DIRECT','节点'}
         assert cfg['rules'][-1] == 'MATCH,兜底'
         assert cfg['rules'][12] == 'RULE-SET,ads,广告过滤'
         assert cfg['rule-providers']['ads']['behavior'] == 'domain'

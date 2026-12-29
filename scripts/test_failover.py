@@ -39,7 +39,7 @@ def free():
 servers = []
 nodes = []
 hits = []
-for name, delay in [("HK01", 0.22), ("JP02", 0.005), ("VPS 私人", 0.3), ("法国", 0.4)]:
+for name, delay in [("HK01", 0.22), ("JP02", 0.005), ("VPS 私人", 0.3), ("法国", 0.4), ("回国 上海", 0.001), ("剩余流量 2GB", 0.001)]:
     server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), Proxy)
     server.tag, server.failed, server.delay = name, False, delay
     servers.append(server)
@@ -49,11 +49,11 @@ for name, delay in [("HK01", 0.22), ("JP02", 0.005), ("VPS 私人", 0.3), ("法�
     )
 from profiles import label
 
-for scene in ("cn", "abroad"):
+for edition, scene in [("full/", "cn"), ("full/", "abroad"), ("", "cn"), ("", "abroad")]:
     servers[0].failed = False
     with tempfile.TemporaryDirectory() as tmp:
         d = Path(tmp)
-        cfg = yaml.safe_load(Path(f"profiles/clash/{scene}.yaml").read_text())
+        cfg = yaml.safe_load(Path(f"profiles/{edition}clash/{scene}.yaml").read_text())
         api, port = free(), free()
         cfg["external-controller"] = f"127.0.0.1:{api}"
         cfg["port"] = port
@@ -131,11 +131,17 @@ for scene in ("cn", "abroad"):
                     scene,
                     [
                         (g, request(g)["now"])
-                        for g in ["自动选择", "故障转移", "其他节点"]
+                        for g in ["自动选择", "故障转移", "大陆节点"]
                     ],
                     flush=True,
                 )
-                assert set(request("其他节点")["all"]) == {"法国", "VPS 私人"}
+                assert request("大陆节点")["all"] == ["回国 上海"]
+                assert "回国 上海" in request("全部节点")["all"]
+                assert "剩余流量 2GB" not in request("全部节点")["all"]
+                for key in ("自动选择", "故障转移"):
+                    assert set(request(key)["all"]) == {"法国", "VPS 私人", "HK01", "JP02"}
+                if edition:
+                    assert set(request("其他节点")["all"]) == {"法国", "VPS 私人"}
                 assert "VPS 私人" in request("全部节点")["all"]
                 assert request("自动选择")["now"] == "JP02"
                 assert request("故障转移")["now"] == "HK01"
