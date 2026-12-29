@@ -20,7 +20,9 @@
 | 策略组 | 国内默认 | 境外默认 | 覆盖范围 |
 |---|---|---|---|
 | 大陆 | 直连 | 直连 | 大陆域名和已知大陆 IPv4 |
-| 海外 | 节点 | 直连 | 海外域名和未命中流量 |
+| 海外 | 节点 | 直连 | 海外域名 |
+| 兜底 | 跟随海外 | 直连 | 所有前序规则均未命中的请求 |
+| 广告过滤 | REJECT | REJECT | anti-AD 域名，可手动放行 |
 | 微软服务 | 直连 | 直连 | Microsoft 365、OneDrive、Windows 等 |
 | 苹果服务 | 直连 | 直连 | Apple、iCloud、App Store 等 |
 | 国内媒体 | 跟随大陆 | 跟随大陆 | 哔哩哔哩、爱奇艺、腾讯视频、优酷、芒果 TV、网易云音乐等 |
@@ -35,39 +37,19 @@
 
 **分别指定地区**。例如 GitHub 选「日本节点」，Netflix 选「美国节点」，Telegram 选「新加坡节点」。境外只想看国内视频时，将「国内媒体」切到「大陆节点」即可，其他大陆网站继续直连。同一地区的服务共享该组当前选中的节点。
 
-**匹配顺序**。私有域名和局域网优先，其次为 AI、GitHub、独立影音平台、Telegram 域名和 IP、国内媒体、苹果服务、微软服务，再匹配通用影音、通讯、海外域名、大陆域名及大陆 IPv4，最后由海外兜底。GitHub 优先于微软，独立平台优先于通用影音和通讯。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走兜底。
+**匹配顺序**。私有域名和局域网优先，其次为广告过滤、AI、GitHub、独立影音平台、Telegram 域名和 IP、国内媒体、苹果服务、微软服务，再匹配通用影音、通讯、海外域名、大陆域名及大陆 IPv4，最后由「兜底」决定出口。GitHub 优先于微软，独立平台优先于通用影音和通讯。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走兜底。
 
 ## 独立规则集
 
 [Loon / Surge 列表](rules/list) 和 [Stash / Clash YAML](rules/yaml) 使用相同文件名。域名 YAML 使用 domain，名称以 -ip 结尾的使用 ipcidr。可在已有配置中单独引用 Raw 地址。
 
-广告过滤默认关闭，避免误拦登录、支付或视频。按需将下列规则放在私有网络之后、业务规则之前。
+### 广告过滤和兜底
 
-**Surge** 在 [Rule] 中加入
+新版已接入 [anti-AD 列表](rules/list/ads.list) 和 [YAML](rules/yaml/ads.yaml)。从旧版迁移时请移除自行添加的重复 ads 规则，尤其是提前写死 REJECT 的条目。
 
-```ini
-RULE-SET,https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/list/ads.list,REJECT,update-interval=86400
-```
-
-**Loon** 在 [Remote Rule] 中加入
-
-```ini
-https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/list/ads.list,policy=REJECT,tag=ads,enabled=true
-```
-
-**Stash / Clash** 将下列条目合入原有同名字段，保留其他条目。
-
-```yaml
-rule-providers:
-  ads:
-    type: http
-    behavior: domain
-    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/ads.yaml
-    path: ./ruleset/myrules-ads.yaml
-    interval: 86400
-rules:
-  - RULE-SET,ads,REJECT
-```
+- **广告过滤**默认拒绝。遇到登录、支付或播放异常时，可临时切换到 DIRECT 或「兜底」。这会放行所有命中广告列表的请求，且不会继续匹配后面的服务规则。确认误拦后，建议将具体域名加入优先级更高的本地例外，再恢复 REJECT。域名过滤无法区分同一域名下的视频和广告。
+- **兜底**只处理未匹配的请求，支持直连、海外、节点或任一地区组。它不会在节点故障时自动切换。国内默认跟随海外，境外默认直连，不影响已命中的服务。
+- Surge 使用 [FINAL 的 dns-failed 参数](https://manual.nssurge.com/rules/final.html)。在匹配 IP 规则时若解析失败，交给兜底策略处理。若兜底选直连，本地 DNS 失败仍可能导致连接失败。
 
 ## 更新与维护
 

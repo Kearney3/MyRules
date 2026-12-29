@@ -249,6 +249,26 @@ proxy-groups:
   - 美国节点
   - 英国节点
   - 大陆节点
+- name: 兜底
+  type: select
+  proxies:
+  - 海外
+  - DIRECT
+  - 节点
+  - 香港节点
+  - 台湾节点
+  - 日本节点
+  - 韩国节点
+  - 新加坡节点
+  - 美国节点
+  - 英国节点
+  - 大陆节点
+- name: 广告过滤
+  type: select
+  proxies:
+  - REJECT
+  - DIRECT
+  - 兜底
 rule-providers:
   private:
     type: http
@@ -261,6 +281,12 @@ rule-providers:
     behavior: ipcidr
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/lan-ip.yaml
     path: ./ruleset/myrules-lan-ip.yaml
+    interval: 86400
+  ads:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/ads.yaml
+    path: ./ruleset/myrules-ads.yaml
     interval: 86400
   ai:
     type: http
@@ -355,6 +381,7 @@ rule-providers:
 rules:
 - RULE-SET,private,DIRECT
 - RULE-SET,lan-ip,DIRECT,no-resolve
+- RULE-SET,ads,广告过滤
 - RULE-SET,ai,AI
 - RULE-SET,github,GitHub
 - RULE-SET,youtube,YouTube
@@ -370,4 +397,4 @@ rules:
 - RULE-SET,global,海外
 - RULE-SET,china,大陆
 - RULE-SET,china-ip,大陆,no-resolve
-- MATCH,海外
+- MATCH,兜底

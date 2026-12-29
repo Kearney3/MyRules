@@ -45,3 +45,23 @@ for key, expected in [('regions', REGIONS), ('domestic', policy_groups(True)),
                       ('abroad', policy_groups(False)), ('routes', [list(r) for r in ROUTES])]:
     actual = json.loads(source.split('const ' + key + ' = ', 1)[1].split(';', 1)[0])
     assert actual == expected, key
+
+# Catch-all routing stays independent of the overseas group. Ads precede services.
+assert ROUTES[:3] == [('private', 'DIRECT'), ('lan-ip', 'DIRECT'), ('ads', '广告过滤')]
+for filename, body in profiles().items():
+    first = '海外' if '/cn.' in filename else 'DIRECT'
+    if filename.endswith('.conf'):
+        assert '广告过滤 = select,REJECT,DIRECT,兜底' in body
+        assert f'兜底 = select,{first},' in body
+        end = 'FINAL,兜底,dns-failed' if '/surge/' in filename else 'FINAL,兜底'
+        assert body.splitlines()[-1] == end and body.count('FINAL,') == 1
+        assert body.index('/lan-ip.list') < body.index('/ads.list') < body.index('/ai.list')
+    else:
+        cfg = yaml.safe_load(body)
+        choices = {g['name']:g.get('proxies', []) for g in cfg['proxy-groups']}
+        assert choices['广告过滤'] == ['REJECT', 'DIRECT', '兜底']
+        assert choices['兜底'][0] == first and set(regions) <= set(choices['兜底'])
+        assert cfg['rules'][-1] == 'MATCH,兜底'
+        assert cfg['rules'][2] == 'RULE-SET,ads,广告过滤'
+        assert cfg['rule-providers']['ads']['behavior'] == 'domain'
+print('Ad filtering and final policy checks passed')

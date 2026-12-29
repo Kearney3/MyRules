@@ -3,7 +3,8 @@ import yaml
 
 BASE = 'https://raw.githubusercontent.com/Kearney3/MyRules/main/rules'
 SUB = 'https://example.invalid/subscription'
-ROUTES = [('private', 'DIRECT'), ('lan-ip', 'DIRECT'), ('ai', 'AI'),
+ROUTES = [('private', 'DIRECT'), ('lan-ip', 'DIRECT'), ('ads', '广告过滤'),
+          ('ai', 'AI'),
           ('github', 'GitHub'), ('youtube', 'YouTube'), ('spotify', 'Spotify'),
           ('netflix', 'Netflix'), ('telegram', 'Telegram'), ('telegram-ip', 'Telegram'),
           ('china-media', '国内媒体'), ('apple', '苹果服务'), ('microsoft', '微软服务'),
@@ -36,6 +37,9 @@ def groups(domestic):
         if first in ['影音', '通讯']:
             options.insert(1, '海外')
         result[name] = list(dict.fromkeys(options))
+    result['兜底'] = ['海外', 'DIRECT'] if domestic else ['DIRECT', '海外']
+    result['兜底'].extend(['节点', *REGIONS])
+    result['广告过滤'] = ['REJECT', 'DIRECT', '兜底']
     return result
 
 
@@ -59,7 +63,7 @@ def ini(domestic, loon):
                      f'RULE-SET,{url},{policy},update-interval=86400')
     if loon:
         lines += ['', '[Rule]']
-    return '\n'.join(lines + ['FINAL,海外', ''])
+    return '\n'.join(lines + ['FINAL,兜底' if loon else 'FINAL,兜底,dns-failed', ''])
 
 
 def clash(domestic, scene):
@@ -76,7 +80,7 @@ def clash(domestic, scene):
                            'proxy-groups': [dict(name='全部节点', type='select', use=['Subs'])] +
                            [dict(name=k, type='select', use=['Subs'], filter=v) for k, v in REGIONS.items()] +
                            [dict(name=k, type='select', proxies=v) for k, v in groups(domestic).items()],
-                           'rule-providers': providers, 'rules': rules + ['MATCH,海外']},
+                           'rule-providers': providers, 'rules': rules + ['MATCH,兜底']},
                           allow_unicode=True, sort_keys=False)
 
 

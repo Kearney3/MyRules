@@ -39,8 +39,8 @@ for filename, body in profiles().items():
     cn = path.stem == 'cn'
     first = '节点' if cn else 'DIRECT'
     if path.suffix == '.conf':
-        assert f'海外 = select,{first},' in body and body.endswith('FINAL,海外\n')
-        assert body.count(' = select,') == 23
+        assert f'海外 = select,{first},' in body and body.endswith('FINAL,兜底\n' if 'loon' in filename else 'FINAL,兜底,dns-failed\n')
+        assert body.count(' = select,') == 25
         for name, policy in ROUTES:
             assert (f'/{name}.list,policy={policy},' if 'loon' in filename else
                     f'/{name}.list,{policy},') in body
@@ -49,10 +49,10 @@ for filename, body in profiles().items():
         continue
     doc = yaml.safe_load(body)
     groups = {g['name']: g for g in doc['proxy-groups']}
-    assert len(groups) == 23 and groups['海外']['proxies'][0] == first
+    assert len(groups) == 25 and groups['海外']['proxies'][0] == first
     assert groups['大陆']['proxies'][0] == 'DIRECT'
-    assert doc['rules'][-1] == 'MATCH,海外'
-    assert all(p in groups or p == 'DIRECT' for g in groups.values() for p in g.get('proxies', []))
+    assert doc['rules'][-1] == 'MATCH,兜底'
+    assert all(p in groups or p in ('DIRECT', 'REJECT') for g in groups.values() for p in g.get('proxies', []))
     assert [r.split(',')[1:3] for r in doc['rules'][:-1]] == [list(r) for r in ROUTES]
     for name, policy in ROUTES:
         assert policy in groups or policy == 'DIRECT'

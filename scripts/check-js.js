@@ -11,12 +11,15 @@ for (const scene of ["cn", "abroad"]) {
   for (const input of [inline(), remote(), {...inline(), ...remote()}]) {
     const cfg = apply(input);
     const groups = Object.fromEntries(cfg["proxy-groups"].map(g => [g.name, g]));
-    assert.equal(cfg["proxy-groups"].length, input.proxies && !input["proxy-providers"] ? 18 : 23);
+    assert.equal(cfg["proxy-groups"].length, input.proxies && !input["proxy-providers"] ? 20 : 25);
     assert.equal(groups["海外"].proxies[0], scene === "cn" ? "节点" : "DIRECT");
+    assert.equal(groups["兜底"].proxies[0], scene === "cn" ? "海外" : "DIRECT");
+    assert.deepEqual([...groups["广告过滤"].proxies], ["REJECT", "DIRECT", "兜底"]);
+    assert.equal(cfg.rules[2], "RULE-SET,ads,广告过滤");
     assert.equal(groups.GitHub.proxies[0], "海外");
     assert.equal(groups.Telegram.proxies[0], "通讯");
-    assert.equal(cfg.rules.length, 18);
-    assert.equal(cfg.rules.at(-1), "MATCH,海外");
+    assert.equal(cfg.rules.length, 19);
+    assert.equal(cfg.rules.at(-1), "MATCH,兜底");
     assert.ok(cfg.rules.indexOf("RULE-SET,github,GitHub") < cfg.rules.indexOf("RULE-SET,microsoft,微软服务"));
     if (input.proxies) {
       assert.deepEqual([...groups["美国节点"].proxies], ["US-2"]);
