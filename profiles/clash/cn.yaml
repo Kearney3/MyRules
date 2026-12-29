@@ -62,6 +62,7 @@ proxy-groups:
   - 🇬🇧 英国节点
   - 🇨🇳 大陆节点
   - 🌍 其他节点
+  - DIRECT
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/rocket.png
 - name: 🇨🇳 中国大陆
   type: select

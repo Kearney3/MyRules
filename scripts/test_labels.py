@@ -30,6 +30,8 @@ for path, body in profiles().items():
     assert names[-14:-11] == ['🧭 HTTPDNS', '🐟 漏网之鱼', '🇭🇰 香港节点']
     if '/surge/' in path:
         assert ',category=最终分流,' in rows[-13]
+    assert choices['🚀 节点选择'][0] == '⚡ 自动选择'
+    assert choices['🚀 节点选择'][-1] == 'DIRECT' and choices['🚀 节点选择'].count('DIRECT') == 1
     assert names[0] == '🚀 节点选择' and names[-3:] == ['🗂️ 全部节点','⚡ 自动选择','🔁 故障转移']
     from profiles import LABELS, label
     assert names == [v for k,v in LABELS.items() if k in groups('/cn.' in path,full) or k in FILTERS or k in ('全部节点','自动选择','故障转移')]

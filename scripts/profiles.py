@@ -87,7 +87,7 @@ def groups(domestic, full=True):
     if not full:
         defaults = {k: v for k, v in defaults.items() if k not in MERGE}
         defaults['下载测速'] = 'DIRECT'
-    result = {'节点': EXITS}
+    result = {'节点': [*EXITS, 'DIRECT']}
     for name, first in defaults.items():
         options = [first, '节点', 'DIRECT', *EXITS]
         if first in ['影音', '通讯']:

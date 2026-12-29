@@ -47,6 +47,8 @@ for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
     assert.equal(groups["自动选择"].type, "url-test");
     assert.equal(groups["故障转移"].type, "fallback");
     assert.equal(groups["香港节点"].type, "url-test");
+    assert.equal(groups["节点"].proxies.at(-1), "DIRECT");
+    assert.equal(groups["节点"].proxies.filter(p => p === "DIRECT").length, 1);
     assert.equal(groups["节点"].proxies[0], "自动选择");
     assert.equal(cfg.rules[2], "RULE-SET,custom-allow,DIRECT");
     if (input.proxies) assert.deepEqual([...groups["其他节点"].proxies], ["Russia","未知线路"]);
