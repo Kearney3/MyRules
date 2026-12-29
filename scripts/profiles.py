@@ -42,7 +42,7 @@ EXITS = ['自动选择', '故障转移', '全部节点', *FILTERS]
 
 # Stable keys also identify icons. Insertion order controls the client menu only.
 LABELS = {
-    '节点': '🚀 节点选择', '大陆': '🇨🇳 中国大陆', '海外': '🌐 国外服务', '兜底': '🛟 兜底策略',
+    '节点': '🚀 节点选择', '大陆': '🇨🇳 中国大陆', '海外': '🌐 国外服务',
     'AI': '🤖 AI 服务', 'GitHub': '🐙 GitHub', 'Google': '🔎 Google',
     '苹果服务': '🍎 苹果服务', '微软服务': '🪟 微软服务', 'OneDrive': '☁️ OneDrive',
     '国内媒体': '📺 国内影音', 'Bilibili': '📹 Bilibili', '影音': '🎬 国外影音',
@@ -51,7 +51,8 @@ LABELS = {
     'Telegram': '✈️ Telegram', '游戏服务': '🎮 游戏服务', '下载测速': '📥 下载测速',
     '下载服务': '📥 下载服务', 'Speedtest': '⏱️ Speedtest',
     '广告过滤': '🚫 广告过滤', '隐私保护': '🛡️ 隐私保护', '防劫持': '🔒 防劫持',
-    'HTTPDNS': '🧭 HTTPDNS', '香港节点': '🇭🇰 香港节点', '台湾节点': '🇨🇳 台湾节点',
+    'HTTPDNS': '🧭 HTTPDNS', '兜底': '🐟 漏网之鱼',
+    '香港节点': '🇭🇰 香港节点', '台湾节点': '🇨🇳 台湾节点',
     '日本节点': '🇯🇵 日本节点', '韩国节点': '🇰🇷 韩国节点', '新加坡节点': '🇸🇬 新加坡节点',
     '美国节点': '🇺🇸 美国节点', '英国节点': '🇬🇧 英国节点', '大陆节点': '🇨🇳 大陆节点',
     '其他节点': '🌍 其他节点', '全部节点': '🗂️ 全部节点', '自动选择': '⚡ 自动选择',
@@ -77,7 +78,9 @@ def routes(full):
 def category(name):
     if name in ('全部节点', '自动选择', '故障转移'):
         return '节点切换'
-    if name in ('节点', '大陆', '海外', '兜底'):
+    if name == '兜底':
+        return '最终分流'
+    if name in ('节点', '大陆', '海外'):
         return '常用'
     if name in FILTERS:
         return '地区'

@@ -80,25 +80,6 @@ proxy-groups:
   - 🇨🇳 大陆节点
   - 🌍 其他节点
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/world.png
-- name: 🛟 兜底策略
-  type: select
-  proxies:
-  - DIRECT
-  - 🌐 国外服务
-  - 🚀 节点选择
-  - ⚡ 自动选择
-  - 🔁 故障转移
-  - 🗂️ 全部节点
-  - 🇭🇰 香港节点
-  - 🇨🇳 台湾节点
-  - 🇯🇵 日本节点
-  - 🇰🇷 韩国节点
-  - 🇸🇬 新加坡节点
-  - 🇺🇸 美国节点
-  - 🇬🇧 英国节点
-  - 🇨🇳 大陆节点
-  - 🌍 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/final.png
 - name: 🤖 AI 服务
   type: select
   proxies:
@@ -467,29 +448,48 @@ proxy-groups:
   proxies:
   - REJECT
   - DIRECT
-  - 🛟 兜底策略
+  - 🐟 漏网之鱼
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ads.png
 - name: 🛡️ 隐私保护
   type: select
   proxies:
   - REJECT
   - DIRECT
-  - 🛟 兜底策略
+  - 🐟 漏网之鱼
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/privacy.png
 - name: 🔒 防劫持
   type: select
   proxies:
   - REJECT
   - DIRECT
-  - 🛟 兜底策略
+  - 🐟 漏网之鱼
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/hijack.png
 - name: 🧭 HTTPDNS
   type: select
   proxies:
   - REJECT
   - DIRECT
-  - 🛟 兜底策略
+  - 🐟 漏网之鱼
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/httpdns.png
+- name: 🐟 漏网之鱼
+  type: select
+  proxies:
+  - DIRECT
+  - 🌐 国外服务
+  - 🚀 节点选择
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/final.png
 - name: 🇭🇰 香港节点
   include-all: true
   url: https://www.gstatic.com/generate_204
@@ -833,4 +833,4 @@ rules:
 - RULE-SET,global,🌐 国外服务
 - RULE-SET,china,🇨🇳 中国大陆
 - RULE-SET,china-ip,🇨🇳 中国大陆,no-resolve
-- MATCH,🛟 兜底策略
+- MATCH,🐟 漏网之鱼

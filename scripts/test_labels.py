@@ -10,7 +10,7 @@ for path, body in profiles().items():
         names = [g['name'] for g in doc['proxy-groups']]
         choices = {g['name']: g['proxies'] for g in doc['proxy-groups'] if 'proxies' in g}
         targets = [r.split(',')[2] for r in doc['rules'][:-1]]
-        assert doc['rules'][-1] == 'MATCH,🛟 兜底策略'
+        assert doc['rules'][-1] == 'MATCH,🐟 漏网之鱼'
         assert all(p['interval'] == 21600 for p in doc['rule-providers'].values())
     else:
         rows = body.split('[Proxy Group]\n')[1].split('\n\n')[0].splitlines()
@@ -26,7 +26,10 @@ for path, body in profiles().items():
             assert body.count('include-other-group=🗂️ 全部节点,') == 11
             targets = [r.split(',')[2] for r in body.splitlines() if r.startswith('RULE-SET,')]
             assert body.count('update-interval=21600') == len(targets)
-        assert 'FINAL,🛟 兜底策略' in body
+        assert 'FINAL,🐟 漏网之鱼' in body
+    assert names[-14:-11] == ['🧭 HTTPDNS', '🐟 漏网之鱼', '🇭🇰 香港节点']
+    if '/surge/' in path:
+        assert ',category=最终分流,' in rows[-13]
     assert names[0] == '🚀 节点选择' and names[-3:] == ['🗂️ 全部节点','⚡ 自动选择','🔁 故障转移']
     from profiles import LABELS, label
     assert names == [v for k,v in LABELS.items() if k in groups('/cn.' in path,full) or k in FILTERS or k in ('全部节点','自动选择','故障转移')]

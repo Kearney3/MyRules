@@ -20,6 +20,9 @@ for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
     assert.equal(cfg.dns.nameserver[0],scene === "cn" ? "https://223.5.5.5/dns-query" : "https://1.1.1.1/dns-query");
     const names = [...cfg["proxy-groups"]].map(g => g.name);
     assert.deepEqual(names, Object.values(labels).filter(n => names.includes(n)));
+    const finalIndex = names.indexOf("🐟 漏网之鱼");
+    assert.deepEqual(names.slice(finalIndex - 1, finalIndex + 2), ["🧭 HTTPDNS", "🐟 漏网之鱼", "🇭🇰 香港节点"]);
+    assert.equal(cfg.rules.at(-1), "MATCH,🐟 漏网之鱼");
     assert.deepEqual(names.slice(-3), ["🗂️ 全部节点","⚡ 自动选择","🔁 故障转移"]);
     assert.ok(Object.values(cfg["rule-providers"]).every(p => p.interval === 21600));
     const id = n => ids.get(n) ?? n;
