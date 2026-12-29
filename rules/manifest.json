@@ -14,6 +14,16 @@
     "sha256": "00129455f5fd9055fea7e7f2d6b6fa2b851a00640b560b44e95400dec2c2219b",
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/apple.list"
   },
+  "bilibili": {
+    "count": 53,
+    "sha256": "935569fa4a809980b0de890675479bb69b475877bb4cba3228e449beb7420d69",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/bilibili.list"
+  },
+  "category-games": {
+    "count": 1216,
+    "sha256": "cec9ef53a782bfb515714a9ff5127fc60ba1b15264d6ba56bb23c590b641a89b",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/category-games.list"
+  },
   "chat": {
     "count": 14,
     "sha256": "5fccb2b811175f6163612f2839cdb11cf941ee95c0dad57f38af57cf62dd0fa6",
@@ -34,6 +44,41 @@
     "sha256": "929e9122c4f630f71056e5be5120e7927a2eaf8ac484abe5cfad009a58815927",
     "source": "scripts/update.py"
   },
+  "custom-ai": {
+    "count": 1,
+    "sha256": "5270adb2e747fe5647f3bff39dcb9fe7ac16141a4a8fadc0c4ea6bea3df3a648",
+    "source": "custom/ai.list"
+  },
+  "custom-allow": {
+    "count": 1,
+    "sha256": "3fb1b9e80e1c889fb0c27b3edef2a332e8bd779afa7dc9ee78155000e51e5c5f",
+    "source": "custom/allow.list"
+  },
+  "custom-direct": {
+    "count": 1,
+    "sha256": "f3d0ca0bf126dfec6570070dd2a0823a90c882b72e2a677905c7ab7a141c1ed5",
+    "source": "custom/direct.list"
+  },
+  "custom-proxy": {
+    "count": 1,
+    "sha256": "99dd9f4509904c799bacf7951156e34968b94cb913fcd806c5144b6e1d2666a2",
+    "source": "custom/proxy.list"
+  },
+  "custom-reject": {
+    "count": 1,
+    "sha256": "a9320b19dd7ff72c867752bc1e3cd2f132977d3d62bfd5d10a5f5c485b85663e",
+    "source": "custom/reject.list"
+  },
+  "disney": {
+    "count": 222,
+    "sha256": "47350cdea5176fb1a595d5da00b3ee76cad8701278f359541712d6fa40a84da9",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/disney.list"
+  },
+  "download": {
+    "count": 23,
+    "sha256": "e2aa08decd8dd96f045b207ffa84a8314f4e0a9d6ce5b6d85edd3bd3c2b5b817",
+    "source": "scripts/update.py"
+  },
   "github": {
     "count": 64,
     "sha256": "c054d358e0ae0d07f18a48e6da19c6ac1d5d193a20e7520d54226509ab662c9a",
@@ -43,6 +88,11 @@
     "count": 26944,
     "sha256": "5b01f2a7444d003e87621c72985f2769d12d1dc88170482abb07cacf0d217c99",
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/proxy.txt"
+  },
+  "google": {
+    "count": 969,
+    "sha256": "c3c577777aedf0948e0d3b737f771e4c34df8c242f66f75f819b718858ab5f8e",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/google.list"
   },
   "lan-ip": {
     "count": 9,
@@ -69,6 +119,11 @@
     "sha256": "d2028cded1294f9851d04263e111df9e94c4b2d262d855e778a8cf77f552392c",
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/private.txt"
   },
+  "speedtest": {
+    "count": 20,
+    "sha256": "945e2a003086fdbe829770c25b7dca7a7e40492ac54f287f0e11a7a4f7fe0188",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/speedtest.list"
+  },
   "spotify": {
     "count": 28,
     "sha256": "c176d1b754c3796d7ac0a0416560210d320af9adc47bd01f06c536739c06be90",
@@ -83,6 +138,11 @@
     "count": 12,
     "sha256": "0d7d5252552d4dfd75c5b76bab4bfdb3313c1946611e22039d06008c7ef3c678",
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/telegramcidr.txt"
+  },
+  "tiktok": {
+    "count": 40,
+    "sha256": "ec31533b1af61befaa7201b608cb9edefa74fe1ff11925d8a822868751ad6045",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/tiktok.list"
   },
   "youtube": {
     "count": 179,

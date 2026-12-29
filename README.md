@@ -25,19 +25,42 @@
 | 广告过滤 | REJECT | REJECT | anti-AD 域名，可手动放行 |
 | 微软服务 | 直连 | 直连 | Microsoft 365、OneDrive、Windows 等 |
 | 苹果服务 | 直连 | 直连 | Apple、iCloud、App Store 等 |
-| 国内媒体 | 跟随大陆 | 跟随大陆 | 哔哩哔哩、爱奇艺、腾讯视频、优酷、芒果 TV、网易云音乐等 |
+| 国内媒体 | 跟随大陆 | 跟随大陆 | 爱奇艺、腾讯视频、优酷、芒果 TV、网易云音乐等 |
+| Google | 跟随海外 | 跟随海外 | 搜索、Gmail、Drive 等 |
+| TikTok、Disney+ | 各自跟随影音 | 各自跟随影音 | 两组可分别选择地区 |
+| Bilibili | 跟随国内媒体 | 跟随国内媒体 | 哔哩哔哩及视频 CDN |
+| Speedtest | 直连 | 直连 | Ookla 测速，切到节点可测试代理 |
+| 下载服务 | 直连 | 直连 | 指定的系统更新、安装包和镜像站域名 |
+| 游戏服务 | 跟随海外 | 跟随海外 | Steam、Epic、PlayStation、Xbox 等 |
 | GitHub | 跟随海外 | 跟随海外 | 主站、API、Raw、Pages、资源和 Copilot 等 |
 | AI | 跟随海外 | 跟随海外 | ChatGPT、Claude、Gemini 等 |
-| 影音 | 跟随海外 | 跟随海外 | 影音通用选择、Disney+ 等 |
+| 影音 | 跟随海外 | 跟随海外 | 影音平台共用的上级策略 |
 | YouTube、Spotify、Netflix | 各自跟随影音 | 各自跟随影音 | 三组可分别指定地区 |
 | 通讯 | 跟随海外 | 跟随海外 | WhatsApp、Signal、Discord 等 |
 | Telegram | 跟随通讯 | 跟随通讯 | Telegram 域名及 IPv4、IPv6 网段 |
 
-**选择出口**。「节点」默认使用「全部节点」，也可选香港、台湾、日本、韩国、新加坡、美国、英国或中国大陆。地区组按照订阅名称中的地区、城市、代码和旗帜筛选，组内手选节点。无法识别的线路仍在「全部节点」。名称不代表真实出口，未匹配到线路的地区请勿选用。Clash 覆写仅有内联节点时会隐藏空地区组。
+### 选择出口
+
+「节点」默认使用「自动选择」。有固定出口需求时，在服务组中直接选「全部节点」或「个人节点」并手动指定线路。客户端可能保留旧选择，更新后请核对一次。
+
+| 选项 | 工作方式 |
+|---|---|
+| 自动选择 | url-test 每 300 秒探测一次，延迟差超过 80 毫秒才倾向切换，减少频繁跳动 |
+| 故障转移 | fallback 按订阅顺序选第一个健康节点，主节点恢复后优先使用它。未配置直连作为备用 |
+| 全部节点 | 手动选择，包含未识别的线路 |
+| 香港、台湾、日本、韩国、新加坡、美国、英国、大陆 | 按名称筛选，在地区内自动测速 |
+| 其他节点 | 自动选择未匹配以上地区且无个人标签的节点 |
+| 个人节点 | 手选订阅里名称含「个人」「私人」「自建」「私有」、Private、Personal 或独立 VPS 标签的节点 |
+
+自动选择和故障转移使用同一个连通性测试地址 `https://www.gstatic.com/generate_204`。测试结果不能保证具体平台解锁，也不会迁移已建立的连接。名称只用于筛选，个人节点仍可能同时出现在对应地区和全量测速组。请勿选择没有可用线路的组。Clash 覆写仅有内联节点时会隐藏空地区组。
 
 **分别指定地区**。例如 GitHub 选「日本节点」，Netflix 选「美国节点」，Telegram 选「新加坡节点」。境外只想看国内视频时，将「国内媒体」切到「大陆节点」即可，其他大陆网站继续直连。同一地区的服务共享该组当前选中的节点。
 
-**匹配顺序**。私有域名和局域网优先，其次为广告过滤、AI、GitHub、独立影音平台、Telegram 域名和 IP、国内媒体、苹果服务、微软服务，再匹配通用影音、通讯、海外域名、大陆域名及大陆 IPv4，最后由「兜底」决定出口。GitHub 优先于微软，独立平台优先于通用影音和通讯。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走兜底。
+**匹配顺序**。私有域名和局域网优先，其次为[个人规则](custom/README.md)、广告过滤、AI、GitHub、独立影音平台和 Telegram，随后匹配测速、下载、游戏、Google、国内媒体、苹果及微软服务，再匹配通用影音、通讯、海外域名、大陆域名及大陆 IPv4，最后由「兜底」决定出口。GitHub 优先于微软，独立平台优先于通用影音和通讯。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走兜底。
+
+### 个人规则
+
+在 [custom](custom/README.md) 维护放行、拒绝、直连、代理和 AI 五个列表。修改后推送到 main 自动构建，日更保留源文件。**仓库公开，请把敏感规则保留在客户端本地。**
 
 ## 独立规则集
 
@@ -48,7 +71,7 @@
 新版已接入 [anti-AD 列表](rules/list/ads.list) 和 [YAML](rules/yaml/ads.yaml)。从旧版迁移时请移除自行添加的重复 ads 规则，尤其是提前写死 REJECT 的条目。
 
 - **广告过滤**默认拒绝。遇到登录、支付或播放异常时，可临时切换到 DIRECT 或「兜底」。这会放行所有命中广告列表的请求，且不会继续匹配后面的服务规则。确认误拦后，建议将具体域名加入优先级更高的本地例外，再恢复 REJECT。域名过滤无法区分同一域名下的视频和广告。
-- **兜底**只处理未匹配的请求，支持直连、海外、节点或任一地区组。它不会在节点故障时自动切换。国内默认跟随海外，境外默认直连，不影响已命中的服务。
+- **兜底**只处理未匹配的请求，支持直连、海外、节点或任一地区组。需要自动切换时可选择「故障转移」。国内默认跟随海外，境外默认直连，不影响已命中的服务。
 - Surge 使用 [FINAL 的 dns-failed 参数](https://manual.nssurge.com/rules/final.html)。在匹配 IP 规则时若解析失败，交给兜底策略处理。若兜底选直连，本地 DNS 失败仍可能导致连接失败。
 
 ## 更新与维护
@@ -57,8 +80,8 @@ GitHub Actions 每天北京时间 08:17 计划运行，也可在 [Actions](https
 
 - [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) 的 release 分支提供 private、direct、proxy、cncidr 和 telegramcidr。转换后保留精确域名与后缀语义，IP 加入 no-resolve。[GPL-3.0](licenses/surge-rules.txt)
 - [privacy-protection-tools/anti-AD](https://github.com/privacy-protection-tools/anti-AD) 提供 anti-ad-surge.txt，转换为两种广告列表。[MIT](licenses/anti-AD.txt)
-- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo/geosite) 提供 GitHub、微软、苹果、YouTube、Spotify、Netflix 和 Telegram 域名，每日转换精确域名及后缀规则。[GPL-3.0](licenses/meta-rules-dat.txt)
-- 国内媒体、AI、通用影音、通讯域名及局域网地址由本仓库[手动维护](scripts/update.py)，每日重建。每个来源的原始内容 SHA-256、固定版本链接及生成条数见[清单](rules/manifest.json)。
+- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo/geosite) 提供 GitHub、微软、苹果、YouTube、Spotify、Netflix、Telegram、Google、TikTok、Disney+、Bilibili、Speedtest 和游戏域名，每日转换精确域名及后缀规则。[GPL-3.0](licenses/meta-rules-dat.txt)
+- 下载服务、国内媒体、AI、通用影音、通讯域名及局域网地址由本仓库[手动维护](scripts/update.py)，每日重建。每个来源的原始内容 SHA-256、固定版本链接及生成条数见[清单](rules/manifest.json)。
 - 设计参考 [GFW 星标列表](https://github.com/stars/Kearney3/lists/gfw) 中的 [powerfullz/override-rules](https://github.com/powerfullz/override-rules) 和 [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules)。未将已归档的 blackmatrix7/ios_rule_script 作为更新依赖。
 
 ### 本地使用
@@ -78,7 +101,10 @@ python scripts/personalize.py surge cn
 python scripts/update.py
 python scripts/check.py
 python scripts/test_routes.py
+python scripts/test_policies.py
 node scripts/check-js.js
 ```
 
 本机安装 Mihomo 或 macOS Surge 时检查脚本会额外调用其配置检查器。静态检查不验证节点可达性。
+
+已安装 Mihomo 时，可运行 `python scripts/test_failover.py`。此测试使用临时目录和本机模拟代理，将探测周期缩短为 2 秒，验证选速、主备切换、恢复和个人规则优先级。

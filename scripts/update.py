@@ -8,7 +8,7 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
-from profiles import profiles
+from profiles import CUSTOM, profiles
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [('Loyalsoldier/surge-rules', 'release'), ('privacy-protection-tools/anti-AD', 'master'),
@@ -17,9 +17,17 @@ FILES = {'private': ('private.txt', 60), 'china': ('direct.txt', 60000),
          'global': ('proxy.txt', 15000), 'china-ip': ('cncidr.txt', 3000),
          'telegram-ip': ('telegramcidr.txt', 8), 'ads': ('anti-ad-surge.txt', 60000)}
 GEOSITES = {'github': 30, 'microsoft': 400, 'apple': 900, 'youtube': 90,
-            'spotify': 14, 'netflix': 14, 'telegram': 10}
+            'spotify': 14, 'netflix': 14, 'telegram': 10, 'google': 450,
+            'tiktok': 20, 'disney': 100, 'bilibili': 25, 'speedtest': 10, 'category-games': 600}
 FILES.update({k: (f'geo/geosite/{k}.list', minimum) for k, minimum in GEOSITES.items()})
 LOCAL = {
+    'download': ('download.microsoft.com windowsupdate.com windowsupdate.microsoft.com '
+                 'delivery.mp.microsoft.com dl.delivery.mp.microsoft.com download.windowsupdate.com '
+                 'swcdn.apple.com swdownload.apple.com updates.cdn-apple.com mesu.apple.com '
+                 'oscdn.apple.com appldnld.apple.com dl.google.com redirector.gvt1.com '
+                 'download.mozilla.org download-installer.cdn.mozilla.net releases.ubuntu.com '
+                 'archive.ubuntu.com deb.debian.org mirrors.tuna.tsinghua.edu.cn mirrors.ustc.edu.cn '
+                 'mirrors.aliyun.com mirrors.cloud.tencent.com'),
     'china-media': ('bilibili.com bilibili.tv bilibili.cn bilivideo.com bilivideo.cn bilivideo.net '
                     'biliapi.net biliapi.com bilicdn1.com hdslb.com acgvideo.com b23.tv b22.top '
                     'iqiyi.com iqiyipic.com qiyi.com qiyipic.com qy.net 71.am 71edge.com '
@@ -83,6 +91,26 @@ def guard(name, count, previous):
         raise ValueError(f'{name}: suspicious size {previous} -> {count}')
 
 
+def custom_data(folder):
+    result = {}
+    for name, _ in CUSTOM:
+        source = folder / (name[7:] + '.list')
+        items = []
+        for n, raw in enumerate(source.read_text().splitlines(), 1):
+            line = raw.strip()
+            if not line or line.startswith('#'):
+                continue
+            kind, _, domain = line.partition(',')
+            domain = domain.strip().lower()
+            if kind not in ('DOMAIN', 'DOMAIN-SUFFIX') or not re.fullmatch(
+                    r'[a-z0-9_-]+(?:\.[a-z0-9_-]+)+', domain):
+                raise ValueError(f'{source.name}:{n}: expected DOMAIN or DOMAIN-SUFFIX and a domain')
+            items.append(('.' if kind == 'DOMAIN-SUFFIX' else '') + domain)
+        # A reserved non-resolving name keeps empty remote sets loadable on all clients.
+        result[name] = '\n'.join(items or [f'{name}.myrules.invalid'])
+    return result
+
+
 def build():
     manifest = ROOT / 'rules/manifest.json'
     old = json.loads(manifest.read_text()) if manifest.exists() else {}
@@ -95,13 +123,14 @@ def build():
         data = dict(zip(urls, pool.map(fetch, urls.values())))
     for name, words in LOCAL.items():
         data[name] = '\n'.join(('' if name.endswith('-ip') else '.') + w for w in words.split())
+    data.update(custom_data(ROOT / 'custom'))
     output = profiles()
     meta = {}
     for name, raw in data.items():
         rules = parse(name, raw)
         if name in FILES:
             guard(name, len(rules), old.get(name, {}).get('count'))
-        meta[name] = dict(source=urls.get(name, 'scripts/update.py'), count=len(rules),
+        meta[name] = dict(source=urls.get(name, f'custom/{name[7:]}.list' if name.startswith('custom-') else 'scripts/update.py'), count=len(rules),
                           sha256=hashlib.sha256(raw.encode()).hexdigest())
         output[f'rules/list/{name}.list'] = ''.join(x + (',no-resolve' if name.endswith('-ip') else '') + '\n' for x in rules)
         output[f'rules/yaml/{name}.yaml'] = 'payload:\n' + ''.join(f"  - '{x}'\n" for x in rules.values())

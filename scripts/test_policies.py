@@ -1,0 +1,70 @@
+"""Check node selectors, rule precedence and custom source preservation."""
+
+import tempfile
+from pathlib import Path
+import yaml
+from profiles import profiles, ROUTES
+
+for path, text in profiles().items():
+    if path.endswith(".conf"):
+        assert "自动选择 = url-test," in text and "故障转移 = fallback," in text
+        assert "节点 = select,自动选择,故障转移,全部节点," in text
+        assert "香港节点 = url-test," in text and "个人节点 = select," in text
+        assert text.index("/custom-allow.list") < text.index("/ads.list")
+        continue
+    cfg = yaml.safe_load(text)
+    groups = {g["name"]: g for g in cfg["proxy-groups"]}
+    for name, kind in [
+        ("自动选择", "url-test"),
+        ("故障转移", "fallback"),
+        ("日本节点", "url-test"),
+    ]:
+        g = groups[name]
+        assert g["type"] == kind and g["use"] == ["Subs"] and g["interval"] == 300
+        assert g["url"].endswith("/generate_204")
+    assert groups["节点"]["proxies"][:3] == ["自动选择", "故障转移", "全部节点"]
+    for name in [
+        "Google",
+        "TikTok",
+        "Disney+",
+        "Bilibili",
+        "Speedtest",
+        "下载服务",
+        "游戏服务",
+    ]:
+        assert {"自动选择", "故障转移", "个人节点", "其他节点", "全部节点"} <= set(
+            groups[name]["proxies"]
+        )
+    assert groups["Bilibili"]["proxies"][0] == "国内媒体"
+    assert (
+        groups["Speedtest"]["proxies"][0]
+        == groups["下载服务"]["proxies"][0]
+        == "DIRECT"
+    )
+
+from update import custom_data, parse
+
+with tempfile.TemporaryDirectory() as folder:
+    root = Path(folder)
+    for name, _ in ROUTES:
+        if name.startswith("custom-"):
+            (root / (name[7:] + ".list")).write_text("# comment\n")
+    p = root / "proxy.list"
+    p.write_text("DOMAIN,Exact.Example.org\nDOMAIN-SUFFIX,example.net\n")
+    original = p.read_bytes()
+    for _ in range(2):
+        data = custom_data(root)
+        assert len(data) == 5
+        assert list(parse("custom-proxy", data["custom-proxy"]).values()) == [
+            "exact.example.org",
+            "+.example.net",
+        ]
+        assert p.read_bytes() == original
+    p.write_text("DOMAIN,example.org,DIRECT")
+    try:
+        custom_data(root)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("invalid custom rule accepted")
+print("Selectors and personal rules passed")

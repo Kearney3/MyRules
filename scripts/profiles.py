@@ -3,11 +3,16 @@ import yaml
 
 BASE = 'https://raw.githubusercontent.com/Kearney3/MyRules/main/rules'
 SUB = 'https://example.invalid/subscription'
-ROUTES = [('private', 'DIRECT'), ('lan-ip', 'DIRECT'), ('ads', '广告过滤'),
+PROBE = 'https://www.gstatic.com/generate_204'
+CUSTOM = [('custom-allow', 'DIRECT'), ('custom-reject', 'REJECT'), ('custom-direct', 'DIRECT'),
+          ('custom-proxy', '节点'), ('custom-ai', 'AI')]
+ROUTES = [('private', 'DIRECT'), ('lan-ip', 'DIRECT'), *CUSTOM, ('ads', '广告过滤'),
           ('ai', 'AI'),
           ('github', 'GitHub'), ('youtube', 'YouTube'), ('spotify', 'Spotify'),
           ('netflix', 'Netflix'), ('telegram', 'Telegram'), ('telegram-ip', 'Telegram'),
-          ('china-media', '国内媒体'), ('apple', '苹果服务'), ('microsoft', '微软服务'),
+          ('bilibili', 'Bilibili'), ('disney', 'Disney+'), ('tiktok', 'TikTok'),
+          ('speedtest', 'Speedtest'), ('download', '下载服务'), ('category-games', '游戏服务'),
+          ('google', 'Google'), ('china-media', '国内媒体'), ('apple', '苹果服务'), ('microsoft', '微软服务'),
           ('media', '影音'), ('chat', '通讯'), ('global', '海外'),
           ('china', '大陆'), ('china-ip', '大陆')]
 
@@ -26,19 +31,27 @@ REGIONS = {name: f'(?i)({words}|(^|[^a-z])({codes})([^a-z]|$))'
            for name, (codes, words) in CODES.items()}
 
 
+PERSONAL = '(?i)(个人|自建|私有|私人|private|personal|(^|[^a-z])vps([^a-z]|$))'
+OTHER = '(?i)^(?!.*(?:' + '|'.join(x[4:] for x in [*REGIONS.values(), PERSONAL]) + ')).+$'
+FILTERS = {**REGIONS, '其他节点': OTHER, '个人节点': PERSONAL}
+EXITS = ['自动选择', '故障转移', '全部节点', *FILTERS]
+
+
 def groups(domestic):
     defaults = {'大陆': 'DIRECT', '海外': '节点' if domestic else 'DIRECT',
                 '微软服务': 'DIRECT', '苹果服务': 'DIRECT', '国内媒体': '大陆',
+                'Google': '海外', 'TikTok': '影音', 'Disney+': '影音', 'Bilibili': '国内媒体',
+                'Speedtest': 'DIRECT', '下载服务': 'DIRECT', '游戏服务': '海外',
                 'GitHub': '海外', 'AI': '海外', '影音': '海外', 'YouTube': '影音',
                 'Spotify': '影音', 'Netflix': '影音', '通讯': '海外', 'Telegram': '通讯'}
-    result = {'节点': ['全部节点', *REGIONS]}
+    result = {'节点': EXITS}
     for name, first in defaults.items():
-        options = [first, '节点', 'DIRECT', *REGIONS]
+        options = [first, '节点', 'DIRECT', *EXITS]
         if first in ['影音', '通讯']:
             options.insert(1, '海外')
         result[name] = list(dict.fromkeys(options))
     result['兜底'] = ['海外', 'DIRECT'] if domestic else ['DIRECT', '海外']
-    result['兜底'].extend(['节点', *REGIONS])
+    result['兜底'].extend(['节点', *EXITS])
     result['广告过滤'] = ['REJECT', 'DIRECT', '兜底']
     return result
 
@@ -48,13 +61,19 @@ def ini(domestic, loon):
     if loon:
         lines += ['[Remote Proxy]', f'Subs = {SUB},enabled=true', '', '[Remote Filter]']
         lines.extend(f'{name}筛选 = NameRegex,Subs,FilterKey="{pattern}"'
-                     for name, pattern in REGIONS.items())
+                     for name, pattern in FILTERS.items())
         lines += ['', '[Proxy Group]', '全部节点 = select,Subs']
-        lines.extend(f'{name} = select,{name}筛选' for name in REGIONS)
+
     else:
         lines += ['[Proxy Group]', f'全部节点 = select,policy-path={SUB},update-interval=86400']
-        lines.extend(f'{name} = select,include-other-group=全部节点,policy-regex-filter="{pattern}"'
-                     for name, pattern in REGIONS.items())
+    source = 'Subs' if loon else 'include-other-group=全部节点'
+    test = f'url={PROBE},interval=300'
+    lines += [f'自动选择 = url-test,{source},{test},tolerance=80',
+              f'故障转移 = fallback,{source},{test}']
+    for name, pattern in FILTERS.items():
+        members = f'{name}筛选' if loon else f'{source},policy-regex-filter="{pattern}"'
+        policy = f'select,{members}' if name == '个人节点' else f'url-test,{members},{test},tolerance=80'
+        lines.append(f'{name} = {policy}')
     lines.extend(f"{k} = select,{','.join(v)}" for k, v in groups(domestic).items())
     lines += ['', '[Remote Rule]' if loon else '[Rule]']
     for name, policy in ROUTES:
@@ -75,10 +94,19 @@ def clash(domestic, scene):
                                path=f'./ruleset/myrules-{name}.yaml', interval=86400)
         rules.append(f'RULE-SET,{name},{policy}' + (',no-resolve' if ip else ''))
     nodes = dict(type='http', url=SUB, interval=86400, path=f'./providers/myrules-{scene}.yaml',
-                 **{'health-check': dict(enable=True, url='https://www.gstatic.com/generate_204', interval=600)})
+                 **{'health-check': dict(enable=True, url=PROBE, interval=300)})
+    selectors = [dict(name='全部节点', type='select', use=['Subs'])]
+    for name, pattern in {'自动选择': '', '故障转移': '', **FILTERS}.items():
+        group = dict(name=name, type='select', use=['Subs'])
+        if pattern:
+            group['filter'] = pattern
+        if name != '个人节点':
+            group.update(type='fallback' if name == '故障转移' else 'url-test', url=PROBE, interval=300)
+            if group['type'] == 'url-test':
+                group['tolerance'] = 80
+        selectors.append(group)
     return yaml.safe_dump({'mode': 'rule', 'proxy-providers': {'Subs': nodes},
-                           'proxy-groups': [dict(name='全部节点', type='select', use=['Subs'])] +
-                           [dict(name=k, type='select', use=['Subs'], filter=v) for k, v in REGIONS.items()] +
+                           'proxy-groups': selectors +
                            [dict(name=k, type='select', proxies=v) for k, v in groups(domestic).items()],
                            'rule-providers': providers, 'rules': rules + ['MATCH,兜底']},
                           allow_unicode=True, sort_keys=False)
