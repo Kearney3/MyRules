@@ -1,3 +1,4 @@
+import json
 from pathlib import Path
 import yaml
 
@@ -40,13 +41,37 @@ FILTERS = {**REGIONS, '其他节点': OTHER, '个人节点': PERSONAL}
 EXITS = ['自动选择', '故障转移', '全部节点', *FILTERS]
 
 
-def groups(domestic):
+ICON_SET = Path(__file__).resolve().parents[1] / 'icons/MyRules.json'
+ICONS = {item['name']: item['url'] for item in json.loads(ICON_SET.read_text())['icons']}
+MERGE = {**dict.fromkeys(('YouTube', 'Netflix', 'Spotify', 'TikTok', 'Disney+'), '影音'),
+         'Telegram': '通讯', 'Bilibili': '国内媒体', 'Google': '海外', '游戏服务': '海外',
+         'Speedtest': '下载测速', '下载服务': '下载测速'}
+
+
+def routes(full):
+    return ROUTES if full else [(k, MERGE.get(v, v)) for k, v in ROUTES]
+
+
+def category(name):
+    if name in ('节点', '全部节点', '自动选择', '故障转移', '大陆', '海外', '兜底', '个人节点'):
+        return '常用'
+    if name in FILTERS:
+        return '地区'
+    if name in ('广告过滤', '隐私保护', '防劫持', 'HTTPDNS'):
+        return '防护'
+    return '服务'
+
+
+def groups(domestic, full=True):
     defaults = {'大陆': 'DIRECT', '海外': '节点' if domestic else 'DIRECT',
                 '微软服务': 'DIRECT', 'OneDrive': '微软服务', '苹果服务': 'DIRECT', '国内媒体': '大陆',
                 'Google': '海外', 'TikTok': '影音', 'Disney+': '影音', 'Bilibili': '国内媒体',
                 'Speedtest': 'DIRECT', '下载服务': 'DIRECT', '游戏服务': '海外',
                 'GitHub': '海外', 'AI': '海外', '影音': '海外', 'YouTube': '影音',
                 'Spotify': '影音', 'Netflix': '影音', '通讯': '海外', 'Telegram': '通讯'}
+    if not full:
+        defaults = {k: v for k, v in defaults.items() if k not in MERGE}
+        defaults['下载测速'] = 'DIRECT'
     result = {'节点': EXITS}
     for name, first in defaults.items():
         options = [first, '节点', 'DIRECT', *EXITS]
@@ -102,7 +127,7 @@ def yaml_dns(domestic):
             'nameserver-policy': {'+.' + name: dns for name, dns in policy.items()}}
 
 
-def ini(domestic, loon):
+def ini(domestic, loon, full=False):
     lines = ['# 请先替换 example.invalid 订阅地址', '[General]', *ini_dns(domestic, loon), '']
     if loon:
         lines += ['[Remote Proxy]', f'Subs = {SUB},enabled=true', '', '[Remote Filter]']
@@ -120,9 +145,13 @@ def ini(domestic, loon):
         members = f'{name}筛选' if loon else f'{source},policy-regex-filter="{pattern}"'
         policy = f'select,{members}' if name == '个人节点' else f'url-test,{members},{test},tolerance=80'
         lines.append(f'{name} = {policy}')
-    lines.extend(f"{k} = select,{','.join(v)}" for k, v in groups(domestic).items())
+    lines.extend(f"{k} = select,{','.join(v)}" for k, v in groups(domestic, full).items())
+    for i in range(lines.index('[Proxy Group]') + 1, len(lines)):
+        name = lines[i].split(' = ', 1)[0]
+        lines[i] += (f',img-url={ICONS[name]}' if loon else
+                     f',category={category(name)},icon-url={ICONS[name]}')
     lines += ['', '[Remote Rule]' if loon else '[Rule]']
-    for name, policy in ROUTES:
+    for name, policy in routes(full):
         url = f'{BASE}/list/{name}.list'
         lines.append(f'{url},policy={policy},tag={name},enabled=true' if loon else
                      f'RULE-SET,{url},{policy},update-interval=86400')
@@ -131,9 +160,9 @@ def ini(domestic, loon):
     return '\n'.join(lines + ['FINAL,兜底' if loon else 'FINAL,兜底,dns-failed', ''])
 
 
-def clash(domestic, scene):
+def clash(domestic, scene, full=False):
     providers, rules = {}, []
-    for name, policy in ROUTES:
+    for name, policy in routes(full):
         ip = name.endswith('-ip')
         providers[name] = dict(type='http', behavior='ipcidr' if ip else 'domain',
                                url=f'{BASE}/yaml/{name}.yaml',
@@ -151,9 +180,12 @@ def clash(domestic, scene):
             if group['type'] == 'url-test':
                 group['tolerance'] = 80
         selectors.append(group)
+    selectors.extend(dict(name=k, type='select', proxies=v) for k, v in groups(domestic, full).items())
+    for item in selectors:
+        item['icon'] = ICONS[item['name']]
+    selectors.sort(key=lambda g: ['常用', '服务', '防护', '地区'].index(category(g['name'])))
     return yaml.safe_dump({'mode': 'rule', 'dns': yaml_dns(domestic), 'proxy-providers': {'Subs': nodes},
-                           'proxy-groups': selectors +
-                           [dict(name=k, type='select', proxies=v) for k, v in groups(domestic).items()],
+                           'proxy-groups': selectors,
                            'rule-providers': providers, 'rules': rules + ['MATCH,兜底']},
                           allow_unicode=True, sort_keys=False)
 
@@ -165,8 +197,10 @@ def profiles():
         for client in ['loon', 'surge', 'clash', 'stash']:
             is_ini = client in ['loon', 'surge']
             ext = 'conf' if is_ini else 'yaml'
-            files[f'profiles/{client}/{scene}.{ext}'] = (ini(domestic, client == 'loon') if is_ini
-                                                         else clash(domestic, scene))
+            for full in (False, True):
+                folder = 'profiles/full' if full else 'profiles'
+                files[f'{folder}/{client}/{scene}.{ext}'] = (
+                    ini(domestic, client == 'loon', full) if is_ini else clash(domestic, scene, full))
     return files
 
 

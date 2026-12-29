@@ -2,7 +2,7 @@
 
 [![每日构建](https://github.com/Kearney3/MyRules/actions/workflows/daily.yml/badge.svg)](https://github.com/Kearney3/MyRules/actions/workflows/daily.yml) · [上游版本和条数](rules/manifest.json) · [变更记录](https://github.com/Kearney3/MyRules/commits/main/)
 
-同一套规则，按所在地选配置。**模板不含节点**。下载后在本地把 `https://example.invalid/subscription` 替换为对应客户端的 HTTPS 节点订阅，保存并导入。不要把私人链接提交到公开仓库。
+默认使用 **30 组精简版**，需要按平台指定出口时可选 **40 组完整版**。两版共享同一套规则和 DNS。**模板不含节点**。下载后在本地把 `https://example.invalid/subscription` 替换为对应客户端的 HTTPS 节点订阅，保存并导入。不要把私人链接提交到公开仓库。
 
 | 客户端 | 在中国大陆 | 在境外 | 节点格式 |
 |---|---|---|---|
@@ -11,11 +11,43 @@
 | Stash | [cn.yaml](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/stash/cn.yaml) | [abroad.yaml](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/stash/abroad.yaml) | 含 proxies 的 YAML |
 | Clash / Mihomo | [cn.yaml](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/clash/cn.yaml) | [abroad.yaml](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/clash/abroad.yaml) | 含 proxies 的 YAML，需支持 rule-providers 和 proxy-providers |
 
-**已有 Clash Verge Rev 订阅**可直接添加[脚本覆写](https://raw.githubusercontent.com/Kearney3/MyRules/main/scripts/override.js)。脚本保留原有节点和节点提供者，替换策略组、规则集和规则，切换为规则模式。覆写同时启用场景 DNS，替换原上游、域名解析策略和 fallback，保留监听地址、增强模式与 fake-IP 过滤。原有内网专用 DNS 需合并到新策略中。境外使用时将顶部 scene 改成 `"abroad"`。如果 DNS、链式代理等引用了旧策略组名，请先调整引用。
+<details>
+<summary>完整版下载 · 各平台独立选择出口</summary>
+
+| 客户端 | 在中国大陆 | 在境外 |
+|---|---|---|
+| Loon | [cn.conf](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/full/loon/cn.conf) | [abroad.conf](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/full/loon/abroad.conf) |
+| Surge | [cn.conf](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/full/surge/cn.conf) | [abroad.conf](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/full/surge/abroad.conf) |
+| Stash | [cn.yaml](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/full/stash/cn.yaml) | [abroad.yaml](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/full/stash/abroad.yaml) |
+| Clash / Mihomo | [cn.yaml](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/full/clash/cn.yaml) | [abroad.yaml](https://raw.githubusercontent.com/Kearney3/MyRules/main/profiles/full/clash/abroad.yaml) |
+
+</details>
+
+[图标集订阅](https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/MyRules.json) · [图标预览与来源](icons/README.md)
+
+两版已为所有组配置图标，无需另行安装。Surge 按常用、服务、防护、地区分类。图标由本仓库提供，加载失败不影响分流。
+
+**已有 Clash Verge Rev 订阅**可直接添加[脚本覆写](https://raw.githubusercontent.com/Kearney3/MyRules/main/scripts/override.js)。脚本保留原有节点和节点提供者，替换策略组、规则集和规则，切换为规则模式。覆写同时启用场景 DNS，替换原上游、域名解析策略和 fallback，保留监听地址、增强模式与 fake-IP 过滤。原有内网专用 DNS 需合并到新策略中。境外使用时将顶部 scene 改成 `"abroad"`，使用完整版时将 full 改成 `true`。如果 DNS、链式代理等引用了旧策略组名，请先调整引用。
 
 ## 服务分流与地区节点
 
 更新旧配置时，请重新下载模板并填入原订阅，或更新 Clash 覆写脚本。仅刷新规则集不会创建新策略组。
+
+### 精简版合并方式
+
+规则文件与匹配顺序保持不变，仅合并选择出口的策略组。原有各平台手选结果不会自动迁移，导入后请核对以下五组。
+
+| 精简版策略组 | 合并内容 |
+|---|---|
+| 影音 | YouTube、Spotify、Netflix、TikTok、Disney+ 和其他影音 |
+| 国内媒体 | Bilibili 与其他国内媒体 |
+| 通讯 | Telegram 域名和 IP 与其他通讯服务 |
+| 海外 | Google、游戏服务与其他海外流量 |
+| 下载测速 | Speedtest 与下载服务，默认直连 |
+
+GitHub、AI、OneDrive、微软服务、苹果服务、兜底和四项保护保持独立。地区组、自动选择、故障转移和手选节点均保留。
+
+### 完整版策略与默认值
 
 | 策略组 | 国内默认 | 境外默认 | 覆盖范围 |
 |---|---|---|---|
@@ -79,7 +111,7 @@
 
 自动选择和故障转移使用同一个连通性测试地址 `https://www.gstatic.com/generate_204`。测试结果不能保证具体平台解锁，也不会迁移已建立的连接。名称只用于筛选，个人节点仍可能同时出现在对应地区和全量测速组。请勿选择没有可用线路的组。Clash 覆写仅有内联节点时会隐藏空地区组。
 
-**分别指定地区**。例如 GitHub 选「日本节点」，Netflix 选「美国节点」，Telegram 选「新加坡节点」。境外只想看国内视频时，将「国内媒体」切到「大陆节点」即可，其他大陆网站继续直连。同一地区的服务共享该组当前选中的节点。
+**分别指定地区**。例如 GitHub 选「日本节点」，影音选「美国节点」，通讯选「新加坡节点」。若只希望 Netflix 或 Telegram 使用指定地区，请使用完整版。境外只想看国内视频时，将「国内媒体」切到「大陆节点」即可，其他大陆网站继续直连。同一地区的服务共享该组当前选中的节点。
 
 **匹配顺序**。私有域名和局域网优先，其次为[个人规则](custom/README.md)、HTTPDNS、防劫持、隐私保护、广告过滤、AI、GitHub、独立影音平台和 Telegram，随后匹配测速、下载、游戏、Google、国内媒体、苹果、OneDrive 及微软服务，再匹配通用影音、通讯、海外域名、大陆域名及大陆 IPv4，最后由「兜底」决定出口。GitHub 优先于微软，独立平台优先于通用影音和通讯。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走兜底。
 
@@ -122,7 +154,7 @@ python -m pip install -r requirements.txt
 python scripts/personalize.py surge cn
 ```
 
-将 surge 换为 loon、stash 或 clash，cn 换为 abroad 即可切换。维护者修改 scripts 后执行以下命令，避免手改生成文件。
+将 surge 换为 loon、stash 或 clash，cn 换为 abroad 即可切换。追加 `--full` 可生成完整版。维护者修改 scripts 后执行以下命令，避免手改生成文件。
 
 ```sh
 python scripts/update.py
@@ -130,6 +162,7 @@ python scripts/check.py
 python scripts/test_routes.py
 python scripts/test_policies.py
 python scripts/test_dns.py
+python scripts/test_icons.py
 node scripts/check-js.js
 ```
 

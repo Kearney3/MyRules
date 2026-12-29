@@ -23,7 +23,7 @@ for path, text in profiles().items():
         assert g["type"] == kind and g["use"] == ["Subs"] and g["interval"] == 300
         assert g["url"].endswith("/generate_204")
     assert groups["节点"]["proxies"][:3] == ["自动选择", "故障转移", "全部节点"]
-    for name in [
+    services = [
         "Google",
         "TikTok",
         "Disney+",
@@ -31,16 +31,17 @@ for path, text in profiles().items():
         "Speedtest",
         "下载服务",
         "游戏服务",
-    ]:
+    ] if "/full/" in path else ["海外", "影音", "国内媒体", "通讯", "下载测速"]
+    for name in services:
         assert {"自动选择", "故障转移", "个人节点", "其他节点", "全部节点"} <= set(
             groups[name]["proxies"]
         )
-    assert groups["Bilibili"]["proxies"][0] == "国内媒体"
-    assert (
-        groups["Speedtest"]["proxies"][0]
-        == groups["下载服务"]["proxies"][0]
-        == "DIRECT"
-    )
+    if "/full/" in path:
+        assert groups["Bilibili"]["proxies"][0] == "国内媒体"
+        assert groups["Speedtest"]["proxies"][0] == groups["下载服务"]["proxies"][0] == "DIRECT"
+    else:
+        assert groups["下载测速"]["proxies"][0] == "DIRECT"
+        assert "Bilibili" not in groups and "Telegram" not in groups
 
 from update import custom_data, parse
 

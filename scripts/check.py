@@ -5,7 +5,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 import yaml
-from profiles import profiles, ROUTES, SUB
+from profiles import profiles, routes, SUB
 from update import ROOT, guard, parse
 
 for name, meta in json.loads((ROOT / 'rules/manifest.json').read_text()).items():
@@ -36,12 +36,14 @@ surge = Path('/Applications/Surge.app/Contents/Applications/surge-cli')
 for filename, body in profiles().items():
     path = ROOT / filename
     assert path.read_text() == body and body.count(SUB) == 1
+    full = '/full/' in filename
+    expected = routes(full)
     cn = path.stem == 'cn'
     first = '节点' if cn else 'DIRECT'
     if path.suffix == '.conf':
         assert f'海外 = select,{first},' in body and body.endswith('FINAL,兜底\n' if 'loon' in filename else 'FINAL,兜底,dns-failed\n')
-        assert body.count(' = select,') == 29 and body.count(' = url-test,') == 10 and body.count(' = fallback,') == 1
-        for name, policy in ROUTES:
+        assert body.count(' = select,') == (29 if full else 19) and body.count(' = url-test,') == 10 and body.count(' = fallback,') == 1
+        for name, policy in expected:
             assert (f'/{name}.list,policy={policy},' if 'loon' in filename else
                     f'/{name}.list,{policy},') in body
         if 'surge' in filename and surge.exists():
@@ -49,12 +51,12 @@ for filename, body in profiles().items():
         continue
     doc = yaml.safe_load(body)
     groups = {g['name']: g for g in doc['proxy-groups']}
-    assert len(groups) == 40 and groups['海外']['proxies'][0] == first
+    assert len(groups) == (40 if full else 30) and groups['海外']['proxies'][0] == first
     assert groups['大陆']['proxies'][0] == 'DIRECT'
     assert doc['rules'][-1] == 'MATCH,兜底'
     assert all(p in groups or p in ('DIRECT', 'REJECT') for g in groups.values() for p in g.get('proxies', []))
-    assert [r.split(',')[1:3] for r in doc['rules'][:-1]] == [list(r) for r in ROUTES]
-    for name, policy in ROUTES:
+    assert [r.split(',')[1:3] for r in doc['rules'][:-1]] == [list(r) for r in expected]
+    for name, policy in expected:
         assert policy in groups or policy in ('DIRECT', 'REJECT')
         assert (ROOT / f'rules/list/{name}.list').is_file()
         assert doc['rule-providers'][name]['url'].endswith(f'/{name}.yaml')

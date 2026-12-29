@@ -2,8 +2,8 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const assert = require("node:assert/strict");
 const source = fs.readFileSync(__dirname + "/override.js", "utf8");
-for (const scene of ["cn", "abroad"]) {
-  const apply = vm.runInNewContext(source.replace('scene = "cn"', 'scene = "' + scene + '"') + "\nmain");
+for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
+  const apply = vm.runInNewContext(source.replace("const full = false", "const full = " + full).replace('scene = "cn"', 'scene = "' + scene + '"') + "\nmain");
   assert.throws(() => apply({}));
   assert.throws(() => apply({proxies:[{name:"GitHub"}]}));
   const inline = () => ({proxies:["HK01","Tokyo","US-2","Russia","未知线路"].map(name => ({name}))});
@@ -16,7 +16,7 @@ for (const scene of ["cn", "abroad"]) {
     assert.ok(!cfg.dns.fallback);
     assert.equal(cfg.dns.nameserver[0],scene === "cn" ? "https://223.5.5.5/dns-query" : "https://1.1.1.1/dns-query");
     const groups = Object.fromEntries(cfg["proxy-groups"].map(g => [g.name, g]));
-    assert.equal(cfg["proxy-groups"].length, input.proxies && !input["proxy-providers"] ? 34 : 40);
+    assert.equal(cfg["proxy-groups"].length, (input.proxies && !input["proxy-providers"] ? 34 : 40) - (full ? 0 : 10));
     assert.equal(groups["海外"].proxies[0], scene === "cn" ? "节点" : "DIRECT");
     assert.equal(groups["兜底"].proxies[0], scene === "cn" ? "海外" : "DIRECT");
     assert.deepEqual([...groups["广告过滤"].proxies], ["REJECT", "DIRECT", "兜底"]);
@@ -30,7 +30,17 @@ for (const scene of ["cn", "abroad"]) {
     assert.equal(groups.OneDrive.proxies[0],"微软服务");
     for (const name of ["隐私保护","HTTPDNS","防劫持"]) assert.equal(groups[name].proxies[0],"REJECT");
     assert.equal(groups.GitHub.proxies[0], "海外");
-    assert.equal(groups.Telegram.proxies[0], "通讯");
+    for (const group of Object.values(groups)) {
+      assert.match(group.icon, /^https:\/\/raw\.githubusercontent\.com\/Kearney3\/MyRules\/main\/icons\/png\/[a-z-]+\.png$/);
+      for (const x of group.proxies || []) assert.ok(groups[x] || ["REJECT","DIRECT"].includes(x) || input.proxies?.some(p => p.name === x),x);
+    }
+    if (full) assert.equal(groups.Telegram.proxies[0], "通讯");
+    else {
+      assert.ok(!groups.Telegram && !groups.Bilibili && !groups.YouTube);
+      assert.equal(groups["下载测速"].proxies[0],"DIRECT");
+      assert.ok(cfg.rules.includes("RULE-SET,telegram-ip,通讯,no-resolve"));
+      assert.ok(cfg.rules.includes("RULE-SET,youtube,影音"));
+    }
     assert.equal(cfg.rules.length, 37);
     assert.equal(cfg.rules.at(-1), "MATCH,兜底");
     assert.ok(cfg.rules.indexOf("RULE-SET,github,GitHub") < cfg.rules.indexOf("RULE-SET,microsoft,微软服务"));

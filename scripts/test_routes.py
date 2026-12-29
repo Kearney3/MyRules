@@ -1,7 +1,7 @@
 """Regression checks for service precedence, regional selection and fallback."""
 import re
 import yaml
-from profiles import profiles, ROUTES
+from profiles import profiles, ROUTES, MERGE, ICONS
 from update import ROOT
 
 samples = {'onedrive.live.com':'OneDrive','a.1drv.ms':'OneDrive','storage.live.com':'OneDrive',
@@ -16,9 +16,13 @@ samples = {'onedrive.live.com':'OneDrive','a.1drv.ms':'OneDrive','storage.live.c
 regions = {'香港节点':'HK 01', '台湾节点':'台北 2', '日本节点':'🇯🇵 Tokyo',
            '韩国节点':'首尔 3', '新加坡节点':'SG01', '美国节点':'Los Angeles',
            '英国节点':'London', '大陆节点':'上海 01'}
-for body in [v for k,v in profiles().items() if k.endswith('.yaml')]:
+for filename, body in profiles().items():
+    if not filename.endswith('.yaml'):
+        continue
     groups = {g['name']:g for g in yaml.safe_load(body)['proxy-groups']}
     for service in set(samples.values()):
+        if '/full/' not in filename:
+            service = MERGE.get(service, service)
         assert service in groups, service
         assert set(regions) <= set(groups[service]['proxies'])
     for region, node in regions.items():
@@ -47,7 +51,7 @@ print('Service and region checks passed')
 import json
 from profiles import FILTERS, CUSTOM, groups as policy_groups
 source = (ROOT / 'scripts/override.js').read_text()
-for key, expected in [('regions', FILTERS), ('domestic', policy_groups(True)),
+for key, expected in [('icons', ICONS), ('merge', MERGE), ('regions', FILTERS), ('domestic', policy_groups(True)),
                       ('abroad', policy_groups(False)), ('routes', [list(r) for r in ROUTES])]:
     actual = json.loads(source.split('const ' + key + ' = ', 1)[1].split(';', 1)[0])
     assert actual == expected, key

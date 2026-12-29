@@ -5,7 +5,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['custom/**', 'scripts/**', '.github/workflows/daily.yml', 'requirements.txt']
+    paths: ['icons/**', 'custom/**', 'scripts/**', '.github/workflows/daily.yml', 'requirements.txt']
 permissions:
   contents: write
 concurrency:
@@ -31,6 +31,7 @@ jobs:
           python scripts/test_routes.py
           python scripts/test_policies.py
           python scripts/test_dns.py
+          python scripts/test_icons.py
           node scripts/check-js.js
       - name: Commit only validated changes
         run: |
