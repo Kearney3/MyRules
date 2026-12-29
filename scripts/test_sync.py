@@ -153,3 +153,44 @@ with TemporaryDirectory() as temp:
             raise AssertionError('shared CDN accepted')
         assert saved == download.read_bytes()
 print('Game rule refresh, separation and rollback passed')
+
+# A dedicated package host may coexist with a parent domain in a later policy.
+with TemporaryDirectory() as temp:
+    root = Path(temp)
+    shutil.copytree(update.ROOT / 'custom', root / 'custom')
+    fixtures = {path: ''.join(f'download{i}.microsoft.com\n' for i in range(minimum))
+                for path, minimum in update.DOWNLOAD_FILES.values()}
+    software = update.DOWNLOAD_FILES['sukka-software'][0]
+    fixtures[software] += ('downloads.cursor.com\n.download.vendor.invalid\n.blob.core.windows.net\n'
+                           '.apple.com\n.play.google.com\nlogin.download.google.com\n'
+                           'dl.google.com\n.download.prss.microsoft.com\n')
+    with (patch.object(update, 'ROOT', root),
+          patch.object(update, 'revision', return_value='e' * 40),
+          patch.object(update, 'FILES', update.DOWNLOAD_FILES),
+          patch.object(update, 'BUNDLES', {'download': tuple(update.DOWNLOAD_FILES)}),
+          patch.object(update, 'fetch', side_effect=lambda url: fixtures['Source/' + url.split('/Source/')[1]]),
+          patch.object(update.firefly, 'snapshot', return_value={'Cursor.list': b'DOMAIN-SUFFIX,cursor.com'})):
+        feeds = {'ai': ('Cursor.list',)}
+        update.build(feeds=feeds)
+        out = root / 'rules/list/download.list'
+        text = out.read_text()
+        assert 'DOMAIN,downloads.cursor.com\n' in text
+        assert 'DOMAIN-SUFFIX,cursor.com' in (root/'rules/list/ai.list').read_text()
+        assert 'DOMAIN-SUFFIX,download.prss.microsoft.com' in text
+        assert 'DOMAIN,dl.google.com\n' not in text and 'DOMAIN-SUFFIX,dl.google.com\n' in text
+        for host in ('apple.com','play.google.com','login.download.google.com','blob.core.windows.net','download.vendor.invalid'):
+            assert ',' + host + '\n' not in text
+        fixtures[software] = fixtures[software].replace('downloads.cursor.com','downloads.jetbrains.com')
+        update.build(feeds=feeds)
+        for path in (out, root/'rules/yaml/download.yaml'):
+            assert 'downloads.jetbrains.com' in path.read_text() and 'downloads.cursor.com' not in path.read_text()
+        saved = out.read_bytes()
+        fixtures[software] = '.google.com\n'
+        try:
+            update.build(feeds=feeds)
+        except ValueError as error:
+            assert 'sukka-software' in str(error)
+        else:
+            raise AssertionError('empty download input accepted')
+        assert saved == out.read_bytes()
+print('Download sync, exclusions, parent services and rollback passed')

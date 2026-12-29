@@ -494,6 +494,12 @@ rule-providers:
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/games-cn.yaml
     path: ./ruleset/myrules-games-cn.yaml
     interval: 21600
+  download:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/download.yaml
+    path: ./ruleset/myrules-download.yaml
+    interval: 21600
   ai:
     type: http
     behavior: domain
@@ -559,12 +565,6 @@ rule-providers:
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/speedtest.yaml
     path: ./ruleset/myrules-speedtest.yaml
-    interval: 21600
-  download:
-    type: http
-    behavior: domain
-    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/download.yaml
-    path: ./ruleset/myrules-download.yaml
     interval: 21600
   category-games:
     type: http
@@ -654,6 +654,7 @@ rules:
 - RULE-SET,ads,🚫 广告过滤
 - RULE-SET,game-download,📥 下载测速
 - RULE-SET,games-cn,🇨🇳 中国大陆
+- RULE-SET,download,📥 下载测速
 - RULE-SET,ai,🤖 AI 服务
 - RULE-SET,github,🐙 GitHub
 - RULE-SET,youtube,🎬 国外影音
@@ -665,7 +666,6 @@ rules:
 - RULE-SET,disney,🎬 国外影音
 - RULE-SET,tiktok,🎬 国外影音
 - RULE-SET,speedtest,📥 下载测速
-- RULE-SET,download,📥 下载测速
 - RULE-SET,category-games,🌐 国外服务
 - RULE-SET,google,🌐 国外服务
 - RULE-SET,china-media,📺 国内影音

@@ -5,6 +5,18 @@ from test_support import logical_profiles as profiles
 from profiles import ROUTES, MERGE, ICONS
 from update import ROOT
 
+download_hosts = {
+'下载服务': '''iosapps.itunes.apple.com osxapps.itunes.apple.com iosapps.itunes.g.aaplimg.com updates-http.cdn-apple.com updates.cdn-apple.com swcdn.apple.com swscan.apple.com swdist.apple.com gdmf.apple.com download.developer.apple.com
+dl.delivery.mp.microsoft.com tlu.dl.delivery.mp.microsoft.com download.windowsupdate.com update.microsoft.com officecdn.microsoft.com officecdn.microsoft.com.edgesuite.net msedge.sf.dl.delivery.mp.microsoft.com download.visualstudio.microsoft.com edgeupdates.microsoft.com
+dl.google.com dl-ssl.google.com dl.l.google.com redirector.gvt1.com r1---sn-a5mekn7r.gvt1.com ota.googlezip.net ota-cache1.googlezip.net update.googleapis.com edgedl.me.gvt1.com
+us.download.nvidia.com drivers.amd.com downloadmirror.intel.com dlcdnets.asus.com download.lenovo.com downloads.dell.com download.mozilla.org updates-cdn.bravesoftware.com download.jetbrains.com download.docker.com downloads.slack-edge.com'''.split(),
+'苹果服务': 'apps.apple.com appleid.apple.com account.apple.com buy.itunes.apple.com auth.itunes.apple.com entitlements.itunes.apple.com gs.apple.com music.apple.com'.split(),
+'微软服务': 'apps.microsoft.com login.live.com login.microsoftonline.com storeedgefd.dsx.mp.microsoft.com displaycatalog.mp.microsoft.com purchase.mp.microsoft.com licensing.mp.microsoft.com'.split(),
+'Google': 'play.google.com accounts.google.com pay.google.com payments.google.com oauth2.googleapis.com play.googleapis.com android.apis.google.com android.clients.google.com mail.google.com'.split(),
+'GitHub':['github.com','release-assets.githubusercontent.com'],
+'通讯':['app.slack.com','discord.com'],
+'YouTube':['www.youtube.com','r1.googlevideo.com']}
+
 game_hosts = {
     '大陆': ['www.wegame.com.cn', 'www.mihoyo.com', 'www.kurogame.com', 'www.steamchina.com',
            'www.dungeonkeeper.cn', 'www.battlenet.com.cn', 'www.biligame.com', 'www.taptap.cn', 'www.nintendoswitch.com.cn'],
@@ -56,7 +68,7 @@ for filename, body in profiles().items():
     assert groups['节点']['proxies'][0] == '自动选择'
     assert groups['全部节点']['include-all'] is True
 assert ('telegram-ip','Telegram') in ROUTES
-pending = {**samples, 'api.iplay.163.com':'国内媒体', 'music.163.com.163jiasu.com':'国内媒体',
+pending = {**samples, **{h:p for p, hosts in download_hosts.items() for h in hosts}, 'api.iplay.163.com':'国内媒体', 'music.163.com.163jiasu.com':'国内媒体',
            'netease.ugcvideoss.ourdvs.com':'国内媒体', 'interface3.music.163.com':'国内媒体',
            'music.163.com':'国内媒体', 'm801.music.126.net':'国内媒体',
            'mail.163.com':'大陆', 'mail.126.com':'大陆', 'www.163yun.com':'大陆',

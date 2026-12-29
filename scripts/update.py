@@ -8,15 +8,18 @@ import subprocess
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import downloads
 import firefly
 from profiles import CUSTOM, profiles
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCES = [('Loyalsoldier/surge-rules', 'release'), ('privacy-protection-tools/anti-AD', 'master'),
            ('MetaCubeX/meta-rules-dat', 'meta'), ('easylist/easylist', 'master'),
-           ('LM-Firefly/Rules', 'master')]
+           ('LM-Firefly/Rules', 'master'), ('SukkaW/Surge', 'master')]
 MUSIC_FILE = 'Domestic-Services/NeteaseMusic.list'
-FILES = {'netease-music': (MUSIC_FILE, 7), 'netease-music-ip': (MUSIC_FILE, 20),
+DOWNLOAD_FILES = {'sukka-software': ('Source/domainset/download.conf', 28),
+                  'sukka-domestic': ('Source/domainset/domestic_cdn_download.conf', 12)}
+FILES = {**DOWNLOAD_FILES, 'netease-music': (MUSIC_FILE, 7), 'netease-music-ip': (MUSIC_FILE, 20),
          'privacy': ('easyprivacy/easyprivacy_trackingservers_general.txt', 300),
          'private': ('private.txt', 60), 'china': ('direct.txt', 60000),
          'global': ('proxy.txt', 15000), 'china-ip': ('cncidr.txt', 3000),
@@ -26,6 +29,7 @@ GEOSITES = {'onedrive': 7, 'github': 30, 'microsoft': 400, 'apple': 900, 'youtub
             'tiktok': 20, 'disney': 100, 'bilibili': 25, 'speedtest': 10, 'category-games': 600}
 # Reuse the same pinned snapshot for standalone services and aggregate routes.
 BUNDLES = {
+    'download': tuple(DOWNLOAD_FILES),
     'game-download': ('category-game-platforms-download',),
     'games-cn': ('category-games-cn', 'category-games@cn', 'category-games'),
     'ai': ('openai', 'anthropic', 'google-gemini', 'perplexity', 'xai'),
@@ -40,7 +44,7 @@ COMPONENTS = {'category-game-platforms-download': 250, 'category-games-cn': 180,
 GEOSITES.update(COMPONENTS)
 FILES.update({k: (f'geo/geosite/{k}.list', minimum) for k, minimum in GEOSITES.items()})
 # Only the domain half is merged. IP providers need their own behavior and no-resolve.
-BUNDLE_ONLY = set(COMPONENTS) | {'netease-music'}
+BUNDLE_ONLY = set(COMPONENTS) | set(DOWNLOAD_FILES) | {'netease-music'}
 LOCAL = {
     # Dedicated patch/content endpoints only. Never group a whole shared CDN here.
     'game-download': ('steamcontent.com steamcontent.tnkjmec.com content.steampowered.com '
@@ -77,13 +81,31 @@ LOCAL = {
                 'dns.weixin.qq.com.cn aedns.weixin.qq.com'),
     'httpdns-ip': '119.29.29.98/32 119.29.29.99/32 203.107.1.1/32 203.107.1.33/32',
 
-    'download': ('download.microsoft.com windowsupdate.com windowsupdate.microsoft.com '
-                 'delivery.mp.microsoft.com dl.delivery.mp.microsoft.com download.windowsupdate.com '
-                 'swcdn.apple.com swdownload.apple.com updates.cdn-apple.com mesu.apple.com '
-                 'oscdn.apple.com appldnld.apple.com dl.google.com redirector.gvt1.com '
-                 'download.mozilla.org download-installer.cdn.mozilla.net releases.ubuntu.com '
-                 'archive.ubuntu.com deb.debian.org mirrors.tuna.tsinghua.edu.cn mirrors.ustc.edu.cn '
-                 'mirrors.aliyun.com mirrors.cloud.tencent.com'),
+    # Local supplements are dedicated endpoints, not whole vendor domains.
+    'download': (
+        'swdownload.apple.com swscan.apple.com gdmf.apple.com osrecovery.apple.com '
+        'swcdn.apple.com swdist.apple.com updates.cdn-apple.com updates-http.cdn-apple.com '
+        'appldnld.apple.com oscdn.apple.com mesu.apple.com iosapps.itunes.apple.com '
+        'osxapps.itunes.apple.com download.developer.apple.com '
+        'download.microsoft.com windowsupdate.com windowsupdate.microsoft.com '
+        'delivery.mp.microsoft.com dl.delivery.mp.microsoft.com download.windowsupdate.com '
+        'officecdn.microsoft.com.edgesuite.net officecdn.microsoft.com officecdnmac.microsoft.com '
+        'msedge.sf.dl.delivery.mp.microsoft.com msedge.b.tlu.dl.delivery.mp.microsoft.com '
+        'msedge.api.cdp.microsoft.com update.microsoft.com definitionupdates.microsoft.com '
+        'download.sysinternals.com vscode.download.prss.microsoft.com '
+        'dl.google.com dl.l.google.com dl-ssl.google.com gvt1.com gvt1-cn.com '
+        'ota.googlezip.net ota-cache1.googlezip.net update.googleapis.com '
+        'download.nvidia.com download.nvidia.cn download.amd.com drivers.amd.com '
+        'drivers.amd.com.edgesuite.net downloadmirror.intel.com download.lenovo.com '
+        'downloads.dell.com dl.dell.com ftp.hp.com dlcdnets.asus.com dlcdnet.asus.com '
+        'download.msi.com download.gigabyte.com '
+        'download.mozilla.org download-installer.cdn.mozilla.net archive.mozilla.org '
+        'download-origin.cdn.mozilla.net download.adobe.com armdl.adobe.com '
+        'ardownload2.adobe.com download.opera.com autoupdate.opera.com '
+        'get.videolan.org download.videolan.org downloads.videolan.org '
+        'releases.ubuntu.com archive.ubuntu.com deb.debian.org mirrors.tuna.tsinghua.edu.cn '
+        'mirrors.ustc.edu.cn mirrors.aliyun.com mirrors.cloud.tencent.com '
+        'bigota.d.miui.com hugeota.d.miui.com update.miui.com fota-cloud-dn.ospserver.net'),
     'china-media': ('b22.top v.qq.com video.qq.com v.smtcdns.com video.gtimg.com vv.video.qq.com '
                     'wetv.vip mgtv.com hunantv.com hitv.com y.qq.com '
                     'music.qq.com qqmusic.qq.com kugou.com kuwo.cn ximalaya.com huyacdn.com '
@@ -137,7 +159,8 @@ def music_parts(raw):
 
 def parse(name, raw):
     result = {}
-    for line in raw.splitlines():
+    lines = downloads.select(raw) if name in DOWNLOAD_FILES else raw.splitlines()
+    for line in lines:
         if not line or line.startswith('#'):
             continue
         if name.endswith('-ip'):
@@ -234,6 +257,8 @@ def build(*, feeds=firefly.FEEDS):
         for name, (filename, _) in FILES.items():
             i = 2 if name in GEOSITES else {'ads': 1, 'privacy': 3, 'netease-music': 4,
                                              'netease-music-ip': 4}.get(name, 0)
+            if name in DOWNLOAD_FILES:
+                i = 5
             urls[name] = f'https://raw.githubusercontent.com/{SOURCES[i][0]}/{refs[i]}/{filename}'
         # Both NetEase outputs must use exactly the same bytes and provenance.
         unique = list(dict.fromkeys(urls.values()))
@@ -261,6 +286,11 @@ def build(*, feeds=firefly.FEEDS):
                 rules.update(parsed[part])
         if name in GAME_EXCEPTIONS:
             parsed[name] = game_rules(name, rules)
+        elif name == 'download':
+            suffixes = {v[2:] for v in rules.values() if v.startswith('+.')}
+            parsed[name] = {row: v for row, v in rules.items()
+                            if not any(p in suffixes for p in firefly.parents(v.removeprefix('+.'))
+                                       if v != '+.' + p)}
     base_counts = {name: len(rows) for name, rows in parsed.items()}
     additions = firefly.merge(parsed, feeds, extra.result(), refs[4], old)
     for name, rules in parsed.items():

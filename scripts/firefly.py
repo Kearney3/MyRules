@@ -131,7 +131,9 @@ def merge(parsed, feeds, files, sha, old):
     # not capture an existing child of a different specialist policy.
     service = set()
     children = set()
-    for name in feeds.keys() | {'onedrive', 'download'}:
+    # Download hosts match first. A child like downloads.cursor.com must not
+    # suppress its parent service (cursor.com) during the supplemental merge.
+    for name in feeds.keys() | {'onedrive'}:
         if name not in broad:
             service.update(parsed.get(name, {}))
     for row in service:

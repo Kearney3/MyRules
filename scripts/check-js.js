@@ -67,6 +67,7 @@ for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
     assert.equal(cfg.rules.length, 40);
     assert.equal(cfg.rules[13], "RULE-SET,game-download," + (full ? "下载服务" : "下载测速"));
     assert.equal(cfg.rules[14], "RULE-SET,games-cn,大陆");
+    assert.equal(cfg.rules[15], "RULE-SET,download," + (full ? "下载服务" : "下载测速"));
     assert.equal(groups[full ? "下载服务" : "下载测速"].proxies[0], "DIRECT");
     assert.equal(groups["大陆"].proxies[0], "DIRECT");
     assert.ok(cfg.rules.includes("RULE-SET,category-games," + (full ? "游戏服务" : "海外")));

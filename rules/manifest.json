@@ -499,9 +499,21 @@
     "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/disney.list"
   },
   "download": {
-    "count": 23,
-    "sha256": "e2aa08decd8dd96f045b207ffa84a8314f4e0a9d6ce5b6d85edd3bd3c2b5b817",
-    "source": "scripts/update.py"
+    "count": 132,
+    "sha256": "9b51e322086785c206dc8cfa2a0be6ff78966f75ad70981f008f48d2768f07f1",
+    "sources": {
+      "sukka-domestic": {
+        "count": 26,
+        "sha256": "fb51e34260798ea07e7f8f66dca11260874a8b57bed0f0a95905c5cd621dce57",
+        "source": "https://raw.githubusercontent.com/SukkaW/Surge/694b5277df975b15c502479241c5eaaf30f05860/Source/domainset/domestic_cdn_download.conf"
+      },
+      "sukka-software": {
+        "count": 69,
+        "sha256": "61f8aa65d5e1223d60ab182b96ca5db1da6deb3e79a24b4bd3698941a873660f",
+        "source": "https://raw.githubusercontent.com/SukkaW/Surge/694b5277df975b15c502479241c5eaaf30f05860/Source/domainset/download.conf"
+      }
+    },
+    "supplement": "scripts/update.py"
   },
   "game-download": {
     "count": 89,
@@ -1187,7 +1199,7 @@
   "privacy": {
     "count": 557,
     "sha256": "6598a2b1324773b1ea4e875c8792d47eb1aa56cbfb233b6e78335006f39593a4",
-    "source": "https://raw.githubusercontent.com/easylist/easylist/5b8002abcf7bccc035b4a8bf2405f06f0df188d2/easyprivacy/easyprivacy_trackingservers_general.txt"
+    "source": "https://raw.githubusercontent.com/easylist/easylist/5c44d4208e3e5526e3ba1484da5c57a51768bcbe/easyprivacy/easyprivacy_trackingservers_general.txt"
   },
   "privacy-extra": {
     "count": 19,

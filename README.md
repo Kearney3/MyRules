@@ -125,6 +125,21 @@ GitHub、AI、OneDrive、微软服务、苹果服务、漏网之鱼和四项保�
 
 自动选择和故障转移使用同一个连通性测试地址 `https://www.gstatic.com/generate_204`。测试结果不能保证具体平台解锁，也不会迁移已建立的连接。名称只用于地区筛选，未匹配的线路归入其他节点。请勿选择没有可用线路的组。Clash 覆写仅有内联节点时会隐藏空地区组。
 
+### 应用下载、系统更新和驱动
+
+两个场景都默认直连。精简版使用「📥 下载测速」，完整版使用「📥 下载服务」。下载域名优先于应用服务规则，商店浏览、登录、授权及支付仍按原策略处理。已保留的手选出口会覆盖默认值，升级时请确认下载组选中 DIRECT。
+
+| 服务 | 交给下载组 | 继续沿用原策略 |
+|---|---|---|
+| Apple | App Store 安装包、系统更新目录、固件、系统恢复、开发工具下载 | App Store 浏览、Apple 账户、购买、授权、设备签名验证及音乐 |
+| Microsoft | Microsoft Store 包分发、Windows Update、Office、Edge、Visual Studio、.NET 和 Defender 更新 | 商店目录、登录、购买、许可证和 OneDrive |
+| Google | Play 下载节点、Android OTA、Chrome 更新、Google 工具安装包 | Play 商店、共享 API、登录、OAuth、支付及 YouTube |
+| 其他 | NVIDIA、AMD、Intel、华硕、联想、戴尔等驱动站，以及 Firefox、Brave、JetBrains、Docker 等软件下载 | 厂商官网、账号服务及通用云存储按原规则处理 |
+
+[常规下载列表](rules/list/download.list)与[游戏下载列表](rules/list/game-download.list)共用同一策略组。首次升级请保留本地节点和订阅并更新整份配置或覆写脚本，确保新优先级生效。只刷新旧规则集时，部分下载子域仍可能被上级服务抢先匹配。
+
+规则按请求主机名匹配。同一主机上的不同 URL 路径无法分开，兼有授权和下载用途的共享 API 保留原出口。`gvt1.com` 和 `gvt1-cn.com` 按内容分发域名处理，可能包含其他 Google 资源。若本地网络无法直连下载站，可临时切换下载组；这也会影响游戏下载。
+
 ### 游戏平台、下载与更新
 
 **首次升级请先保留本地节点和订阅，更新完整配置或 Clash 覆写脚本。** 仅刷新原规则集不会加入两条新引用。此后客户端按原有周期刷新，无需新增策略组。
@@ -147,7 +162,7 @@ GitHub、AI、OneDrive、微软服务、苹果服务、漏网之鱼和四项保�
 
 **分别指定地区**。例如 GitHub 选「日本节点」，国外影音选「美国节点」，即时通信选「新加坡节点」。若只希望 Netflix 或 Telegram 使用指定地区，请使用完整版。境外只想看国内视频时，将「国内影音」切到「大陆节点」即可，其他大陆网站继续直连。同一地区的服务共享该组当前选中的节点。
 
-**匹配顺序**。私有域名和局域网优先，其次为[个人规则](custom/README.md)、HTTPDNS、防劫持、隐私保护、广告过滤、游戏下载与更新、国内游戏平台、AI、GitHub、独立影音平台和 Telegram，随后匹配测速、常规下载、其他游戏、Google、国内影音、苹果、OneDrive 及微软服务，再匹配国外影音、即时通信、海外域名、大陆域名及大陆 IPv4，最后由「🐟 漏网之鱼」决定出口。GitHub 优先于微软，独立平台优先于国外影音和即时通信。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走漏网之鱼。
+**匹配顺序**。私有域名和局域网优先，其次为[个人规则](custom/README.md)、HTTPDNS、防劫持、隐私保护、广告过滤、游戏下载与更新、国内游戏平台、应用及系统下载、AI、GitHub、独立影音平台和 Telegram，随后匹配测速、其他游戏、Google、国内影音、苹果、OneDrive 及微软服务，再匹配国外影音、即时通信、海外域名、大陆域名及大陆 IPv4，最后由「🐟 漏网之鱼」决定出口。GitHub 优先于微软，独立平台优先于国外影音和即时通信。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走漏网之鱼。
 
 ### 个人规则
 
@@ -169,12 +184,13 @@ GitHub、AI、OneDrive、微软服务、苹果服务、漏网之鱼和四项保�
 
 GitHub Actions 每 6 小时检查一次上游（北京时间 02:17、08:17、14:17、20:17），也可在 [Actions](https://github.com/Kearney3/MyRules/actions/workflows/daily.yml) 手动执行。实际启动可能延迟。每个数据源锁定到当次提交，下载失败、格式错误、低于最小条数、较上次减少超过 20% 或增加超过 30% 均中止发布，保留上一版。检查失败时查看日志并核对上游变更。内容和来源版本均未变化时不提交。Surge、Stash、Mihomo 和 Clash 覆写每 6 小时刷新远程规则，Loon 按应用设置刷新。两次检查各自计时，上游变动不会即时生效。模板结构变化需要重新导入。
 
+- [SukkaW/Surge 软件下载](https://github.com/SukkaW/Surge/blob/master/Source/domainset/download.conf)和[国内分发](https://github.com/SukkaW/Surge/blob/master/Source/domainset/domestic_cdn_download.conf)来自同一提交。每次按[厂商及专用主机筛选条件](scripts/downloads.py)提取域名，保留精确和后缀语义，与[本地补充](scripts/update.py)合并、去重。新增厂商须先加入筛选范围。归属 Sukka 及贡献者，提取结果按 [AGPL-3.0](licenses/sukka-surge.txt) 提供。
 - [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) 的 release 分支提供 private、direct、proxy、cncidr 和 telegramcidr。转换后保留精确域名与后缀语义，IP 加入 no-resolve。[GPL-3.0](licenses/surge-rules.txt)
 - [privacy-protection-tools/anti-AD](https://github.com/privacy-protection-tools/anti-AD) 提供 anti-ad-surge.txt，转换为两种广告列表。[MIT](licenses/anti-AD.txt)
 - [The EasyList authors](https://easylist.to/) 的 [EasyPrivacy 通用跟踪列表](https://github.com/easylist/easylist/blob/master/easyprivacy/easyprivacy_trackingservers_general.txt) 按提交提取完整的双竖线域名规则并转换为后缀匹配。[授权说明](https://easylist.to/pages/licence.html) · [GPL-3.0](licenses/surge-rules.txt)
 - [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo/geosite) 提供 OneDrive、GitHub、微软、苹果、YouTube、Spotify、Netflix、Telegram、Google、TikTok、Disney+、Bilibili、Speedtest 和游戏域名，自动转换精确域名及后缀规则。[GPL-3.0](licenses/meta-rules-dat.txt)
 - HTTPDNS 端点、防劫持及隐私补充列表参考 [BlockHttpDNS](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/BlockHttpDNS)、[Hijacking](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Hijacking) 和 anti-AD，由本仓库维护，未引入归档仓库作为日更依赖。
-- AI、即时通信、国内影音和国外影音由多个 MetaCubeX 列表合并去重，每次从固定快照重建，上游删除的条目也会同步消失，其他来源仍收录的条目除外。各子列表独立校验。国内影音和 AI 另有本地补充，常规软件下载和局域网仍由本仓库[手动维护](scripts/update.py)。[清单](rules/manifest.json)记录各来源的固定版本、SHA-256 和条数。
+- AI、即时通信、国内影音和国外影音由多个 MetaCubeX 列表合并去重，每次从固定快照重建，上游删除的条目也会同步消失，其他来源仍收录的条目除外。各子列表独立校验。国内影音和 AI 另有本地补充，局域网仍由本仓库[手动维护](scripts/update.py)。[清单](rules/manifest.json)记录各来源的固定版本、SHA-256 和条数。
 - [LM-Firefly/Rules 的网易云音乐列表](https://github.com/LM-Firefly/Rules/blob/master/Domestic-Services/NeteaseMusic.list) 随定时任务同步。精确域名与后缀合入 [china-media](rules/list/china-media.list)，IP 单独生成 [netease-music-ip](rules/list/netease-music-ip.list)，使用 no-resolve。两者来自同一提交，均排在广告过滤和 HTTPDNS 之后。为减少误分流，排除共享后缀 `163yun.com`、`hz.netease.com`、`mam.netease.com`、`yun-app.net`，不转换 User-Agent 规则。若上游新增超过两个地址的 IP 网段，暂停发布并等待核查。
 - 分场景配置及分类设计另参考 [Johnshall/Shadowrocket-ADBlock-Rules-Forever](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever)。
 - 设计参考 [GFW 星标列表](https://github.com/stars/Kearney3/lists/gfw) 中的 [powerfullz/override-rules](https://github.com/powerfullz/override-rules) 和 [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules)。未将已归档的 blackmatrix7/ios_rule_script 作为更新依赖。
