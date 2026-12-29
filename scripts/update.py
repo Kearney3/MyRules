@@ -33,7 +33,7 @@ def fetch(url, api=False):
 def revision(source):
     repo, branch = source
     sha = json.loads(fetch(f'https://api.github.com/repos/{repo}/commits/{branch}', True))['sha']
-    if not re.fullmatch('[0-9a-f]{40}', sha):
+    if not re.fullmatch('[0-9a-f]{40}(?:[0-9a-f]{24})?', sha):
         raise ValueError(repo)
     return sha
 
