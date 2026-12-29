@@ -207,10 +207,10 @@ const domestic = {"节点": ["自动选择", "故障转移", "DIRECT", "全部�
   "通讯": ["海外", "DIRECT", "节点", "香港节点", "新加坡节点"],
   "Telegram": ["通讯", "DIRECT", "节点"],
   "兜底": ["海外", "DIRECT", "节点"],
-  "广告过滤": ["REJECT", "DIRECT", "兜底"],
-  "隐私保护": ["REJECT", "DIRECT", "兜底"],
-  "防劫持": ["REJECT", "DIRECT", "兜底"],
-  "HTTPDNS": ["REJECT", "DIRECT", "兜底"]};
+  "广告过滤": ["REJECT", "PASS", "DIRECT"],
+  "隐私保护": ["REJECT", "PASS", "DIRECT"],
+  "防劫持": ["REJECT", "PASS", "DIRECT"],
+  "HTTPDNS": ["REJECT", "PASS", "DIRECT"]};
 const abroad = {"节点": ["自动选择", "故障转移", "DIRECT", "全部节点", "香港节点", "台湾节点", "日本节点", "新加坡节点", "美国节点", "韩国节点", "英国节点", "大陆节点", "其他节点"],
   "大陆": ["DIRECT", "节点", "大陆节点"],
   "海外": ["DIRECT", "节点"],
@@ -234,10 +234,10 @@ const abroad = {"节点": ["自动选择", "故障转移", "DIRECT", "全部节�
   "通讯": ["海外", "DIRECT", "节点", "香港节点", "新加坡节点"],
   "Telegram": ["通讯", "DIRECT", "节点"],
   "兜底": ["DIRECT", "海外", "节点"],
-  "广告过滤": ["REJECT", "DIRECT", "兜底"],
-  "隐私保护": ["REJECT", "DIRECT", "兜底"],
-  "防劫持": ["REJECT", "DIRECT", "兜底"],
-  "HTTPDNS": ["REJECT", "DIRECT", "兜底"]};
+  "广告过滤": ["REJECT", "PASS", "DIRECT"],
+  "隐私保护": ["REJECT", "PASS", "DIRECT"],
+  "防劫持": ["REJECT", "PASS", "DIRECT"],
+  "HTTPDNS": ["REJECT", "PASS", "DIRECT"]};
 const routes = [["private", "DIRECT"],
   ["lan-ip", "DIRECT"],
   ["custom-allow", "DIRECT"],
@@ -360,6 +360,13 @@ const abroadDNS = {
   }
 };
 
+const priorityRegions = ["香港节点", "新加坡节点", "日本节点", "台湾节点", "韩国节点", "美国节点", "英国节点"];
+const regionTests = priorityRegions.map(k => new RegExp(regions[k].replace(/^\(\?i\)/, ""), "i"));
+function priority(name) {
+  const i = regionTests.findIndex(re => re.test(name));
+  return i < 0 ? regionTests.length : i;
+}
+
 function main(config) {
   const nodes = (config.proxies || []).map(p => p.name);
   const providers = Object.keys(config["proxy-providers"] || {});
@@ -370,12 +377,12 @@ function main(config) {
     policies["下载测速"] = policies["下载服务"];
     for (const name of Object.keys(merge)) delete policies[name];
   }
-  const names = ["全部节点", "自动选择", "故障转移", ...Object.keys(regions), ...Object.keys(policies)];
+  const names = ["DIRECT", "PASS", "REJECT", "COMPATIBLE", "GLOBAL", "全部节点", "自动选择", "故障转移", ...Object.keys(regions), ...Object.keys(policies)];
   if (nodes.some(n => names.includes(n) || Object.values(labels).includes(n))) throw new Error("节点与策略组重名，请先重命名节点");
   const groups = [];
   for (const [name, filter] of Object.entries({"全部节点": validNode, "自动选择": autoNode, "故障转移": autoNode, ...regions})) {
     if (!full && name in regions && !coreRegions.includes(name)) continue;
-    const group = {name, type: "select"};
+    const group = {name, type: "select", "empty-fallback": "REJECT"};
     if (name !== "全部节点") {
       group.type = name === "故障转移" ? "fallback" : "url-test";
       group.url = "https://www.gstatic.com/generate_204";
@@ -384,6 +391,10 @@ function main(config) {
     }
     const regex = new RegExp(filter.replace(/^\(\?i\)/, ""), "i");
     const matched = nodes.filter(n => regex.test(n));
+    // A provider may refresh independently. Only rank a fully known list.
+    if (scene === "cn" && !providers.length && group.type === "fallback") {
+      matched.sort((a, b) => priority(a) - priority(b));
+    }
     if (matched.length) group.proxies = matched;
     if (providers.length) {
       group.use = providers;

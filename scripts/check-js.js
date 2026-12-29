@@ -5,6 +5,7 @@ const source = fs.readFileSync(__dirname + "/override.js", "utf8");
 for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
   const apply = vm.runInNewContext(source.replace("const full = false", "const full = " + full).replace('scene = "cn"', 'scene = "' + scene + '"') + "\nmain");
   assert.throws(() => apply({}));
+  assert.throws(() => apply({proxies:[{name:"PASS"}]}));
   assert.throws(() => apply({proxies:[{name:"GitHub"}]}));
   assert.throws(() => apply({proxies:[{name:"🐙 GitHub"}]}));
   const labels = vm.runInNewContext(source + "\nlabels");
@@ -21,6 +22,11 @@ for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
     assert.deepEqual([...homeOnly["proxy-groups"].find(g => g.name === labels[key]).proxies], ["REJECT"]);
   }
   assert.throws(() => apply({proxies:[{name:"剩余流量 100GB"}]}));
+  const unsorted = ["FR1", "UK1", "US1", "KR1", "TW1", "JP1", "SG1", "HK2", "HK1"];
+  const ranked = apply({proxies:unsorted.map(name => ({name}))});
+  const fallback = ranked["proxy-groups"].find(g => g.name === labels["故障转移"]);
+  assert.deepEqual([...fallback.proxies], scene === "cn"
+    ? ["HK2", "HK1", "SG1", "JP1", "TW1", "KR1", "US1", "UK1", "FR1"] : unsorted);
   const remote = () => ({"proxy-providers":{subscription:{}}});
   for (const input of [inline(), remote(), {...inline(), ...remote()}]) {
     input.dns = {listen:"127.0.0.1:5555", "enhanced-mode":"fake-ip", fallback:["stale"]};
@@ -38,7 +44,7 @@ for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
     assert.ok(Object.values(cfg["rule-providers"]).every(p => p.interval === 21600));
     const id = n => ids.get(n) ?? n;
     const groups = Object.fromEntries(cfg["proxy-groups"].map(g => {
-      for (const n of g.proxies || []) assert.ok(names.includes(n) || ["DIRECT","REJECT"].includes(n) || input.proxies?.some(p => p.name === n));
+      for (const n of g.proxies || []) assert.ok(names.includes(n) || ["DIRECT","REJECT","PASS"].includes(n) || input.proxies?.some(p => p.name === n));
       return [id(g.name), {...g, proxies:g.proxies?.map(id)}];
     }));
     cfg.rules = cfg.rules.map(rule => {
@@ -53,8 +59,14 @@ for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
     assert.equal(groups["台湾节点"]?.icon, groups["大陆节点"]?.icon);
     assert.equal(groups["海外"].proxies[0], scene === "cn" ? "节点" : "DIRECT");
     assert.equal(groups["兜底"].proxies[0], scene === "cn" ? "海外" : "DIRECT");
-    assert.deepEqual([...groups["广告过滤"].proxies], ["REJECT", "DIRECT", "兜底"]);
+    assert.deepEqual([...groups["广告过滤"].proxies], ["REJECT", "PASS", "DIRECT"]);
     assert.equal(cfg.rules[12], "RULE-SET,ads,广告过滤");
+    for (const group of Object.values(groups)) {
+      if (group.use || group.filter || group.type !== "select") assert.equal(group["empty-fallback"], "REJECT");
+    }
+    for (const k of ["广告过滤","防劫持","HTTPDNS","隐私保护"]) {
+      assert.deepEqual([...groups[k].proxies], ["REJECT","PASS","DIRECT"]);
+    }
     assert.equal(groups["自动选择"].type, "url-test");
     assert.equal(groups["故障转移"].type, "fallback");
     assert.equal(groups["香港节点"].type, "url-test");
@@ -68,7 +80,7 @@ for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
     assert.equal(groups.GitHub.proxies[0], "海外");
     for (const group of Object.values(groups)) {
       assert.match(group.icon, /^https:\/\/raw\.githubusercontent\.com\/Kearney3\/MyRules\/main\/icons\/png\/[a-z-]+\.png$/);
-      for (const x of group.proxies || []) assert.ok(groups[x] || ["REJECT","DIRECT"].includes(x) || input.proxies?.some(p => p.name === x),x);
+      for (const x of group.proxies || []) assert.ok(groups[x] || ["REJECT","DIRECT","PASS"].includes(x) || input.proxies?.some(p => p.name === x),x);
     }
     if (full) assert.equal(groups.Telegram.proxies[0], "通讯");
     else {

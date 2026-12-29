@@ -44,7 +44,7 @@ for filename, body in profiles().items():
     first = '节点' if cn else 'DIRECT'
     if path.suffix == '.conf':
         assert f'海外 = select,{first},' in body and body.endswith('FINAL,兜底\n' if 'loon' in filename else 'FINAL,兜底,dns-failed\n')
-        assert body.count(' = select,') == (28 if full else 18) and body.count(' = url-test,') == (10 if full else 7) and body.count(' = fallback,') == 1
+        assert body.count(' = select,') == (28 if full else 18) and body.count(' = smart,' if 'surge' in filename else ' = url-test,') == (10 if full else 7) and body.count(' = fallback,') == 1
         for name, policy in expected:
             assert (f'/{name}.list,policy={policy},' if 'loon' in filename else
                     f'/{name}.list,{policy},') in body
@@ -56,7 +56,7 @@ for filename, body in profiles().items():
     assert len(groups) == (39 if full else 26) and groups['海外']['proxies'][0] == first
     assert groups['大陆']['proxies'][0] == 'DIRECT'
     assert doc['rules'][-1] == 'MATCH,兜底'
-    assert all(p in groups or p in ('DIRECT', 'REJECT') for g in groups.values() for p in g.get('proxies', []))
+    assert all(p in groups or p in ('DIRECT', 'REJECT') or (p == 'PASS' and '/clash/' in filename) for g in groups.values() for p in g.get('proxies', []))
     assert [r.split(',')[1:3] for r in doc['rules'][:-1]] == [list(r) for r in expected]
     for name, policy in expected:
         assert policy in groups or policy in ('DIRECT', 'REJECT')

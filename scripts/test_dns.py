@@ -39,7 +39,7 @@ for filename, text in profiles().items():
         assert json.loads(js.split('const '+key+' = ',1)[1].split(';',1)[0]) == dns
     groups = {g['name']: g for g in cfg['proxy-groups']}
     for g in set(controls.values()):
-        assert groups[g]['proxies'] == ['REJECT','DIRECT','兜底']
+        assert groups[g]['proxies'] == (['REJECT','PASS','DIRECT'] if '/clash/' in filename else ['REJECT','DIRECT','兜底'])
     assert groups['OneDrive']['proxies'][0] == '微软服务'
     for net in yaml.safe_load((Path(__file__).resolve().parents[1]/'rules/yaml/httpdns-ip.yaml').read_text())['payload']:
         assert all(ipaddress.ip_address(ip) not in ipaddress.ip_network(net) for ip in ips)

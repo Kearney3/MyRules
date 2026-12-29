@@ -8,9 +8,10 @@ from profiles import ROUTES
 
 for path, text in profiles().items():
     if path.endswith(".conf"):
-        assert "自动选择 = url-test," in text and "故障转移 = fallback," in text
+        kind = "smart" if "/surge/" in path else "url-test"
+        assert f"自动选择 = {kind}," in text and "故障转移 = fallback," in text
         assert "节点 = select,自动选择,故障转移,DIRECT,全部节点," in text
-        assert "香港节点 = url-test," in text and "个人节点" not in text
+        assert f"香港节点 = {kind}," in text and "个人节点" not in text
         assert text.index("/custom-allow.list") < text.index("/ads.list")
         continue
     cfg = yaml.safe_load(text)

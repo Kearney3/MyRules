@@ -59,7 +59,7 @@ LABELS = json.loads((ICON_DIR / 'labels.json').read_text())
 
 
 def label(name):
-    return name if name in ('DIRECT', 'REJECT') else LABELS[name]
+    return name if name in ('DIRECT', 'REJECT', 'PASS') else LABELS[name]
 
 
 ICON_KEYS = {display: key for key, display in LABELS.items()}
@@ -88,7 +88,7 @@ def category(name):
     return '服务'
 
 
-def groups(domestic, full=True):
+def groups(domestic, full=True, *, mihomo=False):
     defaults = {'大陆': 'DIRECT', '海外': '节点' if domestic else 'DIRECT',
                 '微软服务': 'DIRECT', 'OneDrive': '微软服务', '苹果服务': 'DIRECT', '国内媒体': '大陆',
                 'Google': '海外', 'TikTok': '影音', 'Disney+': '影音', 'Bilibili': '国内媒体',
@@ -115,7 +115,7 @@ def groups(domestic, full=True):
         result[name] = list(dict.fromkeys(options))
     result['兜底'] = ['海外', 'DIRECT', '节点'] if domestic else ['DIRECT', '海外', '节点']
     for name in ('广告过滤', '隐私保护', '防劫持', 'HTTPDNS'):
-        result[name] = ['REJECT', 'DIRECT', '兜底']
+        result[name] = ['REJECT', 'PASS', 'DIRECT'] if mihomo else ['REJECT', 'DIRECT', '兜底']
     return result
 
 
@@ -183,11 +183,14 @@ def ini(domestic, loon, full=False, subscription=None):
         members += f',policy-regex-filter="{VALID}"'
     automatic = source if loon else f'{source},policy-regex-filter="{AUTO}"'
     test = f'url={PROBE},interval=300'
-    definitions = {'全部节点': f'select,{members}', '自动选择': f'url-test,{automatic},{test},tolerance=80',
+    def automatic_group(source):
+        return f'url-test,{source},{test},tolerance=80' if loon else f'smart,{source}'
+
+    definitions = {'全部节点': f'select,{members}', '自动选择': automatic_group(automatic),
                    '故障转移': f'fallback,{automatic},{test}'}
     for name, pattern in regions(full).items():
         members = name if loon else f'{source},policy-regex-filter="{pattern}"'
-        definitions[name] = f'url-test,{members},{test},tolerance=80'
+        definitions[name] = automatic_group(members)
     for name, options in groups(domestic, full).items():
         definitions[name] = 'select,' + ','.join(map(label, options))
     lines.append('[Proxy Group]')
@@ -205,7 +208,40 @@ def ini(domestic, loon, full=False, subscription=None):
     return '\n'.join(lines + ['FINAL,' + label('兜底') + ('' if loon else ',dns-failed'), ''])
 
 
-def clash(domestic, scene, full=False, subscription=None):
+PRIORITY = ['香港节点', '新加坡节点', '日本节点', '台湾节点', '韩国节点', '美国节点', '英国节点']
+
+
+def priority(name):
+    return next((i for i, k in enumerate(PRIORITY) if re.search(FILTERS[k], name)), len(PRIORITY))
+
+
+def bind_nodes(selectors, nodes, domestic):
+    """Resolve a local snapshot before import so empty filters cannot become DIRECT."""
+    names = [p['name'] for p in nodes]
+    reserved = set(LABELS) | set(LABELS.values()) | {'DIRECT', 'REJECT', 'PASS', 'COMPATIBLE', 'GLOBAL'}
+    if len(set(names)) != len(names) or reserved.intersection(names):
+        raise ValueError('节点名称重复或与内置策略、策略组冲突')
+    for group in selectors:
+        if not group.pop('include-all', False):
+            continue
+        key = group['name']
+        pattern = group.pop('filter')
+        matched = [n for n in names if re.search(pattern, n)]
+        if domestic and group['type'] == 'fallback':
+            matched.sort(key=priority)
+        if not matched:
+            # Never send an empty group to a client that would substitute DIRECT.
+            group.clear()
+            group.update(name=key, type='select', proxies=['REJECT'])
+        else:
+            group['proxies'] = matched
+
+
+def clash(domestic, scene, full=False, subscription=None, *, stash=False, smart=False, snapshot=None):
+    if smart and not stash:
+        raise ValueError('Smart 仅适用于 Stash')
+    if subscription and snapshot is not None:
+        raise ValueError('节点快照不能混用远程订阅')
     providers, rules = {}, []
     for name, policy in routes(full):
         ip = name.endswith('-ip')
@@ -228,13 +264,26 @@ def clash(domestic, scene, full=False, subscription=None):
         if group['type'] == 'url-test':
             group['tolerance'] = 80
         selectors.append(group)
-    selectors.extend(dict(name=k, type='select', proxies=v) for k, v in groups(domestic, full).items())
+    for group in selectors:
+        if not stash:
+            group['empty-fallback'] = 'REJECT'
+        if smart and group['type'] == 'url-test':
+            group['type'] = 'smart'
+            for key in ('url', 'interval', 'tolerance'):
+                group.pop(key)
+    policies = groups(domestic, full, mihomo=not stash)
+    selectors.extend(dict(name=k, type='select', proxies=list(map(label, v))) for k, v in policies.items())
+    if snapshot is not None:
+        if not isinstance(snapshot, list) or not snapshot or not all(
+                isinstance(p, dict) and isinstance(p.get('name'), str) and p['name'].strip()
+                and p.get('type') for p in snapshot):
+            raise ValueError('需要包含有效 proxies 的本地 YAML 节点列表')
+        nodes['proxies'] = snapshot
+        bind_nodes(selectors, snapshot, domestic)
     selectors.sort(key=lambda g: list(LABELS).index(g['name']))
     for item in selectors:
         item['icon'] = ICONS[item['name']]
         item['name'] = label(item['name'])
-        if 'proxies' in item:
-            item['proxies'] = list(map(label, item['proxies']))
     output = yaml.safe_dump({'mode': 'rule', 'dns': yaml_dns(domestic), **nodes,
                            'proxy-groups': selectors,
                            'rule-providers': providers, 'rules': rules + ['MATCH,' + label('兜底')]},
@@ -253,7 +302,7 @@ def profiles(subscription=None):
             for full in (False, True):
                 folder = 'profiles/full' if full else 'profiles'
                 files[f'{folder}/{client}/{scene}.{ext}'] = (
-                    ini(domestic, client == 'loon', full, subscription) if is_ini else clash(domestic, scene, full, subscription))
+                    ini(domestic, client == 'loon', full, subscription) if is_ini else clash(domestic, scene, full, subscription, stash=client == 'stash'))
     return files
 
 

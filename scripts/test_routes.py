@@ -101,11 +101,11 @@ print('Service and region checks passed')
 
 # The standalone override must carry the same choices as the four templates.
 import json
-from profiles import LABELS, FILTERS, CORE, AUTO, VALID, CUSTOM, groups as policy_groups
+from profiles import LABELS, FILTERS, CORE, PRIORITY, AUTO, VALID, CUSTOM, groups as policy_groups
 source = (ROOT / 'scripts/override.js').read_text()
 for key, expected in [('labels', LABELS), ('icons', ICONS), ('merge', MERGE), ('regions', FILTERS), ('coreRegions', CORE),
-                      ('validNode', VALID), ('autoNode', AUTO), ('domestic', policy_groups(True)),
-                      ('abroad', policy_groups(False)), ('routes', [list(r) for r in ROUTES])]:
+                      ('validNode', VALID), ('autoNode', AUTO), ('priorityRegions', PRIORITY), ('domestic', policy_groups(True, mihomo=True)),
+                      ('abroad', policy_groups(False, mihomo=True)), ('routes', [list(r) for r in ROUTES])]:
     actual = json.loads(source.split('const ' + key + ' = ', 1)[1].split(';', 1)[0])
     assert actual == expected, key
     if key == 'labels':
@@ -124,7 +124,7 @@ for filename, body in profiles().items():
     else:
         cfg = yaml.safe_load(body)
         choices = {g['name']:g.get('proxies', []) for g in cfg['proxy-groups']}
-        assert choices['广告过滤'] == ['REJECT', 'DIRECT', '兜底']
+        assert choices['广告过滤'] == (['REJECT', 'PASS', 'DIRECT'] if '/clash/' in filename else ['REJECT', 'DIRECT', '兜底'])
         assert choices['兜底'][0] == first and set(choices['兜底']) == {'海外','DIRECT','节点'}
         assert cfg['rules'][-1] == 'MATCH,兜底'
         assert cfg['rules'][12] == 'RULE-SET,ads,广告过滤'

@@ -39,14 +39,14 @@ for path, body in profiles().items():
     assert names[-len(active):] == [label(k) for k in active]
     assert sum(map(len, choices.values())) == (118 if full else 65)
     assert all(v.count('DIRECT') == 1 for v in choices.values())
-    def visit(name, path=()):
-        assert name not in path
+    def visit(name, ancestors=()):
+        assert name not in ancestors
         for option in choices.get(name, []):
-            assert option in names or option in ('DIRECT', 'REJECT')
-            visit(option, (*path, name))
+            assert option in names or option in ('DIRECT', 'REJECT') or (option == 'PASS' and '/clash/' in path)
+            visit(option, (*ancestors, name))
     for name in choices:
         visit(name)
     assert len(set(names)) == len(names) and all(ord(n[0]) >= 0x2000 and ' ' in n for n in names)
     assert targets == [label(p) for _,p in routes(full)]
-    assert choices == {label(k):list(map(label,v)) for k,v in groups('/cn.' in path,full).items()}
+    assert choices == {label(k):list(map(label,v)) for k,v in groups('/cn.' in path,full,mihomo='/clash/' in path).items()}
 print('All 16 client layouts and rule targets passed')
