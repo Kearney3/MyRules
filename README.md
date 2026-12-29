@@ -1,6 +1,6 @@
 # MyRules
 
-[![每日构建](https://github.com/Kearney3/MyRules/actions/workflows/daily.yml/badge.svg)](https://github.com/Kearney3/MyRules/actions/workflows/daily.yml) · [上游版本和条数](rules/manifest.json) · [变更记录](https://github.com/Kearney3/MyRules/commits/main/)
+[![自动构建](https://github.com/Kearney3/MyRules/actions/workflows/daily.yml/badge.svg)](https://github.com/Kearney3/MyRules/actions/workflows/daily.yml) · [上游版本和条数](rules/manifest.json) · [变更记录](https://github.com/Kearney3/MyRules/commits/main/)
 
 默认使用 **29 组精简版**，需要按平台指定出口时可选 **39 组完整版**。两版共享同一套规则和 DNS。**模板不含节点或节点订阅地址**。请先在本地添加节点，确认代理组已有可用线路再启用。规则集、图标和测速地址仍然保留。不要把私人链接提交到公开仓库。
 
@@ -42,7 +42,11 @@
 
 ## 服务分流与地区节点
 
-更新旧配置时，请重新下载模板并填入原订阅，或更新 Clash 覆写脚本。仅刷新规则集不会创建新策略组。
+菜单依次显示常用策略、服务、防护、地区节点，最后三项是「🗂️ 全部节点」「⚡ 自动选择」「🔁 故障转移」。显示顺序不改变分流优先级。「🚀 节点选择」仍默认自动测速。Loon 的筛选器显示「香港节点」，对应的策略组显示「🇭🇰 香港节点」，其他地区同理。
+
+**升级时请先保留本地节点和订阅**，再更新整份配置或 Clash 覆写脚本。只刷新规则集不会改名或排序。引用旧组名的本地规则、快捷指令和链式代理也要改成带 Emoji 的完整名称。
+
+**🎬 国外影音**用于境外视频、音乐和短视频服务。精简版可在这里统一选择播放地区。完整版可为 YouTube、Netflix、Spotify、Disney+ 和 TikTok 单独选出口，默认跟随国外影音。Hulu 主站被上游 Disney+ 列表收录，完整版优先走 Disney+。国内视频和音乐使用「📺 国内影音」。
 
 ### 精简版合并方式
 
@@ -50,11 +54,11 @@
 
 | 精简版策略组 | 合并内容 |
 |---|---|
-| 影音 | YouTube、Spotify、Netflix、TikTok、Disney+ 和其他影音 |
-| 国内媒体 | Bilibili 与其他国内媒体 |
-| 通讯 | Telegram 域名和 IP 与其他通讯服务 |
-| 海外 | Google、游戏服务与其他海外流量 |
-| 下载测速 | Speedtest 与下载服务，默认直连 |
+| 🎬 国外影音 | YouTube、Spotify、Netflix、TikTok、Disney+、HBO、Prime Video 等 |
+| 📺 国内影音 | Bilibili 与其他国内影音 |
+| 💬 即时通信 | Telegram 域名和 IP，以及 WhatsApp、Signal、Discord |
+| 🌐 国外服务 | Google、游戏服务与其他海外流量 |
+| 📥 下载测速 | Speedtest 与下载服务，默认直连 |
 
 GitHub、AI、OneDrive、微软服务、苹果服务、兜底和四项保护保持独立。地区组、自动选择、故障转移和手选节点均保留。
 
@@ -62,29 +66,29 @@ GitHub、AI、OneDrive、微软服务、苹果服务、兜底和四项保护保�
 
 | 策略组 | 国内默认 | 境外默认 | 覆盖范围 |
 |---|---|---|---|
-| 大陆 | 直连 | 直连 | 大陆域名和已知大陆 IPv4 |
-| 海外 | 节点 | 直连 | 海外域名 |
-| 兜底 | 跟随海外 | 直连 | 所有前序规则均未命中的请求 |
-| 广告过滤 | REJECT | REJECT | anti-AD 域名，可手动放行 |
-| 隐私保护 | REJECT | REJECT | EasyPrivacy 通用跟踪域名和补充统计域名 |
-| 防劫持 | REJECT | REJECT | 已列出的跳转、导流域名 |
-| HTTPDNS | REJECT | REJECT | 已知应用 HTTPDNS 域名与指定 IP |
-| OneDrive | 跟随微软服务 | 跟随微软服务 | 个人网盘、短链和文件存储域名，可单选地区 |
-| 微软服务 | 直连 | 直连 | Microsoft 365、OneDrive、Windows 等 |
-| 苹果服务 | 直连 | 直连 | Apple、iCloud、App Store 等 |
-| 国内媒体 | 跟随大陆 | 跟随大陆 | 爱奇艺、腾讯视频、优酷、芒果 TV、网易云音乐等 |
-| Google | 跟随海外 | 跟随海外 | 搜索、Gmail、Drive 等 |
-| TikTok、Disney+ | 各自跟随影音 | 各自跟随影音 | 两组可分别选择地区 |
-| Bilibili | 跟随国内媒体 | 跟随国内媒体 | 哔哩哔哩及视频 CDN |
-| Speedtest | 直连 | 直连 | Ookla 测速，切到节点可测试代理 |
-| 下载服务 | 直连 | 直连 | 指定的系统更新、安装包和镜像站域名 |
-| 游戏服务 | 跟随海外 | 跟随海外 | Steam、Epic、PlayStation、Xbox 等 |
-| GitHub | 跟随海外 | 跟随海外 | 主站、API、Raw、Pages、资源和 Copilot 等 |
-| AI | 跟随海外 | 跟随海外 | ChatGPT、Claude、Gemini 等 |
-| 影音 | 跟随海外 | 跟随海外 | 影音平台共用的上级策略 |
-| YouTube、Spotify、Netflix | 各自跟随影音 | 各自跟随影音 | 三组可分别指定地区 |
-| 通讯 | 跟随海外 | 跟随海外 | WhatsApp、Signal、Discord 等 |
-| Telegram | 跟随通讯 | 跟随通讯 | Telegram 域名及 IPv4、IPv6 网段 |
+| 🇨🇳 中国大陆 | 直连 | 直连 | 大陆域名和已知大陆 IPv4 |
+| 🌐 国外服务 | 🚀 节点选择 | 直连 | 海外域名 |
+| 🛟 兜底策略 | 跟随国外服务 | 直连 | 所有前序规则均未命中的请求 |
+| 🚫 广告过滤 | REJECT | REJECT | anti-AD 域名，可手动放行 |
+| 🛡️ 隐私保护 | REJECT | REJECT | EasyPrivacy 通用跟踪域名和补充统计域名 |
+| 🔒 防劫持 | REJECT | REJECT | 已列出的跳转、导流域名 |
+| 🧭 HTTPDNS | REJECT | REJECT | 已知应用 HTTPDNS 域名与指定 IP |
+| ☁️ OneDrive | 跟随微软服务 | 跟随微软服务 | 个人网盘、短链和文件存储域名，可单选地区 |
+| 🪟 微软服务 | 直连 | 直连 | Microsoft 365、OneDrive、Windows 等 |
+| 🍎 苹果服务 | 直连 | 直连 | Apple、iCloud、App Store 等 |
+| 📺 国内影音 | 跟随中国大陆 | 跟随中国大陆 | 爱奇艺、腾讯视频、优酷、芒果 TV、网易云音乐等 |
+| 🔎 Google | 跟随国外服务 | 跟随国外服务 | 搜索、Gmail、Drive 等 |
+| TikTok、Disney+ | 各自跟随国外影音 | 各自跟随国外影音 | 两组可分别选择地区，Hulu 主站命中 Disney+ |
+| 📹 Bilibili | 跟随国内影音 | 跟随国内影音 | 哔哩哔哩及视频 CDN |
+| ⏱️ Speedtest | 直连 | 直连 | Ookla 测速，切到节点可测试代理 |
+| 📥 下载服务 | 直连 | 直连 | 指定的系统更新、安装包和镜像站域名 |
+| 🎮 游戏服务 | 跟随国外服务 | 跟随国外服务 | Steam、Epic、PlayStation、Xbox 等 |
+| 🐙 GitHub | 跟随国外服务 | 跟随国外服务 | 主站、API、Raw、Pages、资源和 Copilot 等 |
+| 🤖 AI 服务 | 跟随国外服务 | 跟随国外服务 | ChatGPT、Claude、Gemini 等 |
+| 🎬 国外影音 | 跟随国外服务 | 跟随国外服务 | HBO、Prime Video 等，以及下列独立平台的默认出口 |
+| YouTube、Spotify、Netflix | 各自跟随国外影音 | 各自跟随国外影音 | 三组可分别指定地区 |
+| 💬 即时通信 | 跟随国外服务 | 跟随国外服务 | WhatsApp、Signal、Discord 等 |
+| ✈️ Telegram | 跟随即时通信 | 跟随即时通信 | Telegram 域名及 IPv4、IPv6 网段 |
 
 ### 两套 DNS
 
@@ -101,7 +105,7 @@ GitHub、AI、OneDrive、微软服务、苹果服务、兜底和四项保护保�
 
 ### 独立保护与 OneDrive
 
-个人规则之后依次匹配 HTTPDNS、防劫持、隐私保护、广告过滤。每组都可以单独在 REJECT、DIRECT 和「兜底」间选择。**放行会走选定的出口，后续规则不会再次匹配**。同一域名出现在多个列表时，排序靠前的组生效。
+个人规则之后依次匹配 HTTPDNS、防劫持、隐私保护、广告过滤。每组都可以单独在 REJECT、DIRECT 和「🛟 兜底策略」间选择。**放行会走选定的出口，后续规则不会再次匹配**。同一域名出现在多个列表时，排序靠前的组生效。
 
 - HTTPDNS 仅拦截列表内的应用解析端点。应用加载异常时可先将 HTTPDNS 改为 DIRECT。该开关不改变客户端 DoH、53 端口接管或其他保护组。
 - 防劫持针对已列出的导流域名，无法识别任意劫持行为。隐私保护只转换无条件的域名规则，未使用路径、脚本及第三方上下文过滤。两者均不要求安装证书。
@@ -109,21 +113,21 @@ GitHub、AI、OneDrive、微软服务、苹果服务、兜底和四项保护保�
 
 ### 选择出口
 
-「节点」默认使用「自动选择」。有固定出口需求时，在服务组中直接选「全部节点」并手动指定线路。客户端可能保留旧选择，更新后请核对一次。
+「🚀 节点选择」默认使用「自动选择」。有固定出口需求时，在服务组中直接选「全部节点」并手动指定线路。客户端可能保留旧选择，更新后请核对一次。
 
 | 选项 | 工作方式 |
 |---|---|
-| 自动选择 | url-test 每 300 秒探测一次，延迟差超过 80 毫秒才倾向切换，减少频繁跳动 |
-| 故障转移 | fallback 按订阅顺序选第一个健康节点，主节点恢复后优先使用它。未配置直连作为备用 |
-| 全部节点 | 手动选择，包含未识别的线路 |
+| ⚡ 自动选择 | url-test 每 300 秒探测一次，延迟差超过 80 毫秒才倾向切换，减少频繁跳动 |
+| 🔁 故障转移 | fallback 按订阅顺序选第一个健康节点，主节点恢复后优先使用它。未配置直连作为备用 |
+| 🗂️ 全部节点 | 手动选择，包含未识别的线路 |
 | 香港、台湾、日本、韩国、新加坡、美国、英国、大陆 | 按名称筛选，在地区内自动测速 |
-| 其他节点 | 自动选择未匹配以上地区的节点 |
+| 🌍 其他节点 | 自动选择未匹配以上地区的节点 |
 
 自动选择和故障转移使用同一个连通性测试地址 `https://www.gstatic.com/generate_204`。测试结果不能保证具体平台解锁，也不会迁移已建立的连接。名称只用于地区筛选，未匹配的线路归入其他节点。请勿选择没有可用线路的组。Clash 覆写仅有内联节点时会隐藏空地区组。
 
-**分别指定地区**。例如 GitHub 选「日本节点」，影音选「美国节点」，通讯选「新加坡节点」。若只希望 Netflix 或 Telegram 使用指定地区，请使用完整版。境外只想看国内视频时，将「国内媒体」切到「大陆节点」即可，其他大陆网站继续直连。同一地区的服务共享该组当前选中的节点。
+**分别指定地区**。例如 GitHub 选「日本节点」，国外影音选「美国节点」，即时通信选「新加坡节点」。若只希望 Netflix 或 Telegram 使用指定地区，请使用完整版。境外只想看国内视频时，将「国内影音」切到「大陆节点」即可，其他大陆网站继续直连。同一地区的服务共享该组当前选中的节点。
 
-**匹配顺序**。私有域名和局域网优先，其次为[个人规则](custom/README.md)、HTTPDNS、防劫持、隐私保护、广告过滤、AI、GitHub、独立影音平台和 Telegram，随后匹配测速、下载、游戏、Google、国内媒体、苹果、OneDrive 及微软服务，再匹配通用影音、通讯、海外域名、大陆域名及大陆 IPv4，最后由「兜底」决定出口。GitHub 优先于微软，独立平台优先于通用影音和通讯。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走兜底。
+**匹配顺序**。私有域名和局域网优先，其次为[个人规则](custom/README.md)、HTTPDNS、防劫持、隐私保护、广告过滤、AI、GitHub、独立影音平台和 Telegram，随后匹配测速、下载、游戏、Google、国内影音、苹果、OneDrive 及微软服务，再匹配国外影音、即时通信、海外域名、大陆域名及大陆 IPv4，最后由「🛟 兜底策略」决定出口。GitHub 优先于微软，独立平台优先于国外影音和即时通信。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走兜底。
 
 ### 个人规则
 
@@ -137,20 +141,20 @@ GitHub、AI、OneDrive、微软服务、苹果服务、兜底和四项保护保�
 
 新版已接入 [anti-AD 列表](rules/list/ads.list) 和 [YAML](rules/yaml/ads.yaml)。从旧版迁移时请移除自行添加的重复 ads 规则，尤其是提前写死 REJECT 的条目。
 
-- **广告过滤**默认拒绝。遇到登录、支付或播放异常时，可临时切换到 DIRECT 或「兜底」。这会放行所有命中广告列表的请求，且不会继续匹配后面的服务规则。确认误拦后，建议将具体域名加入优先级更高的本地例外，再恢复 REJECT。域名过滤无法区分同一域名下的视频和广告。
-- **兜底**只处理未匹配的请求，支持直连、海外、节点或任一地区组。需要自动切换时可选择「故障转移」。国内默认跟随海外，境外默认直连，不影响已命中的服务。
+- **广告过滤**默认拒绝。遇到登录、支付或播放异常时，可临时切换到 DIRECT 或「🛟 兜底策略」。这会放行所有命中广告列表的请求，且不会继续匹配后面的服务规则。确认误拦后，建议将具体域名加入优先级更高的本地例外，再恢复 REJECT。域名过滤无法区分同一域名下的视频和广告。
+- **兜底**只处理未匹配的请求，支持直连、海外、节点或任一地区组。需要自动切换时可选择「故障转移」。国内默认跟随国外服务，境外默认直连，不影响已命中的服务。
 - Surge 使用 [FINAL 的 dns-failed 参数](https://manual.nssurge.com/rules/final.html)。在匹配 IP 规则时若解析失败，交给兜底策略处理。若兜底选直连，本地 DNS 失败仍可能导致连接失败。
 
 ## 更新与维护
 
-GitHub Actions 每天北京时间 08:17 计划运行，也可在 [Actions](https://github.com/Kearney3/MyRules/actions/workflows/daily.yml) 手动执行。实际启动可能延迟。每个数据源锁定到当次提交，下载失败、格式错误、低于最小条数、较上次减少超过 20% 或增加超过 30% 均中止发布，保留上一版。检查失败时查看日志并核对上游变更。内容和来源版本均未变化时不提交。客户端独立刷新远程规则，Loon 按应用设置刷新。模板结构变化需要重新导入。
+GitHub Actions 每 6 小时检查一次上游（北京时间 02:17、08:17、14:17、20:17），也可在 [Actions](https://github.com/Kearney3/MyRules/actions/workflows/daily.yml) 手动执行。实际启动可能延迟。每个数据源锁定到当次提交，下载失败、格式错误、低于最小条数、较上次减少超过 20% 或增加超过 30% 均中止发布，保留上一版。检查失败时查看日志并核对上游变更。内容和来源版本均未变化时不提交。Surge、Stash、Mihomo 和 Clash 覆写每 6 小时刷新远程规则，Loon 按应用设置刷新。两次检查各自计时，上游变动不会即时生效。模板结构变化需要重新导入。
 
 - [Loyalsoldier/surge-rules](https://github.com/Loyalsoldier/surge-rules) 的 release 分支提供 private、direct、proxy、cncidr 和 telegramcidr。转换后保留精确域名与后缀语义，IP 加入 no-resolve。[GPL-3.0](licenses/surge-rules.txt)
 - [privacy-protection-tools/anti-AD](https://github.com/privacy-protection-tools/anti-AD) 提供 anti-ad-surge.txt，转换为两种广告列表。[MIT](licenses/anti-AD.txt)
-- [The EasyList authors](https://easylist.to/) 的 [EasyPrivacy 通用跟踪列表](https://github.com/easylist/easylist/blob/master/easyprivacy/easyprivacy_trackingservers_general.txt) 每天按提交提取完整的双竖线域名规则并转换为后缀匹配。[授权说明](https://easylist.to/pages/licence.html) · [GPL-3.0](licenses/surge-rules.txt)
-- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo/geosite) 提供 OneDrive、GitHub、微软、苹果、YouTube、Spotify、Netflix、Telegram、Google、TikTok、Disney+、Bilibili、Speedtest 和游戏域名，每日转换精确域名及后缀规则。[GPL-3.0](licenses/meta-rules-dat.txt)
+- [The EasyList authors](https://easylist.to/) 的 [EasyPrivacy 通用跟踪列表](https://github.com/easylist/easylist/blob/master/easyprivacy/easyprivacy_trackingservers_general.txt) 按提交提取完整的双竖线域名规则并转换为后缀匹配。[授权说明](https://easylist.to/pages/licence.html) · [GPL-3.0](licenses/surge-rules.txt)
+- [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo/geosite) 提供 OneDrive、GitHub、微软、苹果、YouTube、Spotify、Netflix、Telegram、Google、TikTok、Disney+、Bilibili、Speedtest 和游戏域名，自动转换精确域名及后缀规则。[GPL-3.0](licenses/meta-rules-dat.txt)
 - HTTPDNS 端点、防劫持及隐私补充列表参考 [BlockHttpDNS](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/BlockHttpDNS)、[Hijacking](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Hijacking) 和 anti-AD，由本仓库维护，未引入归档仓库作为日更依赖。
-- 下载服务、国内媒体、AI、通用影音、通讯域名及局域网地址由本仓库[手动维护](scripts/update.py)，每日重建。每个来源的原始内容 SHA-256、固定版本链接及生成条数见[清单](rules/manifest.json)。
+- AI、即时通信、国内影音和国外影音由多个 MetaCubeX 列表合并去重，每次从固定快照重建，上游删除的条目也会同步消失，其他来源仍收录的条目除外。各子列表独立校验。国内影音和 AI 另有本地补充，下载服务、局域网仍由本仓库[手动维护](scripts/update.py)。[清单](rules/manifest.json)记录各来源的固定版本、SHA-256 和条数。
 - 分场景配置及分类设计另参考 [Johnshall/Shadowrocket-ADBlock-Rules-Forever](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever) 与 [LM-Firefly/Rules](https://github.com/LM-Firefly/Rules)，没有增加这两个上游的运行依赖。
 - 设计参考 [GFW 星标列表](https://github.com/stars/Kearney3/lists/gfw) 中的 [powerfullz/override-rules](https://github.com/powerfullz/override-rules) 和 [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules)。未将已归档的 blackmatrix7/ios_rule_script 作为更新依赖。
 
@@ -170,6 +174,8 @@ python scripts/personalize.py surge cn
 ```sh
 python scripts/update.py
 python scripts/check.py
+python scripts/test_labels.py
+python scripts/test_sync.py
 python scripts/test_routes.py
 python scripts/test_policies.py
 python scripts/test_dns.py

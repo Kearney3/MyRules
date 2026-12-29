@@ -1,4 +1,5 @@
 import json
+import re
 from pathlib import Path
 import yaml
 
@@ -39,6 +40,29 @@ FILTERS = {**REGIONS, '其他节点': OTHER}
 EXITS = ['自动选择', '故障转移', '全部节点', *FILTERS]
 
 
+# Stable keys also identify icons. Insertion order controls the client menu only.
+LABELS = {
+    '节点': '🚀 节点选择', '大陆': '🇨🇳 中国大陆', '海外': '🌐 国外服务', '兜底': '🛟 兜底策略',
+    'AI': '🤖 AI 服务', 'GitHub': '🐙 GitHub', 'Google': '🔎 Google',
+    '苹果服务': '🍎 苹果服务', '微软服务': '🪟 微软服务', 'OneDrive': '☁️ OneDrive',
+    '国内媒体': '📺 国内影音', 'Bilibili': '📹 Bilibili', '影音': '🎬 国外影音',
+    'YouTube': '▶️ YouTube', 'Netflix': '🍿 Netflix', 'Spotify': '🎵 Spotify',
+    'Disney+': '🏰 Disney+', 'TikTok': '🎶 TikTok', '通讯': '💬 即时通信',
+    'Telegram': '✈️ Telegram', '游戏服务': '🎮 游戏服务', '下载测速': '📥 下载测速',
+    '下载服务': '📥 下载服务', 'Speedtest': '⏱️ Speedtest',
+    '广告过滤': '🚫 广告过滤', '隐私保护': '🛡️ 隐私保护', '防劫持': '🔒 防劫持',
+    'HTTPDNS': '🧭 HTTPDNS', '香港节点': '🇭🇰 香港节点', '台湾节点': '🇨🇳 台湾节点',
+    '日本节点': '🇯🇵 日本节点', '韩国节点': '🇰🇷 韩国节点', '新加坡节点': '🇸🇬 新加坡节点',
+    '美国节点': '🇺🇸 美国节点', '英国节点': '🇬🇧 英国节点', '大陆节点': '🇨🇳 大陆节点',
+    '其他节点': '🌍 其他节点', '全部节点': '🗂️ 全部节点', '自动选择': '⚡ 自动选择',
+    '故障转移': '🔁 故障转移',
+}
+
+
+def label(name):
+    return name if name in ('DIRECT', 'REJECT') else LABELS[name]
+
+
 ICON_SET = Path(__file__).resolve().parents[1] / 'icons/MyRules.json'
 ICONS = {item['name']: item['url'] for item in json.loads(ICON_SET.read_text())['icons']}
 MERGE = {**dict.fromkeys(('YouTube', 'Netflix', 'Spotify', 'TikTok', 'Disney+'), '影音'),
@@ -51,7 +75,9 @@ def routes(full):
 
 
 def category(name):
-    if name in ('节点', '全部节点', '自动选择', '故障转移', '大陆', '海外', '兜底'):
+    if name in ('全部节点', '自动选择', '故障转移'):
+        return '节点切换'
+    if name in ('节点', '大陆', '海外', '兜底'):
         return '常用'
     if name in FILTERS:
         return '地区'
@@ -133,36 +159,37 @@ def ini(domestic, loon, full=False, subscription=None):
         if subscription:
             lines.append(f'Subs = {subscription},enabled=true')
         lines += ['', '[Remote Filter]', '可用节点 = NameRegex,FilterKey=".*"']
-        lines.extend(f'{name}筛选 = NameRegex,FilterKey="{pattern}"'
+        lines.extend(f'{name} = NameRegex,FilterKey="{pattern}"'
                      for name, pattern in FILTERS.items())
-        lines += ['', '[Proxy Group]', '全部节点 = select,可用节点']
+        lines.append('')
+        members = '可用节点'
         source = '可用节点'
     else:
         members = 'include-all-proxies=true'
         if subscription:
             members += f',policy-path={subscription},update-interval=86400'
-        lines += ['[Proxy Group]', f'全部节点 = select,{members}']
-        source = 'include-other-group=全部节点'
+        source = 'include-other-group=' + label('全部节点')
     test = f'url={PROBE},interval=300'
-    lines += [f'自动选择 = url-test,{source},{test},tolerance=80',
-              f'故障转移 = fallback,{source},{test}']
+    definitions = {'全部节点': f'select,{members}', '自动选择': f'url-test,{source},{test},tolerance=80',
+                   '故障转移': f'fallback,{source},{test}'}
     for name, pattern in FILTERS.items():
-        members = f'{name}筛选' if loon else f'{source},policy-regex-filter="{pattern}"'
-        policy = f'url-test,{members},{test},tolerance=80'
-        lines.append(f'{name} = {policy}')
-    lines.extend(f"{k} = select,{','.join(v)}" for k, v in groups(domestic, full).items())
-    for i in range(lines.index('[Proxy Group]') + 1, len(lines)):
-        name = lines[i].split(' = ', 1)[0]
-        lines[i] += (f',img-url={ICONS[name]}' if loon else
-                     f',category={category(name)},icon-url={ICONS[name]}')
+        members = name if loon else f'{source},policy-regex-filter="{pattern}"'
+        definitions[name] = f'url-test,{members},{test},tolerance=80'
+    for name, options in groups(domestic, full).items():
+        definitions[name] = 'select,' + ','.join(map(label, options))
+    lines.append('[Proxy Group]')
+    for name in sorted(definitions, key=list(LABELS).index):
+        icon = (f'img-url={ICONS[name]}' if loon else
+                f'category={category(name)},icon-url={ICONS[name]}')
+        lines.append(f'{label(name)} = {definitions[name]},{icon}')
     lines += ['', '[Remote Rule]' if loon else '[Rule]']
     for name, policy in routes(full):
         url = f'{BASE}/list/{name}.list'
-        lines.append(f'{url},policy={policy},tag={name},enabled=true' if loon else
-                     f'RULE-SET,{url},{policy},update-interval=86400')
+        lines.append(f'{url},policy={label(policy)},tag={name},enabled=true' if loon else
+                     f'RULE-SET,{url},{label(policy)},update-interval=21600')
     if loon:
         lines += ['', '[Rule]']
-    return '\n'.join(lines + ['FINAL,兜底' if loon else 'FINAL,兜底,dns-failed', ''])
+    return '\n'.join(lines + ['FINAL,' + label('兜底') + ('' if loon else ',dns-failed'), ''])
 
 
 def clash(domestic, scene, full=False, subscription=None):
@@ -171,8 +198,8 @@ def clash(domestic, scene, full=False, subscription=None):
         ip = name.endswith('-ip')
         providers[name] = dict(type='http', behavior='ipcidr' if ip else 'domain',
                                url=f'{BASE}/yaml/{name}.yaml',
-                               path=f'./ruleset/myrules-{name}.yaml', interval=86400)
-        rules.append(f'RULE-SET,{name},{policy}' + (',no-resolve' if ip else ''))
+                               path=f'./ruleset/myrules-{name}.yaml', interval=21600)
+        rules.append(f'RULE-SET,{name},{label(policy)}' + (',no-resolve' if ip else ''))
     nodes = {'proxies': [], 'proxy-providers': {}}
     if subscription:
         nodes['proxy-providers']['Subs'] = {
@@ -189,13 +216,18 @@ def clash(domestic, scene, full=False, subscription=None):
             group['tolerance'] = 80
         selectors.append(group)
     selectors.extend(dict(name=k, type='select', proxies=v) for k, v in groups(domestic, full).items())
+    selectors.sort(key=lambda g: list(LABELS).index(g['name']))
     for item in selectors:
         item['icon'] = ICONS[item['name']]
-    selectors.sort(key=lambda g: ['常用', '服务', '防护', '地区'].index(category(g['name'])))
-    return yaml.safe_dump({'mode': 'rule', 'dns': yaml_dns(domestic), **nodes,
+        item['name'] = label(item['name'])
+        if 'proxies' in item:
+            item['proxies'] = list(map(label, item['proxies']))
+    output = yaml.safe_dump({'mode': 'rule', 'dns': yaml_dns(domestic), **nodes,
                            'proxy-groups': selectors,
-                           'rule-providers': providers, 'rules': rules + ['MATCH,兜底']},
-                          allow_unicode=True, sort_keys=False)
+                           'rule-providers': providers, 'rules': rules + ['MATCH,' + label('兜底')]},
+                          allow_unicode=True, sort_keys=False, width=4096)
+    # PyYAML escapes astral characters even with allow_unicode enabled.
+    return re.sub(r'(?<!\\)\\U(0001[0-9A-F]{4})', lambda m: chr(int(m[1], 16)), output)
 
 
 def profiles(subscription=None):

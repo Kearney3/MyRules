@@ -1,7 +1,7 @@
 name: Daily rules
 on:
   schedule:
-    - cron: '17 0 * * *'
+    - cron: '17 */6 * * *'
   workflow_dispatch:
   push:
     branches: [main]
@@ -28,6 +28,8 @@ jobs:
       - name: Validate profiles, rules and override
         run: |
           python scripts/check.py
+          python scripts/test_labels.py
+          python scripts/test_sync.py
           python scripts/test_routes.py
           python scripts/test_policies.py
           python scripts/test_dns.py

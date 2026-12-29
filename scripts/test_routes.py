@@ -1,7 +1,8 @@
 """Regression checks for service precedence, regional selection and fallback."""
 import re
 import yaml
-from profiles import profiles, ROUTES, MERGE, ICONS
+from test_support import logical_profiles as profiles
+from profiles import ROUTES, MERGE, ICONS
 from update import ROOT
 
 samples = {'onedrive.live.com':'OneDrive','a.1drv.ms':'OneDrive','storage.live.com':'OneDrive',
@@ -12,7 +13,9 @@ samples = {'onedrive.live.com':'OneDrive','a.1drv.ms':'OneDrive','storage.live.c
            'github.com':'GitHub', 'raw.githubusercontent.com':'GitHub', 'demo.github.io':'GitHub', 'www.disneyplus.com':'Disney+',
            'mail.google.com':'Google', 'www.tiktok.com':'TikTok', 'www.speedtest.net':'Speedtest',
            'dl.google.com':'下载服务', 'download.windowsupdate.com':'下载服务',
-           'store.steampowered.com':'游戏服务','www.epicgames.com':'游戏服务', 'gemini.google.com':'AI', 'discord.com':'通讯'}
+           'store.steampowered.com':'游戏服务','www.epicgames.com':'游戏服务', 'gemini.google.com':'AI', 'discord.com':'通讯',
+           'www.hulu.com':'Disney+', 'www.hbo.com':'影音', 'www.primevideo.com':'影音',
+           'www.iqiyi.com':'国内媒体', 'signal.org':'通讯', 'claude.ai':'AI'}
 regions = {'香港节点':'HK 01', '台湾节点':'台北 2', '日本节点':'🇯🇵 Tokyo',
            '韩国节点':'首尔 3', '新加坡节点':'SG01', '美国节点':'Los Angeles',
            '英国节点':'London', '大陆节点':'上海 01'}
@@ -49,12 +52,14 @@ print('Service and region checks passed')
 
 # The standalone override must carry the same choices as the four templates.
 import json
-from profiles import FILTERS, CUSTOM, groups as policy_groups
+from profiles import LABELS, FILTERS, CUSTOM, groups as policy_groups
 source = (ROOT / 'scripts/override.js').read_text()
-for key, expected in [('icons', ICONS), ('merge', MERGE), ('regions', FILTERS), ('domestic', policy_groups(True)),
+for key, expected in [('labels', LABELS), ('icons', ICONS), ('merge', MERGE), ('regions', FILTERS), ('domestic', policy_groups(True)),
                       ('abroad', policy_groups(False)), ('routes', [list(r) for r in ROUTES])]:
     actual = json.loads(source.split('const ' + key + ' = ', 1)[1].split(';', 1)[0])
     assert actual == expected, key
+    if key == 'labels':
+        assert list(actual) == list(expected)
 
 # Catch-all routing stays independent of the overseas group. Ads precede services.
 assert ROUTES[:7] == [('private', 'DIRECT'), ('lan-ip', 'DIRECT'), *CUSTOM]

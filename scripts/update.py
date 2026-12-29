@@ -20,6 +20,17 @@ FILES = {'privacy': ('easyprivacy/easyprivacy_trackingservers_general.txt', 300)
 GEOSITES = {'onedrive': 7, 'github': 30, 'microsoft': 400, 'apple': 900, 'youtube': 90,
             'spotify': 14, 'netflix': 14, 'telegram': 10, 'google': 450,
             'tiktok': 20, 'disney': 100, 'bilibili': 25, 'speedtest': 10, 'category-games': 600}
+# Reuse the same pinned snapshot for standalone services and aggregate routes.
+BUNDLES = {
+    'ai': ('openai', 'anthropic', 'google-gemini', 'perplexity', 'xai'),
+    'chat': ('telegram', 'whatsapp', 'signal', 'discord'),
+    'china-media': ('bilibili', 'iqiyi', 'youku', 'douyu', 'huya'),
+    'media': ('youtube', 'netflix', 'spotify', 'disney', 'tiktok', 'hulu', 'hbo', 'primevideo'),
+}
+COMPONENTS = {'openai': 15, 'anthropic': 10, 'google-gemini': 25, 'perplexity': 2, 'xai': 2,
+              'whatsapp': 6, 'signal': 4, 'discord': 15, 'iqiyi': 10, 'youku': 15,
+              'douyu': 3, 'huya': 1, 'hulu': 20, 'hbo': 30, 'primevideo': 10}
+GEOSITES.update(COMPONENTS)
 FILES.update({k: (f'geo/geosite/{k}.list', minimum) for k, minimum in GEOSITES.items()})
 LOCAL = {
     'privacy-extra': ('google-analytics.com analytics.google.com app-measurement.com '
@@ -48,17 +59,11 @@ LOCAL = {
                  'download.mozilla.org download-installer.cdn.mozilla.net releases.ubuntu.com '
                  'archive.ubuntu.com deb.debian.org mirrors.tuna.tsinghua.edu.cn mirrors.ustc.edu.cn '
                  'mirrors.aliyun.com mirrors.cloud.tencent.com'),
-    'china-media': ('bilibili.com bilibili.tv bilibili.cn bilivideo.com bilivideo.cn bilivideo.net '
-                    'biliapi.net biliapi.com bilicdn1.com hdslb.com acgvideo.com b23.tv b22.top '
-                    'iqiyi.com iqiyipic.com qiyi.com qiyipic.com qy.net 71.am 71edge.com '
-                    'youku.com ykimg.com tudou.com soku.com v.qq.com video.qq.com v.smtcdns.com '
-                    'video.gtimg.com vv.video.qq.com wetv.vip mgtv.com hunantv.com hitv.com '
-                    'music.163.com music.126.net y.qq.com music.qq.com qqmusic.qq.com '
-                    'kugou.com kuwo.cn ximalaya.com douyu.com douyucdn.cn huya.com huyacdn.com '
+    'china-media': ('b22.top v.qq.com video.qq.com v.smtcdns.com video.gtimg.com vv.video.qq.com '
+                    'wetv.vip mgtv.com hunantv.com hitv.com music.163.com music.126.net y.qq.com '
+                    'music.qq.com qqmusic.qq.com kugou.com kuwo.cn ximalaya.com huyacdn.com '
                     'cctv.com cntv.cn yangshipin.cn cctvpic.com tv.sohu.com pptv.com le.com'),
-    'ai': 'openai.com chatgpt.com oaistatic.com oaiusercontent.com anthropic.com claude.ai claude.com claudeusercontent.com gemini.google.com generativelanguage.googleapis.com aistudio.google.com perplexity.ai grok.com x.ai',
-    'media': 'youtube.com youtu.be youtube-nocookie.com googlevideo.com ytimg.com youtubei.googleapis.com netflix.com netflix.net nflxvideo.net nflximg.net nflxext.com nflxso.net disneyplus.com disney-plus.net dssott.com spotify.com scdn.co',
-    'chat': 'telegram.org telegram.me telegram.dog t.me telegra.ph tdesktop.com whatsapp.com whatsapp.net wa.me signal.org discord.com discord.gg discordapp.com discordapp.net',
+    'ai': 'generativelanguage.googleapis.com',
     'lan-ip': '10.0.0.0/8 100.64.0.0/10 127.0.0.0/8 169.254.0.0/16 172.16.0.0/12 192.168.0.0/16 ::1/128 fc00::/7 fe80::/10'
 }
 
@@ -152,12 +157,33 @@ def build():
     data.update(custom_data(ROOT / 'custom'))
     output = profiles()
     meta = {}
+    parsed = {}
     for name, raw in data.items():
-        rules = parse(name, raw)
+        rules = parsed[name] = parse(name, raw)
         if name in FILES:
             guard(name, len(rules), old.get(name, {}).get('count'))
+    for name, parts in BUNDLES.items():
+        rules = parsed.setdefault(name, {})
+        for part in parts:
+            rules.update(parsed[part])
+    for name, rules in parsed.items():
+        if name in COMPONENTS:
+            continue
+        raw = data.get(name, '')
         meta[name] = dict(source=urls.get(name, f'custom/{name[7:]}.list' if name.startswith('custom-') else 'scripts/update.py'), count=len(rules),
                           sha256=hashlib.sha256(raw.encode()).hexdigest())
+        if name in BUNDLES:
+            sources = {}
+            for part in BUNDLES[name]:
+                source = dict(source=urls[part], count=len(parsed[part]),
+                              sha256=hashlib.sha256(data[part].encode()).hexdigest())
+                previous = old.get(name, {}).get('sources', {}).get(part, {})
+                guard(part, source['count'], previous.get('count'))
+                sources[part] = source
+            meta[name] = dict(sources=sources, count=len(rules),
+                              sha256=hashlib.sha256('\n'.join(rules).encode()).hexdigest())
+            if raw:
+                meta[name]['supplement'] = 'scripts/update.py'
         output[f'rules/list/{name}.list'] = ''.join(x + (',no-resolve' if name.endswith('-ip') else '') + '\n' for x in rules)
         output[f'rules/yaml/{name}.yaml'] = 'payload:\n' + ''.join(f"  - '{x}'\n" for x in rules.values())
         print(name, len(rules))

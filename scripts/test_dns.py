@@ -3,7 +3,8 @@ import json
 import ipaddress
 from pathlib import Path
 import yaml
-from profiles import profiles, ROUTES
+from test_support import logical_profiles as profiles
+from profiles import ROUTES
 
 controls = {'httpdns': 'HTTPDNS', 'httpdns-ip': 'HTTPDNS', 'hijack': '防劫持',
             'privacy': '隐私保护', 'privacy-extra': '隐私保护', 'ads': '广告过滤'}

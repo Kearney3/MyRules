@@ -3,7 +3,7 @@ import json
 import struct
 from pathlib import Path
 import yaml
-from profiles import profiles
+from test_support import logical_profiles as profiles
 root = Path(__file__).resolve().parents[1]
 catalog = json.loads((root / 'icons/MyRules.json').read_text())['icons']
 icons = {item['name']:item['url'] for item in catalog}

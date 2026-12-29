@@ -6,6 +6,9 @@ for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
   const apply = vm.runInNewContext(source.replace("const full = false", "const full = " + full).replace('scene = "cn"', 'scene = "' + scene + '"') + "\nmain");
   assert.throws(() => apply({}));
   assert.throws(() => apply({proxies:[{name:"GitHub"}]}));
+  assert.throws(() => apply({proxies:[{name:"🐙 GitHub"}]}));
+  const labels = vm.runInNewContext(source + "\nlabels");
+  const ids = new Map(Object.entries(labels).map(([k,v]) => [v,k]));
   const inline = () => ({proxies:["HK01","Tokyo","US-2","Russia","未知线路"].map(name => ({name}))});
   const remote = () => ({"proxy-providers":{subscription:{}}});
   for (const input of [inline(), remote(), {...inline(), ...remote()}]) {
@@ -15,7 +18,22 @@ for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
     assert.equal(cfg.dns["enhanced-mode"],"fake-ip");
     assert.ok(!cfg.dns.fallback);
     assert.equal(cfg.dns.nameserver[0],scene === "cn" ? "https://223.5.5.5/dns-query" : "https://1.1.1.1/dns-query");
-    const groups = Object.fromEntries(cfg["proxy-groups"].map(g => [g.name, g]));
+    const names = [...cfg["proxy-groups"]].map(g => g.name);
+    assert.deepEqual(names, Object.values(labels).filter(n => names.includes(n)));
+    assert.deepEqual(names.slice(-3), ["🗂️ 全部节点","⚡ 自动选择","🔁 故障转移"]);
+    assert.ok(Object.values(cfg["rule-providers"]).every(p => p.interval === 21600));
+    const id = n => ids.get(n) ?? n;
+    const groups = Object.fromEntries(cfg["proxy-groups"].map(g => {
+      for (const n of g.proxies || []) assert.ok(names.includes(n) || ["DIRECT","REJECT"].includes(n) || input.proxies?.some(p => p.name === n));
+      return [id(g.name), {...g, proxies:g.proxies?.map(id)}];
+    }));
+    cfg.rules = cfg.rules.map(rule => {
+      const fields = rule.split(",");
+      const i = fields[0] === "MATCH" ? 1 : 2;
+      assert.ok(names.includes(fields[i]) || ["DIRECT","REJECT"].includes(fields[i]));
+      fields[i] = id(fields[i]);
+      return fields.join(",");
+    });
     assert.equal(cfg["proxy-groups"].length, (input.proxies && !input["proxy-providers"] ? 34 : 39) - (full ? 0 : 10));
     assert.ok(!groups["个人节点"]);
     assert.equal(groups["台湾节点"]?.icon, groups["大陆节点"]?.icon);

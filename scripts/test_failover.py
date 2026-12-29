@@ -47,6 +47,8 @@ for name, delay in [("HK01", 0.22), ("JP02", 0.005), ("VPS 私人", 0.3), ("法�
     nodes.append(
         dict(name=name, type="http", server="127.0.0.1", port=server.server_port)
     )
+from profiles import label
+
 for scene in ("cn", "abroad"):
     servers[0].failed = False
     with tempfile.TemporaryDirectory() as tmp:
@@ -87,6 +89,9 @@ for scene in ("cn", "abroad"):
         (d / "config.yaml").write_text(yaml.safe_dump(cfg, allow_unicode=True))
 
         def request(name, choice=None):
+            name = label(name)
+            if choice:
+                choice = label(choice)
             req = urllib.request.Request(
                 f"http://127.0.0.1:{api}/proxies/" + urllib.parse.quote(name),
                 method="PUT" if choice else "GET",

@@ -1,6 +1,48 @@
 // Clash Verge Rev 脚本覆写。境外使用时改为 "abroad"。
 const scene = "cn";
 const full = false; // 改成 true 保留独立平台策略组。
+const labels = {
+  "节点": "🚀 节点选择",
+  "大陆": "🇨🇳 中国大陆",
+  "海外": "🌐 国外服务",
+  "兜底": "🛟 兜底策略",
+  "AI": "🤖 AI 服务",
+  "GitHub": "🐙 GitHub",
+  "Google": "🔎 Google",
+  "苹果服务": "🍎 苹果服务",
+  "微软服务": "🪟 微软服务",
+  "OneDrive": "☁️ OneDrive",
+  "国内媒体": "📺 国内影音",
+  "Bilibili": "📹 Bilibili",
+  "影音": "🎬 国外影音",
+  "YouTube": "▶️ YouTube",
+  "Netflix": "🍿 Netflix",
+  "Spotify": "🎵 Spotify",
+  "Disney+": "🏰 Disney+",
+  "TikTok": "🎶 TikTok",
+  "通讯": "💬 即时通信",
+  "Telegram": "✈️ Telegram",
+  "游戏服务": "🎮 游戏服务",
+  "下载测速": "📥 下载测速",
+  "下载服务": "📥 下载服务",
+  "Speedtest": "⏱️ Speedtest",
+  "广告过滤": "🚫 广告过滤",
+  "隐私保护": "🛡️ 隐私保护",
+  "防劫持": "🔒 防劫持",
+  "HTTPDNS": "🧭 HTTPDNS",
+  "香港节点": "🇭🇰 香港节点",
+  "台湾节点": "🇨🇳 台湾节点",
+  "日本节点": "🇯🇵 日本节点",
+  "韩国节点": "🇰🇷 韩国节点",
+  "新加坡节点": "🇸🇬 新加坡节点",
+  "美国节点": "🇺🇸 美国节点",
+  "英国节点": "🇬🇧 英国节点",
+  "大陆节点": "🇨🇳 大陆节点",
+  "其他节点": "🌍 其他节点",
+  "全部节点": "🗂️ 全部节点",
+  "自动选择": "⚡ 自动选择",
+  "故障转移": "🔁 故障转移"
+};
 const icons = {
   "节点": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/nodes.png",
   "自动选择": "https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/auto.png",
@@ -324,7 +366,7 @@ function main(config) {
     for (const name of Object.keys(merge)) delete policies[name];
   }
   const names = ["全部节点", "自动选择", "故障转移", ...Object.keys(regions), ...Object.keys(policies)];
-  if (nodes.some(n => names.includes(n))) throw new Error("节点与策略组重名，请先重命名节点");
+  if (nodes.some(n => names.includes(n) || Object.values(labels).includes(n))) throw new Error("节点与策略组重名，请先重命名节点");
   const groups = [];
   for (const [name, filter] of Object.entries({"全部节点": "", "自动选择": "", "故障转移": "", ...regions})) {
     const group = {name, type: "select"};
@@ -348,7 +390,13 @@ function main(config) {
     const proxies = choices.filter(n => !(n in regions) || available.has(n));
     groups.push({name, type: "select", proxies});
   }
-  for (const group of groups) group.icon = icons[group.name];
+  const order = Object.keys(labels);
+  groups.sort((a, b) => order.indexOf(a.name) - order.indexOf(b.name));
+  for (const group of groups) {
+    group.icon = icons[group.name];
+    if (policies[group.name]) group.proxies = group.proxies.map(p => labels[p] || p);
+    group.name = labels[group.name];
+  }
   config["proxy-groups"] = groups;
   config.mode = "rule";
   // Keep listener, IP mode and fake-IP settings. Replace upstreams and stale domain routes.
@@ -361,12 +409,12 @@ function main(config) {
     const policy = full ? target : (merge[target] || target);
     const ip = name.endsWith("-ip");
     config["rule-providers"][name] = {
-      type: "http", behavior: ip ? "ipcidr" : "domain", interval: 86400,
+      type: "http", behavior: ip ? "ipcidr" : "domain", interval: 21600,
       url: "https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/" + name + ".yaml",
       path: "./ruleset/myrules-" + name + ".yaml"
     };
-    return "RULE-SET," + name + "," + policy + (ip ? ",no-resolve" : "");
+    return "RULE-SET," + name + "," + (labels[policy] || policy) + (ip ? ",no-resolve" : "");
   });
-  config.rules.push("MATCH,兜底");
+  config.rules.push("MATCH," + labels["兜底"]);
   return config;
 }

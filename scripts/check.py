@@ -6,6 +6,7 @@ import tempfile
 from pathlib import Path
 import yaml
 from profiles import profiles, routes
+from test_support import logical
 from update import ROOT, guard, parse
 
 for name, meta in json.loads((ROOT / 'rules/manifest.json').read_text()).items():
@@ -36,6 +37,7 @@ surge = Path('/Applications/Surge.app/Contents/Applications/surge-cli')
 for filename, body in profiles().items():
     path = ROOT / filename
     assert path.read_text() == body and 'example.invalid' not in body
+    body = logical(body)
     full = '/full/' in filename
     expected = routes(full)
     cn = path.stem == 'cn'

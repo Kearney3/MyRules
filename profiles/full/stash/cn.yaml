@@ -47,486 +47,469 @@ dns:
 proxies: []
 proxy-providers: {}
 proxy-groups:
-- name: 全部节点
-  type: select
-  include-all: true
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/manual.png
-- name: 自动选择
-  include-all: true
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  type: url-test
-  tolerance: 80
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/auto.png
-- name: 故障转移
-  include-all: true
-  url: https://www.gstatic.com/generate_204
-  interval: 300
-  type: fallback
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fallback.png
-- name: 节点
+- name: 🚀 节点选择
   type: select
   proxies:
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/nodes.png
-- name: 大陆
+- name: 🇨🇳 中国大陆
   type: select
   proxies:
   - DIRECT
-  - 节点
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
+  - 🚀 节点选择
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/mainland.png
-- name: 海外
+- name: 🌐 国外服务
   type: select
   proxies:
-  - 节点
+  - 🚀 节点选择
   - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/world.png
-- name: 兜底
+- name: 🛟 兜底策略
   type: select
   proxies:
-  - 海外
+  - 🌐 国外服务
   - DIRECT
-  - 节点
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
+  - 🚀 节点选择
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/final.png
-- name: 微软服务
+- name: 🤖 AI 服务
   type: select
   proxies:
+  - 🌐 国外服务
+  - 🚀 节点选择
   - DIRECT
-  - 节点
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/microsoft.png
-- name: OneDrive
-  type: select
-  proxies:
-  - 微软服务
-  - 节点
-  - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/onedrive.png
-- name: 苹果服务
-  type: select
-  proxies:
-  - DIRECT
-  - 节点
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/apple.png
-- name: 国内媒体
-  type: select
-  proxies:
-  - 大陆
-  - 节点
-  - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/china-media.png
-- name: Google
-  type: select
-  proxies:
-  - 海外
-  - 节点
-  - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/google.png
-- name: TikTok
-  type: select
-  proxies:
-  - 影音
-  - 海外
-  - 节点
-  - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/tiktok.png
-- name: Disney+
-  type: select
-  proxies:
-  - 影音
-  - 海外
-  - 节点
-  - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/disney.png
-- name: Bilibili
-  type: select
-  proxies:
-  - 国内媒体
-  - 节点
-  - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/bilibili.png
-- name: Speedtest
-  type: select
-  proxies:
-  - DIRECT
-  - 节点
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/speedtest.png
-- name: 下载服务
-  type: select
-  proxies:
-  - DIRECT
-  - 节点
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/download.png
-- name: 游戏服务
-  type: select
-  proxies:
-  - 海外
-  - 节点
-  - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/games.png
-- name: GitHub
-  type: select
-  proxies:
-  - 海外
-  - 节点
-  - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/github.png
-- name: AI
-  type: select
-  proxies:
-  - 海外
-  - 节点
-  - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ai.png
-- name: 影音
+- name: 🐙 GitHub
   type: select
   proxies:
-  - 海外
-  - 节点
+  - 🌐 国外服务
+  - 🚀 节点选择
   - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/github.png
+- name: 🔎 Google
+  type: select
+  proxies:
+  - 🌐 国外服务
+  - 🚀 节点选择
+  - DIRECT
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/google.png
+- name: 🍎 苹果服务
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/apple.png
+- name: 🪟 微软服务
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/microsoft.png
+- name: ☁️ OneDrive
+  type: select
+  proxies:
+  - 🪟 微软服务
+  - 🚀 节点选择
+  - DIRECT
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/onedrive.png
+- name: 📺 国内影音
+  type: select
+  proxies:
+  - 🇨🇳 中国大陆
+  - 🚀 节点选择
+  - DIRECT
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/china-media.png
+- name: 📹 Bilibili
+  type: select
+  proxies:
+  - 📺 国内影音
+  - 🚀 节点选择
+  - DIRECT
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/bilibili.png
+- name: 🎬 国外影音
+  type: select
+  proxies:
+  - 🌐 国外服务
+  - 🚀 节点选择
+  - DIRECT
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/media.png
-- name: YouTube
+- name: ▶️ YouTube
   type: select
   proxies:
-  - 影音
-  - 海外
-  - 节点
+  - 🎬 国外影音
+  - 🌐 国外服务
+  - 🚀 节点选择
   - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/youtube.png
-- name: Spotify
+- name: 🍿 Netflix
   type: select
   proxies:
-  - 影音
-  - 海外
-  - 节点
+  - 🎬 国外影音
+  - 🌐 国外服务
+  - 🚀 节点选择
   - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
-  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/spotify.png
-- name: Netflix
-  type: select
-  proxies:
-  - 影音
-  - 海外
-  - 节点
-  - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/netflix.png
-- name: 通讯
+- name: 🎵 Spotify
   type: select
   proxies:
-  - 海外
-  - 节点
+  - 🎬 国外影音
+  - 🌐 国外服务
+  - 🚀 节点选择
   - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/spotify.png
+- name: 🏰 Disney+
+  type: select
+  proxies:
+  - 🎬 国外影音
+  - 🌐 国外服务
+  - 🚀 节点选择
+  - DIRECT
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/disney.png
+- name: 🎶 TikTok
+  type: select
+  proxies:
+  - 🎬 国外影音
+  - 🌐 国外服务
+  - 🚀 节点选择
+  - DIRECT
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/tiktok.png
+- name: 💬 即时通信
+  type: select
+  proxies:
+  - 🌐 国外服务
+  - 🚀 节点选择
+  - DIRECT
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/chat.png
-- name: Telegram
+- name: ✈️ Telegram
   type: select
   proxies:
-  - 通讯
-  - 海外
-  - 节点
+  - 💬 即时通信
+  - 🌐 国外服务
+  - 🚀 节点选择
   - DIRECT
-  - 自动选择
-  - 故障转移
-  - 全部节点
-  - 香港节点
-  - 台湾节点
-  - 日本节点
-  - 韩国节点
-  - 新加坡节点
-  - 美国节点
-  - 英国节点
-  - 大陆节点
-  - 其他节点
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/telegram.png
-- name: 广告过滤
+- name: 🎮 游戏服务
+  type: select
+  proxies:
+  - 🌐 国外服务
+  - 🚀 节点选择
+  - DIRECT
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/games.png
+- name: 📥 下载服务
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/download.png
+- name: ⏱️ Speedtest
+  type: select
+  proxies:
+  - DIRECT
+  - 🚀 节点选择
+  - ⚡ 自动选择
+  - 🔁 故障转移
+  - 🗂️ 全部节点
+  - 🇭🇰 香港节点
+  - 🇨🇳 台湾节点
+  - 🇯🇵 日本节点
+  - 🇰🇷 韩国节点
+  - 🇸🇬 新加坡节点
+  - 🇺🇸 美国节点
+  - 🇬🇧 英国节点
+  - 🇨🇳 大陆节点
+  - 🌍 其他节点
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/speedtest.png
+- name: 🚫 广告过滤
   type: select
   proxies:
   - REJECT
   - DIRECT
-  - 兜底
+  - 🛟 兜底策略
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/ads.png
-- name: 隐私保护
+- name: 🛡️ 隐私保护
   type: select
   proxies:
   - REJECT
   - DIRECT
-  - 兜底
+  - 🛟 兜底策略
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/privacy.png
-- name: 防劫持
+- name: 🔒 防劫持
   type: select
   proxies:
   - REJECT
   - DIRECT
-  - 兜底
+  - 🛟 兜底策略
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/hijack.png
-- name: HTTPDNS
+- name: 🧭 HTTPDNS
   type: select
   proxies:
   - REJECT
   - DIRECT
-  - 兜底
+  - 🛟 兜底策略
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/httpdns.png
-- name: 香港节点
+- name: 🇭🇰 香港节点
   include-all: true
   url: https://www.gstatic.com/generate_204
   interval: 300
@@ -534,7 +517,7 @@ proxy-groups:
   filter: (?i)(香港|港島|港岛|Hong[ -]?Kong|🇭🇰|(^|[^a-z])(HK|HKG)([^a-z]|$))
   tolerance: 80
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/hk.png
-- name: 台湾节点
+- name: 🇨🇳 台湾节点
   include-all: true
   url: https://www.gstatic.com/generate_204
   interval: 300
@@ -542,7 +525,7 @@ proxy-groups:
   filter: (?i)(台湾|台灣|臺灣|台北|臺北|高雄|Taiwan|Taipei|🇹🇼|(^|[^a-z])(TW|TWN|TPE)([^a-z]|$))
   tolerance: 80
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/cn.png
-- name: 日本节点
+- name: 🇯🇵 日本节点
   include-all: true
   url: https://www.gstatic.com/generate_204
   interval: 300
@@ -550,7 +533,7 @@ proxy-groups:
   filter: (?i)(日本|东京|東京|大阪|Japan|Tokyo|Osaka|🇯🇵|(^|[^a-z])(JP|JPN|NRT|KIX)([^a-z]|$))
   tolerance: 80
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/jp.png
-- name: 韩国节点
+- name: 🇰🇷 韩国节点
   include-all: true
   url: https://www.gstatic.com/generate_204
   interval: 300
@@ -558,7 +541,7 @@ proxy-groups:
   filter: (?i)(韩国|韓國|首尔|首爾|釜山|Korea|Seoul|🇰🇷|(^|[^a-z])(KR|KOR|ICN)([^a-z]|$))
   tolerance: 80
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/kr.png
-- name: 新加坡节点
+- name: 🇸🇬 新加坡节点
   include-all: true
   url: https://www.gstatic.com/generate_204
   interval: 300
@@ -566,16 +549,15 @@ proxy-groups:
   filter: (?i)(新加坡|狮城|獅城|Singapore|🇸🇬|(^|[^a-z])(SG|SGP|SIN)([^a-z]|$))
   tolerance: 80
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/sg.png
-- name: 美国节点
+- name: 🇺🇸 美国节点
   include-all: true
   url: https://www.gstatic.com/generate_204
   interval: 300
   type: url-test
-  filter: (?i)(美国|美國|洛杉矶|洛杉磯|纽约|紐約|西雅图|硅谷|United States|Los Angeles|San Jose|Seattle|New
-    York|🇺🇸|(^|[^a-z])(US|USA|LAX|SJC|SEA|NYC)([^a-z]|$))
+  filter: (?i)(美国|美國|洛杉矶|洛杉磯|纽约|紐約|西雅图|硅谷|United States|Los Angeles|San Jose|Seattle|New York|🇺🇸|(^|[^a-z])(US|USA|LAX|SJC|SEA|NYC)([^a-z]|$))
   tolerance: 80
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/us.png
-- name: 英国节点
+- name: 🇬🇧 英国节点
   include-all: true
   url: https://www.gstatic.com/generate_204
   interval: 300
@@ -583,7 +565,7 @@ proxy-groups:
   filter: (?i)(英国|英國|伦敦|倫敦|United Kingdom|London|🇬🇧|(^|[^a-z])(UK|GB|GBR|LHR)([^a-z]|$))
   tolerance: 80
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/gb.png
-- name: 大陆节点
+- name: 🇨🇳 大陆节点
   include-all: true
   url: https://www.gstatic.com/generate_204
   interval: 300
@@ -591,269 +573,283 @@ proxy-groups:
   filter: (?i)(中国大陆|中國大陸|大陆|大陸|回国|回國|北京|上海|广州|廣州|深圳|Mainland China|Beijing|Shanghai|Guangzhou|Shenzhen|🇨🇳|(^|[^a-z])(CN|CHN|SHA|PEK)([^a-z]|$))
   tolerance: 80
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/cn.png
-- name: 其他节点
+- name: 🌍 其他节点
   include-all: true
   url: https://www.gstatic.com/generate_204
   interval: 300
   type: url-test
-  filter: (?i)^(?!.*(?:(香港|港島|港岛|Hong[ -]?Kong|🇭🇰|(^|[^a-z])(HK|HKG)([^a-z]|$))|(台湾|台灣|臺灣|台北|臺北|高雄|Taiwan|Taipei|🇹🇼|(^|[^a-z])(TW|TWN|TPE)([^a-z]|$))|(日本|东京|東京|大阪|Japan|Tokyo|Osaka|🇯🇵|(^|[^a-z])(JP|JPN|NRT|KIX)([^a-z]|$))|(韩国|韓國|首尔|首爾|釜山|Korea|Seoul|🇰🇷|(^|[^a-z])(KR|KOR|ICN)([^a-z]|$))|(新加坡|狮城|獅城|Singapore|🇸🇬|(^|[^a-z])(SG|SGP|SIN)([^a-z]|$))|(美国|美國|洛杉矶|洛杉磯|纽约|紐約|西雅图|硅谷|United
-    States|Los Angeles|San Jose|Seattle|New York|🇺🇸|(^|[^a-z])(US|USA|LAX|SJC|SEA|NYC)([^a-z]|$))|(英国|英國|伦敦|倫敦|United
-    Kingdom|London|🇬🇧|(^|[^a-z])(UK|GB|GBR|LHR)([^a-z]|$))|(中国大陆|中國大陸|大陆|大陸|回国|回國|北京|上海|广州|廣州|深圳|Mainland
-    China|Beijing|Shanghai|Guangzhou|Shenzhen|🇨🇳|(^|[^a-z])(CN|CHN|SHA|PEK)([^a-z]|$)))).+$
+  filter: (?i)^(?!.*(?:(香港|港島|港岛|Hong[ -]?Kong|🇭🇰|(^|[^a-z])(HK|HKG)([^a-z]|$))|(台湾|台灣|臺灣|台北|臺北|高雄|Taiwan|Taipei|🇹🇼|(^|[^a-z])(TW|TWN|TPE)([^a-z]|$))|(日本|东京|東京|大阪|Japan|Tokyo|Osaka|🇯🇵|(^|[^a-z])(JP|JPN|NRT|KIX)([^a-z]|$))|(韩国|韓國|首尔|首爾|釜山|Korea|Seoul|🇰🇷|(^|[^a-z])(KR|KOR|ICN)([^a-z]|$))|(新加坡|狮城|獅城|Singapore|🇸🇬|(^|[^a-z])(SG|SGP|SIN)([^a-z]|$))|(美国|美國|洛杉矶|洛杉磯|纽约|紐約|西雅图|硅谷|United States|Los Angeles|San Jose|Seattle|New York|🇺🇸|(^|[^a-z])(US|USA|LAX|SJC|SEA|NYC)([^a-z]|$))|(英国|英國|伦敦|倫敦|United Kingdom|London|🇬🇧|(^|[^a-z])(UK|GB|GBR|LHR)([^a-z]|$))|(中国大陆|中國大陸|大陆|大陸|回国|回國|北京|上海|广州|廣州|深圳|Mainland China|Beijing|Shanghai|Guangzhou|Shenzhen|🇨🇳|(^|[^a-z])(CN|CHN|SHA|PEK)([^a-z]|$)))).+$
   tolerance: 80
   icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/others.png
+- name: 🗂️ 全部节点
+  type: select
+  include-all: true
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/manual.png
+- name: ⚡ 自动选择
+  include-all: true
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  type: url-test
+  tolerance: 80
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/auto.png
+- name: 🔁 故障转移
+  include-all: true
+  url: https://www.gstatic.com/generate_204
+  interval: 300
+  type: fallback
+  icon: https://raw.githubusercontent.com/Kearney3/MyRules/main/icons/png/fallback.png
 rule-providers:
   private:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/private.yaml
     path: ./ruleset/myrules-private.yaml
-    interval: 86400
+    interval: 21600
   lan-ip:
     type: http
     behavior: ipcidr
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/lan-ip.yaml
     path: ./ruleset/myrules-lan-ip.yaml
-    interval: 86400
+    interval: 21600
   custom-allow:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/custom-allow.yaml
     path: ./ruleset/myrules-custom-allow.yaml
-    interval: 86400
+    interval: 21600
   custom-reject:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/custom-reject.yaml
     path: ./ruleset/myrules-custom-reject.yaml
-    interval: 86400
+    interval: 21600
   custom-direct:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/custom-direct.yaml
     path: ./ruleset/myrules-custom-direct.yaml
-    interval: 86400
+    interval: 21600
   custom-proxy:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/custom-proxy.yaml
     path: ./ruleset/myrules-custom-proxy.yaml
-    interval: 86400
+    interval: 21600
   custom-ai:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/custom-ai.yaml
     path: ./ruleset/myrules-custom-ai.yaml
-    interval: 86400
+    interval: 21600
   httpdns:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/httpdns.yaml
     path: ./ruleset/myrules-httpdns.yaml
-    interval: 86400
+    interval: 21600
   httpdns-ip:
     type: http
     behavior: ipcidr
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/httpdns-ip.yaml
     path: ./ruleset/myrules-httpdns-ip.yaml
-    interval: 86400
+    interval: 21600
   hijack:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/hijack.yaml
     path: ./ruleset/myrules-hijack.yaml
-    interval: 86400
+    interval: 21600
   privacy:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/privacy.yaml
     path: ./ruleset/myrules-privacy.yaml
-    interval: 86400
+    interval: 21600
   privacy-extra:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/privacy-extra.yaml
     path: ./ruleset/myrules-privacy-extra.yaml
-    interval: 86400
+    interval: 21600
   ads:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/ads.yaml
     path: ./ruleset/myrules-ads.yaml
-    interval: 86400
+    interval: 21600
   ai:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/ai.yaml
     path: ./ruleset/myrules-ai.yaml
-    interval: 86400
+    interval: 21600
   github:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/github.yaml
     path: ./ruleset/myrules-github.yaml
-    interval: 86400
+    interval: 21600
   youtube:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/youtube.yaml
     path: ./ruleset/myrules-youtube.yaml
-    interval: 86400
+    interval: 21600
   spotify:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/spotify.yaml
     path: ./ruleset/myrules-spotify.yaml
-    interval: 86400
+    interval: 21600
   netflix:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/netflix.yaml
     path: ./ruleset/myrules-netflix.yaml
-    interval: 86400
+    interval: 21600
   telegram:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/telegram.yaml
     path: ./ruleset/myrules-telegram.yaml
-    interval: 86400
+    interval: 21600
   telegram-ip:
     type: http
     behavior: ipcidr
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/telegram-ip.yaml
     path: ./ruleset/myrules-telegram-ip.yaml
-    interval: 86400
+    interval: 21600
   bilibili:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/bilibili.yaml
     path: ./ruleset/myrules-bilibili.yaml
-    interval: 86400
+    interval: 21600
   disney:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/disney.yaml
     path: ./ruleset/myrules-disney.yaml
-    interval: 86400
+    interval: 21600
   tiktok:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/tiktok.yaml
     path: ./ruleset/myrules-tiktok.yaml
-    interval: 86400
+    interval: 21600
   speedtest:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/speedtest.yaml
     path: ./ruleset/myrules-speedtest.yaml
-    interval: 86400
+    interval: 21600
   download:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/download.yaml
     path: ./ruleset/myrules-download.yaml
-    interval: 86400
+    interval: 21600
   category-games:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/category-games.yaml
     path: ./ruleset/myrules-category-games.yaml
-    interval: 86400
+    interval: 21600
   google:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/google.yaml
     path: ./ruleset/myrules-google.yaml
-    interval: 86400
+    interval: 21600
   china-media:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/china-media.yaml
     path: ./ruleset/myrules-china-media.yaml
-    interval: 86400
+    interval: 21600
   apple:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/apple.yaml
     path: ./ruleset/myrules-apple.yaml
-    interval: 86400
+    interval: 21600
   onedrive:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/onedrive.yaml
     path: ./ruleset/myrules-onedrive.yaml
-    interval: 86400
+    interval: 21600
   microsoft:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/microsoft.yaml
     path: ./ruleset/myrules-microsoft.yaml
-    interval: 86400
+    interval: 21600
   media:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/media.yaml
     path: ./ruleset/myrules-media.yaml
-    interval: 86400
+    interval: 21600
   chat:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/chat.yaml
     path: ./ruleset/myrules-chat.yaml
-    interval: 86400
+    interval: 21600
   global:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/global.yaml
     path: ./ruleset/myrules-global.yaml
-    interval: 86400
+    interval: 21600
   china:
     type: http
     behavior: domain
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/china.yaml
     path: ./ruleset/myrules-china.yaml
-    interval: 86400
+    interval: 21600
   china-ip:
     type: http
     behavior: ipcidr
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/china-ip.yaml
     path: ./ruleset/myrules-china-ip.yaml
-    interval: 86400
+    interval: 21600
 rules:
 - RULE-SET,private,DIRECT
 - RULE-SET,lan-ip,DIRECT,no-resolve
 - RULE-SET,custom-allow,DIRECT
 - RULE-SET,custom-reject,REJECT
 - RULE-SET,custom-direct,DIRECT
-- RULE-SET,custom-proxy,节点
-- RULE-SET,custom-ai,AI
-- RULE-SET,httpdns,HTTPDNS
-- RULE-SET,httpdns-ip,HTTPDNS,no-resolve
-- RULE-SET,hijack,防劫持
-- RULE-SET,privacy,隐私保护
-- RULE-SET,privacy-extra,隐私保护
-- RULE-SET,ads,广告过滤
-- RULE-SET,ai,AI
-- RULE-SET,github,GitHub
-- RULE-SET,youtube,YouTube
-- RULE-SET,spotify,Spotify
-- RULE-SET,netflix,Netflix
-- RULE-SET,telegram,Telegram
-- RULE-SET,telegram-ip,Telegram,no-resolve
-- RULE-SET,bilibili,Bilibili
-- RULE-SET,disney,Disney+
-- RULE-SET,tiktok,TikTok
-- RULE-SET,speedtest,Speedtest
-- RULE-SET,download,下载服务
-- RULE-SET,category-games,游戏服务
-- RULE-SET,google,Google
-- RULE-SET,china-media,国内媒体
-- RULE-SET,apple,苹果服务
-- RULE-SET,onedrive,OneDrive
-- RULE-SET,microsoft,微软服务
-- RULE-SET,media,影音
-- RULE-SET,chat,通讯
-- RULE-SET,global,海外
-- RULE-SET,china,大陆
-- RULE-SET,china-ip,大陆,no-resolve
-- MATCH,兜底
+- RULE-SET,custom-proxy,🚀 节点选择
+- RULE-SET,custom-ai,🤖 AI 服务
+- RULE-SET,httpdns,🧭 HTTPDNS
+- RULE-SET,httpdns-ip,🧭 HTTPDNS,no-resolve
+- RULE-SET,hijack,🔒 防劫持
+- RULE-SET,privacy,🛡️ 隐私保护
+- RULE-SET,privacy-extra,🛡️ 隐私保护
+- RULE-SET,ads,🚫 广告过滤
+- RULE-SET,ai,🤖 AI 服务
+- RULE-SET,github,🐙 GitHub
+- RULE-SET,youtube,▶️ YouTube
+- RULE-SET,spotify,🎵 Spotify
+- RULE-SET,netflix,🍿 Netflix
+- RULE-SET,telegram,✈️ Telegram
+- RULE-SET,telegram-ip,✈️ Telegram,no-resolve
+- RULE-SET,bilibili,📹 Bilibili
+- RULE-SET,disney,🏰 Disney+
+- RULE-SET,tiktok,🎶 TikTok
+- RULE-SET,speedtest,⏱️ Speedtest
+- RULE-SET,download,📥 下载服务
+- RULE-SET,category-games,🎮 游戏服务
+- RULE-SET,google,🔎 Google
+- RULE-SET,china-media,📺 国内影音
+- RULE-SET,apple,🍎 苹果服务
+- RULE-SET,onedrive,☁️ OneDrive
+- RULE-SET,microsoft,🪟 微软服务
+- RULE-SET,media,🎬 国外影音
+- RULE-SET,chat,💬 即时通信
+- RULE-SET,global,🌐 国外服务
+- RULE-SET,china,🇨🇳 中国大陆
+- RULE-SET,china-ip,🇨🇳 中国大陆,no-resolve
+- MATCH,🛟 兜底策略

@@ -3,7 +3,8 @@
 import tempfile
 from pathlib import Path
 import yaml
-from profiles import profiles, ROUTES
+from test_support import logical_profiles as profiles
+from profiles import ROUTES
 
 for path, text in profiles().items():
     if path.endswith(".conf"):

@@ -5,29 +5,77 @@
     "source": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/035a8c1756a96248cfe7ea664260891299fe802e/anti-ad-surge.txt"
   },
   "ai": {
-    "count": 14,
-    "sha256": "cf352d20c4e27b3709036f98cb25f30d7a49c3ee11c5e462a472a1a5aa5af0f5",
-    "source": "scripts/update.py"
+    "count": 124,
+    "sha256": "472b8dac6df2195477aa10e509123dfde75169e4cbb1fb9888dfd63fb204fe48",
+    "sources": {
+      "anthropic": {
+        "count": 21,
+        "sha256": "30b6815eb5dfd7e6af11933a8612537a110a72cf5e0b281864ef73b88d93ee9d",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/anthropic.list"
+      },
+      "google-gemini": {
+        "count": 63,
+        "sha256": "aecfa830cdac7d3f936c1673f87ae8c7facdb18216cebadd3001e427895a0136",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/google-gemini.list"
+      },
+      "openai": {
+        "count": 29,
+        "sha256": "6b1c73476cb00e9b972818cbb0d435bba623e0743f06066153a1e976d6c1444c",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/openai.list"
+      },
+      "perplexity": {
+        "count": 5,
+        "sha256": "1392b65a82fc6db30c57c04408b4521dbe12f52fd537869b23e747e78c757972",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/perplexity.list"
+      },
+      "xai": {
+        "count": 5,
+        "sha256": "a699e91a0433943e93573ea696856ab11c28b9785b62895f1ab48fc2b112ff13",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/xai.list"
+      }
+    },
+    "supplement": "scripts/update.py"
   },
   "apple": {
-    "count": 1668,
-    "sha256": "00129455f5fd9055fea7e7f2d6b6fa2b851a00640b560b44e95400dec2c2219b",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/apple.list"
+    "count": 1669,
+    "sha256": "286d00f68035354a76da493fd72ab2c4ac7470cb98fc27684657224036306a8a",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/apple.list"
   },
   "bilibili": {
     "count": 53,
     "sha256": "935569fa4a809980b0de890675479bb69b475877bb4cba3228e449beb7420d69",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/bilibili.list"
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/bilibili.list"
   },
   "category-games": {
     "count": 1216,
     "sha256": "cec9ef53a782bfb515714a9ff5127fc60ba1b15264d6ba56bb23c590b641a89b",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/category-games.list"
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/category-games.list"
   },
   "chat": {
-    "count": 14,
-    "sha256": "5fccb2b811175f6163612f2839cdb11cf941ee95c0dad57f38af57cf62dd0fa6",
-    "source": "scripts/update.py"
+    "count": 69,
+    "sha256": "80ce56e4666f4c75a8bfa04d40141168293d0e7b1697e30a1d143042b1a76296",
+    "sources": {
+      "discord": {
+        "count": 28,
+        "sha256": "0b5b1d0b236a1c2b6da89a4b8c546b3675acf618e5a83b3c76ea97576f2aeca8",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/discord.list"
+      },
+      "signal": {
+        "count": 8,
+        "sha256": "da9a0831b23cba20d7b68471fbb63cd423e51e2d39c2d96e263f13bbb98b3735",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/signal.list"
+      },
+      "telegram": {
+        "count": 22,
+        "sha256": "88a543b8d6a68db65f5afb0f6f792eaf4f8441486c17cdf2ef284f3231d09343",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/telegram.list"
+      },
+      "whatsapp": {
+        "count": 11,
+        "sha256": "d97d285eca5954927dd0c797b2625662743c212259d7c6384cd3e683b96d77c6",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/whatsapp.list"
+      }
+    }
   },
   "china": {
     "count": 108094,
@@ -40,9 +88,36 @@
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/cncidr.txt"
   },
   "china-media": {
-    "count": 52,
-    "sha256": "929e9122c4f630f71056e5be5120e7927a2eaf8ac484abe5cfad009a58815927",
-    "source": "scripts/update.py"
+    "count": 139,
+    "sha256": "5e3d9cc64c67619b5cb9ba263c8e77528c68a53d0b9b653c04cc0b64d218eaba",
+    "sources": {
+      "bilibili": {
+        "count": 53,
+        "sha256": "935569fa4a809980b0de890675479bb69b475877bb4cba3228e449beb7420d69",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/bilibili.list"
+      },
+      "douyu": {
+        "count": 7,
+        "sha256": "2e9a737eb9b80f1c2716a4624642fac3fefe13b777e826fe3dd4e85f90b28101",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/douyu.list"
+      },
+      "huya": {
+        "count": 2,
+        "sha256": "9a3fba1811696bd60fadf41175c96785972adb21efd6989af4e300742eeb9128",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/huya.list"
+      },
+      "iqiyi": {
+        "count": 20,
+        "sha256": "8415e4d5ee11b5c96d4477c70769a86afd08ae3324efcd64e7b4d58dba2814a9",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/iqiyi.list"
+      },
+      "youku": {
+        "count": 31,
+        "sha256": "4901f38d0f577bc800505b4c0b659cbb715ce936009eac5d887a18839001e466",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/youku.list"
+      }
+    },
+    "supplement": "scripts/update.py"
   },
   "custom-ai": {
     "count": 1,
@@ -72,7 +147,7 @@
   "disney": {
     "count": 222,
     "sha256": "47350cdea5176fb1a595d5da00b3ee76cad8701278f359541712d6fa40a84da9",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/disney.list"
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/disney.list"
   },
   "download": {
     "count": 23,
@@ -80,9 +155,9 @@
     "source": "scripts/update.py"
   },
   "github": {
-    "count": 64,
-    "sha256": "c054d358e0ae0d07f18a48e6da19c6ac1d5d193a20e7520d54226509ab662c9a",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/github.list"
+    "count": 44,
+    "sha256": "d7a8168c3a3bf500247bacb7870119610368fea7d0b23533a188852edd30ee62",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/github.list"
   },
   "global": {
     "count": 26944,
@@ -90,9 +165,9 @@
     "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/proxy.txt"
   },
   "google": {
-    "count": 969,
-    "sha256": "c3c577777aedf0948e0d3b737f771e4c34df8c242f66f75f819b718858ab5f8e",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/google.list"
+    "count": 983,
+    "sha256": "021147bf42111edd2b2b6b8c8b501475dde58de8c419dcf19874176b44ffa6f0",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/google.list"
   },
   "hijack": {
     "count": 25,
@@ -115,29 +190,70 @@
     "source": "scripts/update.py"
   },
   "media": {
-    "count": 17,
-    "sha256": "4643170cafb58e2c722e0907c01f7dd50c00b60baabaae863dde0171baa0e227",
-    "source": "scripts/update.py"
+    "count": 598,
+    "sha256": "500d9724e145aa5798b5f1cbff564fc8c7e4f318a8221fc1801ba57c3f9f1fe1",
+    "sources": {
+      "disney": {
+        "count": 222,
+        "sha256": "47350cdea5176fb1a595d5da00b3ee76cad8701278f359541712d6fa40a84da9",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/disney.list"
+      },
+      "hbo": {
+        "count": 65,
+        "sha256": "bf90b8f092d14139ea1c30bf3a06118c4bd099e5f15c13e90e3e99ca1830923b",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/hbo.list"
+      },
+      "hulu": {
+        "count": 48,
+        "sha256": "613d9c79c8a8928e1b74c75bc54415e77221ba2c33008f7a4826cfc451ffe3a6",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/hulu.list"
+      },
+      "netflix": {
+        "count": 24,
+        "sha256": "125b0767cd787387d77bb0b42444418e96d23eedd2f941188c00bd613de4f720",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/netflix.list"
+      },
+      "primevideo": {
+        "count": 24,
+        "sha256": "6558186a26aacb470abbfa1912cc3e5c686edec18de8fadc9758ced4de34da7a",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/primevideo.list"
+      },
+      "spotify": {
+        "count": 28,
+        "sha256": "c176d1b754c3796d7ac0a0416560210d320af9adc47bd01f06c536739c06be90",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/spotify.list"
+      },
+      "tiktok": {
+        "count": 40,
+        "sha256": "ec31533b1af61befaa7201b608cb9edefa74fe1ff11925d8a822868751ad6045",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/tiktok.list"
+      },
+      "youtube": {
+        "count": 194,
+        "sha256": "e3769fa6de58b061f60aa28ee3d216ef3d5e4ec8b1e9732338e934bf352cb3ec",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/youtube.list"
+      }
+    }
   },
   "microsoft": {
     "count": 713,
     "sha256": "0c8778eff6cea2a7997bba0d27bcf327aaeecfb745644ec5a5d55746ff2f006f",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/microsoft.list"
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/microsoft.list"
   },
   "netflix": {
     "count": 24,
     "sha256": "125b0767cd787387d77bb0b42444418e96d23eedd2f941188c00bd613de4f720",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/netflix.list"
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/netflix.list"
   },
   "onedrive": {
     "count": 11,
     "sha256": "d0f783b6bfe8cba974cf091125441421293f8942a5fccc9f5d951d3079694dd0",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/onedrive.list"
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/onedrive.list"
   },
   "privacy": {
     "count": 557,
     "sha256": "6598a2b1324773b1ea4e875c8792d47eb1aa56cbfb233b6e78335006f39593a4",
-    "source": "https://raw.githubusercontent.com/easylist/easylist/23fb61e30a6a146e535d05b7d1be375a302bec8d/easyprivacy/easyprivacy_trackingservers_general.txt"
+    "source": "https://raw.githubusercontent.com/easylist/easylist/53568c8d0bf6c5887d7d2bb65088e343fae05bbe/easyprivacy/easyprivacy_trackingservers_general.txt"
   },
   "privacy-extra": {
     "count": 19,
@@ -152,17 +268,17 @@
   "speedtest": {
     "count": 20,
     "sha256": "945e2a003086fdbe829770c25b7dca7a7e40492ac54f287f0e11a7a4f7fe0188",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/speedtest.list"
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/speedtest.list"
   },
   "spotify": {
     "count": 28,
     "sha256": "c176d1b754c3796d7ac0a0416560210d320af9adc47bd01f06c536739c06be90",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/spotify.list"
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/spotify.list"
   },
   "telegram": {
-    "count": 21,
-    "sha256": "2448b2699519cd258b10232fcacd01e89b7db04c8ce7fc860a4962518370a329",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/telegram.list"
+    "count": 22,
+    "sha256": "88a543b8d6a68db65f5afb0f6f792eaf4f8441486c17cdf2ef284f3231d09343",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/telegram.list"
   },
   "telegram-ip": {
     "count": 12,
@@ -172,11 +288,11 @@
   "tiktok": {
     "count": 40,
     "sha256": "ec31533b1af61befaa7201b608cb9edefa74fe1ff11925d8a822868751ad6045",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/tiktok.list"
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/tiktok.list"
   },
   "youtube": {
-    "count": 179,
-    "sha256": "f49ac374f30def59e3265156447309953b8bae7a25ae9694eafeec434f85b9b1",
-    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/339cbd70d827d5461fa04a83a11319a637cb5a87/geo/geosite/youtube.list"
+    "count": 194,
+    "sha256": "e3769fa6de58b061f60aa28ee3d216ef3d5e4ec8b1e9732338e934bf352cb3ec",
+    "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/youtube.list"
   }
 }

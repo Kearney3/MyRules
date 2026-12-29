@@ -3,7 +3,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 import yaml
-from profiles import profiles
+from profiles import profiles, label
 
 public = profiles()
 for name, body in public.items():
@@ -12,7 +12,7 @@ for name, body in public.items():
     if name.endswith('.yaml'):
         cfg = yaml.safe_load(body)
         assert not cfg.get('proxy-providers') and cfg['proxies'] == []
-        assert all(g.get('include-all') and 'use' not in g for g in cfg['proxy-groups'] if g['name'] in ('全部节点','自动选择','故障转移','台湾节点'))
+        assert all(g.get('include-all') and 'use' not in g for g in cfg['proxy-groups'] if g['name'] in set(map(label, ('全部节点','自动选择','故障转移','台湾节点'))))
     elif '/loon/' in name:
         assert '可用节点 = NameRegex,FilterKey=".*"' in body
         assert 'NameRegex,Subs,' not in body
