@@ -1,0 +1,110 @@
+mode: rule
+proxy-providers:
+  Subs:
+    type: http
+    url: https://example.invalid/subscription
+    interval: 86400
+    path: ./providers/myrules-abroad.yaml
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 600
+proxy-groups:
+- name: 节点
+  type: select
+  use:
+  - Subs
+- name: 大陆
+  type: select
+  proxies:
+  - DIRECT
+  - 节点
+- name: 海外
+  type: select
+  proxies:
+  - DIRECT
+  - 节点
+- name: AI
+  type: select
+  proxies:
+  - 海外
+  - 节点
+  - DIRECT
+- name: 影音
+  type: select
+  proxies:
+  - 海外
+  - 节点
+  - DIRECT
+- name: 通讯
+  type: select
+  proxies:
+  - 海外
+  - 节点
+  - DIRECT
+rule-providers:
+  private:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/private.yaml
+    path: ./ruleset/myrules-private.yaml
+    interval: 86400
+  lan-ip:
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/lan-ip.yaml
+    path: ./ruleset/myrules-lan-ip.yaml
+    interval: 86400
+  ai:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/ai.yaml
+    path: ./ruleset/myrules-ai.yaml
+    interval: 86400
+  media:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/media.yaml
+    path: ./ruleset/myrules-media.yaml
+    interval: 86400
+  chat:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/chat.yaml
+    path: ./ruleset/myrules-chat.yaml
+    interval: 86400
+  telegram-ip:
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/telegram-ip.yaml
+    path: ./ruleset/myrules-telegram-ip.yaml
+    interval: 86400
+  global:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/global.yaml
+    path: ./ruleset/myrules-global.yaml
+    interval: 86400
+  china:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/china.yaml
+    path: ./ruleset/myrules-china.yaml
+    interval: 86400
+  china-ip:
+    type: http
+    behavior: ipcidr
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/china-ip.yaml
+    path: ./ruleset/myrules-china-ip.yaml
+    interval: 86400
+rules:
+- RULE-SET,private,DIRECT
+- RULE-SET,lan-ip,DIRECT,no-resolve
+- RULE-SET,ai,AI
+- RULE-SET,media,影音
+- RULE-SET,chat,通讯
+- RULE-SET,telegram-ip,通讯,no-resolve
+- RULE-SET,global,海外
+- RULE-SET,china,大陆
+- RULE-SET,china-ip,大陆,no-resolve
+- MATCH,海外

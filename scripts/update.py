@@ -1,0 +1,103 @@
+"""Fetch immutable upstream snapshots, validate everything before writing."""
+import hashlib
+import ipaddress
+import json
+import os
+import re
+import subprocess
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+from profiles import profiles
+
+ROOT = Path(__file__).resolve().parents[1]
+SOURCES = [('Loyalsoldier/surge-rules', 'release'), ('privacy-protection-tools/anti-AD', 'master')]
+FILES = {'private': ('private.txt', 60), 'china': ('direct.txt', 60000),
+         'global': ('proxy.txt', 15000), 'china-ip': ('cncidr.txt', 3000),
+         'telegram-ip': ('telegramcidr.txt', 8), 'ads': ('anti-ad-surge.txt', 60000)}
+LOCAL = {
+    'ai': 'openai.com chatgpt.com oaistatic.com oaiusercontent.com anthropic.com claude.ai claude.com claudeusercontent.com gemini.google.com generativelanguage.googleapis.com aistudio.google.com perplexity.ai grok.com x.ai',
+    'media': 'youtube.com youtu.be youtube-nocookie.com googlevideo.com ytimg.com youtubei.googleapis.com netflix.com netflix.net nflxvideo.net nflximg.net nflxext.com nflxso.net disneyplus.com disney-plus.net dssott.com spotify.com scdn.co',
+    'chat': 'telegram.org telegram.me telegram.dog t.me telegra.ph tdesktop.com whatsapp.com whatsapp.net wa.me signal.org discord.com discord.gg discordapp.com discordapp.net',
+    'lan-ip': '10.0.0.0/8 100.64.0.0/10 127.0.0.0/8 169.254.0.0/16 172.16.0.0/12 192.168.0.0/16 ::1/128 fc00::/7 fe80::/10'
+}
+
+
+def fetch(url, api=False):
+    cmd = ['curl', '-fsSL', '--retry', '3', '--max-time', '90', '--max-filesize', '16000000']
+    if api and os.getenv('GH_TOKEN'):
+        cmd += ['-H', 'Authorization: Bearer ' + os.environ['GH_TOKEN']]
+    return subprocess.check_output(cmd + [url]).decode()
+
+
+def revision(source):
+    repo, branch = source
+    sha = json.loads(fetch(f'https://api.github.com/repos/{repo}/commits/{branch}', True))['sha']
+    if not re.fullmatch('[0-9a-f]{40}', sha):
+        raise ValueError(repo)
+    return sha
+
+
+def parse(name, raw):
+    result = {}
+    for line in raw.splitlines():
+        if not line or line.startswith('#'):
+            continue
+        if name.endswith('-ip'):
+            net = ipaddress.ip_network(line.split(',')[-1])
+            kind = 'IP-CIDR' if net.version == 4 else 'IP-CIDR6'
+            if net.prefixlen < 6 or (name in FILES and line != f'{kind},{net}'):
+                raise ValueError(line)
+            item = str(net)
+        else:
+            if name == 'ads':
+                if not line.startswith('DOMAIN-SUFFIX,'):
+                    raise ValueError(line)
+                line = '.' + line.split(',', 1)[1]
+            kind = 'DOMAIN-SUFFIX' if line.startswith('.') else 'DOMAIN'
+            item = line.removeprefix('.').lower()
+            if not re.fullmatch(r'[a-z0-9_-]+(?:\.[a-z0-9_-]+)*', item):
+                raise ValueError(line)
+            if name == 'ads' and '.' not in item:
+                raise ValueError(line)
+        result[f'{kind},{item}'] = ('+.' if kind == 'DOMAIN-SUFFIX' else '') + item
+    return result
+
+
+def guard(name, count, previous):
+    if count < FILES[name][1] or (previous and not 0.8 * previous <= count <= 1.3 * previous):
+        raise ValueError(f'{name}: suspicious size {previous} -> {count}')
+
+
+def build():
+    manifest = ROOT / 'rules/manifest.json'
+    old = json.loads(manifest.read_text()) if manifest.exists() else {}
+    with ThreadPoolExecutor(6) as pool:
+        refs = list(pool.map(revision, SOURCES))
+        urls = {}
+        for name, (filename, _) in FILES.items():
+            i = int(name == 'ads')
+            urls[name] = f'https://raw.githubusercontent.com/{SOURCES[i][0]}/{refs[i]}/{filename}'
+        data = dict(zip(urls, pool.map(fetch, urls.values())))
+    for name, words in LOCAL.items():
+        data[name] = '\n'.join(('' if name.endswith('-ip') else '.') + w for w in words.split())
+    output = profiles()
+    meta = {}
+    for name, raw in data.items():
+        rules = parse(name, raw)
+        if name in FILES:
+            guard(name, len(rules), old.get(name, {}).get('count'))
+        meta[name] = dict(source=urls.get(name, 'scripts/update.py'), count=len(rules),
+                          sha256=hashlib.sha256(raw.encode()).hexdigest())
+        output[f'rules/list/{name}.list'] = ''.join(x + (',no-resolve' if name.endswith('-ip') else '') + '\n' for x in rules)
+        output[f'rules/yaml/{name}.yaml'] = 'payload:\n' + ''.join(f"  - '{x}'\n" for x in rules.values())
+        print(name, len(rules))
+    output['rules/manifest.json'] = json.dumps(meta, indent=2, sort_keys=True) + '\n'
+    for path, content in output.items():
+        target = ROOT / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(content)
+
+
+if __name__ == '__main__':
+    build()

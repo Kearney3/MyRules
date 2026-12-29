@@ -1,0 +1,52 @@
+{
+  "ads": {
+    "count": 105430,
+    "sha256": "49dc503e3aad7570e71a3d5d530f0d4a50024d40c64d6b8add98ef805abd1328",
+    "source": "https://raw.githubusercontent.com/privacy-protection-tools/anti-AD/87ecaab199af369ead068829dae9f2e950e86365/anti-ad-surge.txt"
+  },
+  "ai": {
+    "count": 14,
+    "sha256": "cf352d20c4e27b3709036f98cb25f30d7a49c3ee11c5e462a472a1a5aa5af0f5",
+    "source": "scripts/update.py"
+  },
+  "chat": {
+    "count": 14,
+    "sha256": "5fccb2b811175f6163612f2839cdb11cf941ee95c0dad57f38af57cf62dd0fa6",
+    "source": "scripts/update.py"
+  },
+  "china": {
+    "count": 108094,
+    "sha256": "a05b1ebf76207dfa44e404c254609fffcca59ca2c1f274739c32230b774f5c2c",
+    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/direct.txt"
+  },
+  "china-ip": {
+    "count": 5404,
+    "sha256": "8c272e3b98f142ef246d854aa08a2e8746ababb08b291cce5cee601ba0335511",
+    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/cncidr.txt"
+  },
+  "global": {
+    "count": 26944,
+    "sha256": "5b01f2a7444d003e87621c72985f2769d12d1dc88170482abb07cacf0d217c99",
+    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/proxy.txt"
+  },
+  "lan-ip": {
+    "count": 9,
+    "sha256": "1f684359a240b756cbeda9e3702bc0e2a968af88fc8bcffccc36ec5f22e6893c",
+    "source": "scripts/update.py"
+  },
+  "media": {
+    "count": 17,
+    "sha256": "4643170cafb58e2c722e0907c01f7dd50c00b60baabaae863dde0171baa0e227",
+    "source": "scripts/update.py"
+  },
+  "private": {
+    "count": 132,
+    "sha256": "d2028cded1294f9851d04263e111df9e94c4b2d262d855e778a8cf77f552392c",
+    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/private.txt"
+  },
+  "telegram-ip": {
+    "count": 12,
+    "sha256": "0d7d5252552d4dfd75c5b76bab4bfdb3313c1946611e22039d06008c7ef3c678",
+    "source": "https://raw.githubusercontent.com/Loyalsoldier/surge-rules/da2ff54e8a38f9f4895148688274f0ae404e1642/telegramcidr.txt"
+  }
+}
