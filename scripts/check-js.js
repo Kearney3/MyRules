@@ -64,7 +64,13 @@ for (const full of [false, true]) for (const scene of ["cn", "abroad"]) {
       assert.ok(cfg.rules.includes("RULE-SET,telegram-ip,通讯,no-resolve"));
       assert.ok(cfg.rules.includes("RULE-SET,youtube,影音"));
     }
-    assert.equal(cfg.rules.length, 38);
+    assert.equal(cfg.rules.length, 40);
+    assert.equal(cfg.rules[13], "RULE-SET,game-download," + (full ? "下载服务" : "下载测速"));
+    assert.equal(cfg.rules[14], "RULE-SET,games-cn,大陆");
+    assert.equal(groups[full ? "下载服务" : "下载测速"].proxies[0], "DIRECT");
+    assert.equal(groups["大陆"].proxies[0], "DIRECT");
+    assert.ok(cfg.rules.includes("RULE-SET,category-games," + (full ? "游戏服务" : "海外")));
+    if (full) assert.equal(groups["游戏服务"].proxies[0], "海外");
     assert.ok(cfg.rules.includes("RULE-SET,netease-music-ip,国内媒体,no-resolve"));
     assert.equal(cfg["rule-providers"]["netease-music-ip"].behavior, "ipcidr");
     assert.equal(cfg.rules.at(-1), "MATCH,兜底");

@@ -10,6 +10,7 @@ CUSTOM = [('custom-allow', 'DIRECT'), ('custom-reject', 'REJECT'), ('custom-dire
 ROUTES = [('private', 'DIRECT'), ('lan-ip', 'DIRECT'), *CUSTOM,
           ('httpdns', 'HTTPDNS'), ('httpdns-ip', 'HTTPDNS'), ('hijack', '防劫持'),
           ('privacy', '隐私保护'), ('privacy-extra', '隐私保护'), ('ads', '广告过滤'),
+          ('game-download', '下载服务'), ('games-cn', '大陆'),
           ('ai', 'AI'),
           ('github', 'GitHub'), ('youtube', 'YouTube'), ('spotify', 'Spotify'),
           ('netflix', 'Netflix'), ('telegram', 'Telegram'), ('telegram-ip', 'Telegram'),

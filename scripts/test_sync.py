@@ -112,3 +112,44 @@ with TemporaryDirectory() as temp:
             raise AssertionError('truncated LM-Firefly list accepted')
         assert all(p.read_bytes() == data for p, data in saved.items())
 print('Combined primary and supplemental refresh passed')
+
+# Game storefronts and dedicated patches have different exits even on the same CDN.
+with TemporaryDirectory() as temp:
+    root = Path(temp)
+    shutil.copytree(update.ROOT / 'custom', root / 'custom')
+    bundles = {k:update.BUNDLES[k] for k in ('game-download', 'games-cn')}
+    inputs = {k:update.FILES[k] for parts in bundles.values() for k in parts}
+    fixtures = {path: ''.join(f'node{i}.example.org\n' for i in range(minimum))
+                for path, minimum in inputs.values()}
+    dl = inputs['category-game-platforms-download'][0]
+    cn = inputs['category-games-cn'][0]
+    fixtures[dl] += 'patch.example.net\nrecommendations-api.gog.com\ncache1.steamcontent.com\n'
+    fixtures[cn] += '+.game.example.com\n'
+    fixtures[inputs['category-games'][0]] += '+.sample.cn\n+.sample.com\n'
+    with (patch.object(update, 'ROOT', root),
+          patch.object(update, 'revision', return_value='d' * 40),
+          patch.object(update, 'FILES', inputs), patch.object(update, 'BUNDLES', bundles),
+          patch.object(update, 'fetch', side_effect=lambda url: fixtures['geo/' + url.split('/geo/')[1]])):
+        update.build(feeds={})
+        download = root / 'rules/list/game-download.list'
+        domestic = root / 'rules/yaml/games-cn.yaml'
+        assert 'DOMAIN,patch.example.net\n' in download.read_text()
+        assert 'recommendations-api.gog.com' not in download.read_text()
+        assert 'cache1.steamcontent.com' not in download.read_text()
+        assert 'DOMAIN-SUFFIX,steamcontent.com\n' in download.read_text()
+        assert '+.sample.cn' in domestic.read_text() and '+.sample.com' not in domestic.read_text()
+        fixtures[dl] = fixtures[dl].replace('patch.example.net', 'next.example.net')
+        fixtures[cn] = fixtures[cn].replace('game.example.com', 'new.example.com')
+        update.build(feeds={})
+        assert 'next.example.net' in download.read_text() and 'patch.example.net' not in download.read_text()
+        assert '+.new.example.com' in domestic.read_text() and '+.game.example.com' not in domestic.read_text()
+        saved = download.read_bytes()
+        fixtures[dl] += '+.akamaized.net\n'
+        try:
+            update.build(feeds={})
+        except ValueError as error:
+            assert 'overbroad' in str(error)
+        else:
+            raise AssertionError('shared CDN accepted')
+        assert saved == download.read_bytes()
+print('Game rule refresh, separation and rollback passed')

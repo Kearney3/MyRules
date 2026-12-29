@@ -677,6 +677,18 @@ rule-providers:
     url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/ads.yaml
     path: ./ruleset/myrules-ads.yaml
     interval: 21600
+  game-download:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/game-download.yaml
+    path: ./ruleset/myrules-game-download.yaml
+    interval: 21600
+  games-cn:
+    type: http
+    behavior: domain
+    url: https://raw.githubusercontent.com/Kearney3/MyRules/main/rules/yaml/games-cn.yaml
+    path: ./ruleset/myrules-games-cn.yaml
+    interval: 21600
   ai:
     type: http
     behavior: domain
@@ -835,6 +847,8 @@ rules:
 - RULE-SET,privacy,🛡️ 隐私保护
 - RULE-SET,privacy-extra,🛡️ 隐私保护
 - RULE-SET,ads,🚫 广告过滤
+- RULE-SET,game-download,📥 下载服务
+- RULE-SET,games-cn,🇨🇳 中国大陆
 - RULE-SET,ai,🤖 AI 服务
 - RULE-SET,github,🐙 GitHub
 - RULE-SET,youtube,▶️ YouTube

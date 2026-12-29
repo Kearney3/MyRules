@@ -503,6 +503,40 @@
     "sha256": "e2aa08decd8dd96f045b207ffa84a8314f4e0a9d6ce5b6d85edd3bd3c2b5b817",
     "source": "scripts/update.py"
   },
+  "game-download": {
+    "count": 89,
+    "sha256": "0f979ac57460e3f94fad321c46f5099911ee371e87a45fd48e47a4fae560a5f7",
+    "sources": {
+      "category-game-platforms-download": {
+        "count": 491,
+        "sha256": "b1585e057c95e9e58a6cf54b0a0a92073fd2eec139832557de2a644362437ba9",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/category-game-platforms-download.list"
+      }
+    },
+    "supplement": "scripts/update.py"
+  },
+  "games-cn": {
+    "count": 355,
+    "sha256": "f5561ffb734dba192c5d6bcf5ac77d93d49a8ee778f35acbca6a3dc2dc9aaa45",
+    "sources": {
+      "category-games": {
+        "count": 1216,
+        "sha256": "cec9ef53a782bfb515714a9ff5127fc60ba1b15264d6ba56bb23c590b641a89b",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/category-games.list"
+      },
+      "category-games-cn": {
+        "count": 312,
+        "sha256": "be321c5a5971d013a6487b4f4a7eb49634ccbc93c05760630695711e3251fa5e",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/category-games-cn.list"
+      },
+      "category-games@cn": {
+        "count": 35,
+        "sha256": "c3a9fa93572f3b4bcb818a3f8e59a2ed6234804bd48b7c2e56046f5f63f0a465",
+        "source": "https://raw.githubusercontent.com/MetaCubeX/meta-rules-dat/c3dbd7350b5bb4ec507cd13aa0e1d6f0811014e4/geo/geosite/category-games@cn.list"
+      }
+    },
+    "supplement": "scripts/update.py"
+  },
   "github": {
     "base_count": 44,
     "count": 47,
@@ -1153,7 +1187,7 @@
   "privacy": {
     "count": 557,
     "sha256": "6598a2b1324773b1ea4e875c8792d47eb1aa56cbfb233b6e78335006f39593a4",
-    "source": "https://raw.githubusercontent.com/easylist/easylist/b9507ffe51f910e620365af3c65623952c31035f/easyprivacy/easyprivacy_trackingservers_general.txt"
+    "source": "https://raw.githubusercontent.com/easylist/easylist/5b8002abcf7bccc035b4a8bf2405f06f0df188d2/easyprivacy/easyprivacy_trackingservers_general.txt"
   },
   "privacy-extra": {
     "count": 19,

@@ -26,12 +26,15 @@ GEOSITES = {'onedrive': 7, 'github': 30, 'microsoft': 400, 'apple': 900, 'youtub
             'tiktok': 20, 'disney': 100, 'bilibili': 25, 'speedtest': 10, 'category-games': 600}
 # Reuse the same pinned snapshot for standalone services and aggregate routes.
 BUNDLES = {
+    'game-download': ('category-game-platforms-download',),
+    'games-cn': ('category-games-cn', 'category-games@cn', 'category-games'),
     'ai': ('openai', 'anthropic', 'google-gemini', 'perplexity', 'xai'),
     'chat': ('telegram', 'whatsapp', 'signal', 'discord'),
     'china-media': ('bilibili', 'iqiyi', 'youku', 'douyu', 'huya', 'netease-music'),
     'media': ('youtube', 'netflix', 'spotify', 'disney', 'tiktok', 'hulu', 'hbo', 'primevideo'),
 }
-COMPONENTS = {'openai': 15, 'anthropic': 10, 'google-gemini': 25, 'perplexity': 2, 'xai': 2,
+COMPONENTS = {'category-game-platforms-download': 250, 'category-games-cn': 180,
+              'category-games@cn': 15, 'openai': 15, 'anthropic': 10, 'google-gemini': 25, 'perplexity': 2, 'xai': 2,
               'whatsapp': 6, 'signal': 4, 'discord': 15, 'iqiyi': 10, 'youku': 15,
               'douyu': 3, 'huya': 1, 'hulu': 20, 'hbo': 30, 'primevideo': 10}
 GEOSITES.update(COMPONENTS)
@@ -39,6 +42,22 @@ FILES.update({k: (f'geo/geosite/{k}.list', minimum) for k, minimum in GEOSITES.i
 # Only the domain half is merged. IP providers need their own behavior and no-resolve.
 BUNDLE_ONLY = set(COMPONENTS) | {'netease-music'}
 LOCAL = {
+    # Dedicated patch/content endpoints only. Never group a whole shared CDN here.
+    'game-download': ('steamcontent.com steamcontent.tnkjmec.com content.steampowered.com '
+                      'content-origin.steampowered.com client-update.queniuqe.com '
+                      'client-update.akamai.steamstatic.com client-update.steamstatic.com '
+                      'dl.steam.ksyna.com st.dl.pinyuncloud.com steam.apac.qtlglb.com '
+                      'steam.cdn.on.net steam.cdn.orcon.net.nz steam.cdn.slingshot.co.nz steam.cdn.webra.ru '
+                      'content.steamchina.com wmsjsteam.com download.epicgames.com '
+                      'download.xbox.com packagespc.xboxlive.com cdn.blizzard.com dist.blizzard.com '
+                      'dyn.riotcdn.net riotgamespatcher-a.akamaihd.net cdn-patch.swtor.com '
+                      'download.dm.origin.com cdn.wup.shop.nintendo.net cdn.nintendo.net '
+                      'autopatchcn.yuanshen.com autopatchcn.bhsr.com autopatchcn.juequling.com '
+                      'autopatchcn.bh3.com autopatchhk.yuanshen.com autopatchos.starrails.com '
+                      'gdl.netease.com'),
+    'games-cn': ('battlenet.com.cn blizzard.cn blizzardgames.cn blzstatic.cn bnet.163.com '
+                 'wowchina.com mihoyocloud.com biligame.cn game.qq.com lol.qq.com cf.qq.com '
+                 'pvp.qq.com dnf.qq.com speed.qq.com wegame.qq.com game.163.com'),
     'privacy-extra': ('google-analytics.com analytics.google.com app-measurement.com '
                       'analytics.facebook.com analytics.tiktok.com api.mixpanel.com '
                       'api-js.mixpanel.com api.segment.io cdn.segment.com stats.g.doubleclick.net '
@@ -150,6 +169,36 @@ def parse(name, raw):
     return result
 
 
+# The upstream country lists also contain some international services.
+# Keep those and storefront APIs on the normal game route.
+GAME_EXCEPTIONS = {
+    'games-cn': {'taptap.com', 'bcfmglobal.com', 'tcfmglobal.com', 'proximabeta.com',
+                 'gameloop.com', 'midasbuy.com', 'arknights.com'},
+    'game-download': {'galaxy-promos.gog.com', 'marketing-sections.gog.com',
+                      'recommendations-api.gog.com', 'sections.gog.com'},
+}
+
+
+def game_rules(name, rules):
+    filtered = {}
+    excluded = GAME_EXCEPTIONS[name]
+    suffixes = {v[2:] for v in rules.values() if v.startswith('+.')} - excluded
+    for row, value in rules.items():
+        host = value.removeprefix('+.')
+        if not firefly.PSL.privatesuffix(host) or host in {
+                'qq.com', '163.com', 'netease.com', 'akamaihd.net', 'akamaized.net',
+                'cloudfront.net', 'amazonaws.com', 'steampowered.com', 'steamcommunity.com',
+                'epicgames.com', 'battle.net', 'playstation.net', 'xboxlive.com', 'hoyoverse.com'}:
+            raise ValueError(f'overbroad {name} rule: {host}')
+        if host in excluded:
+            continue
+        # A dedicated download suffix can cover hundreds of per-city cache entries.
+        if any(p in suffixes for p in firefly.parents(host) if p != host or value == host):
+            continue
+        filtered[row] = value
+    return filtered
+
+
 def guard(name, count, previous):
     if count < FILES[name][1] or (previous and not 0.8 * previous <= count <= 1.3 * previous):
         raise ValueError(f'{name}: suspicious size {previous} -> {count}')
@@ -205,7 +254,13 @@ def build(*, feeds=firefly.FEEDS):
     for name, parts in BUNDLES.items():
         rules = parsed.setdefault(name, {})
         for part in parts:
-            rules.update(parsed[part])
+            if name == 'games-cn' and part == 'category-games':
+                # Some Chinese game sites only appear in the general catalog.
+                rules.update((row, v) for row, v in parsed[part].items() if v.endswith('.cn'))
+            else:
+                rules.update(parsed[part])
+        if name in GAME_EXCEPTIONS:
+            parsed[name] = game_rules(name, rules)
     base_counts = {name: len(rows) for name, rows in parsed.items()}
     additions = firefly.merge(parsed, feeds, extra.result(), refs[4], old)
     for name, rules in parsed.items():

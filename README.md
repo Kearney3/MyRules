@@ -57,8 +57,8 @@
 | 🎬 国外影音 | YouTube、Spotify、Netflix、TikTok、Disney+、HBO、Prime Video 等 |
 | 📺 国内影音 | Bilibili、网易云音乐、咪咕视频、AcFun、快手等 |
 | 💬 即时通信 | Telegram 域名和 IP，以及 WhatsApp、Signal、Discord、Slack |
-| 🌐 国外服务 | Google、游戏服务与其他海外流量 |
-| 📥 下载测速 | Speedtest 与下载服务，默认直连 |
+| 🌐 国外服务 | Google、国外游戏服务与其他海外流量 |
+| 📥 下载测速 | Speedtest、游戏下载及更新、其他下载服务，默认直连 |
 
 GitHub、AI、OneDrive、微软服务、苹果服务、漏网之鱼和四项保护保持独立。地区组、自动选择、故障转移和手选节点均保留。
 
@@ -80,8 +80,8 @@ GitHub、AI、OneDrive、微软服务、苹果服务、漏网之鱼和四项保�
 | TikTok、Disney+ | 各自跟随国外影音 | 各自跟随国外影音 | 两组可分别选择地区，Hulu 主站命中 Disney+ |
 | 📹 Bilibili | 跟随国内影音 | 跟随国内影音 | 哔哩哔哩及视频 CDN |
 | ⏱️ Speedtest | 直连 | 直连 | Ookla 测速，切到节点可测试代理 |
-| 📥 下载服务 | 直连 | 直连 | 指定的系统更新、安装包和镜像站域名 |
-| 🎮 游戏服务 | 跟随国外服务 | 跟随国外服务 | Steam、Epic、PlayStation、Xbox 等 |
+| 📥 下载服务 | 直连 | 直连 | 游戏下载、补丁、系统更新、安装包和镜像站域名 |
+| 🎮 游戏服务 | 跟随国外服务 | 跟随国外服务 | Steam 国际版、Epic、PlayStation、Xbox 等的商店、社区及其他已识别游戏服务 |
 | 🐙 GitHub | 跟随国外服务 | 跟随国外服务 | 主站、API、Raw、Pages、资源和 Copilot 等 |
 | 🤖 AI 服务 | 跟随国外服务 | 跟随国外服务 | ChatGPT、Claude、Gemini、Cursor、Hugging Face、Groq 等 |
 | 🎬 国外影音 | 跟随国外服务 | 跟随国外服务 | HBO、Prime Video、Twitch、Vimeo、DAZN、TIDAL 等，以及独立影音平台的默认出口 |
@@ -125,11 +125,29 @@ GitHub、AI、OneDrive、微软服务、苹果服务、漏网之鱼和四项保�
 
 自动选择和故障转移使用同一个连通性测试地址 `https://www.gstatic.com/generate_204`。测试结果不能保证具体平台解锁，也不会迁移已建立的连接。名称只用于地区筛选，未匹配的线路归入其他节点。请勿选择没有可用线路的组。Clash 覆写仅有内联节点时会隐藏空地区组。
 
+### 游戏平台、下载与更新
+
+**首次升级请先保留本地节点和订阅，更新完整配置或 Clash 覆写脚本。** 仅刷新原规则集不会加入两条新引用。此后客户端按原有周期刷新，无需新增策略组。
+
+| 按匹配顺序 | 精简版 | 完整版 | 国内默认 | 境外默认 |
+|---|---|---|---|---|
+| [游戏下载与更新](rules/list/game-download.list) | 📥 下载测速 | 📥 下载服务 | 直连 | 直连 |
+| [国内游戏平台及国服](rules/list/games-cn.list) | 🇨🇳 中国大陆 | 🇨🇳 中国大陆 | 直连 | 直连 |
+| [其余游戏平台](rules/list/category-games.list) | 🌐 国外服务 | 🎮 游戏服务 | 跟随节点选择 | 直连 |
+
+例如 Steam 商店和社区沿用国外游戏出口，SteamPipe、Epic 下载和暴雪补丁优先交给下载组。蒸汽平台、WeGame、米哈游国服和国服战网走中国大陆，HoYoverse 和国际战网走国外游戏出口。改变游戏组不会改变已命中的下载出口。想让下载始终直连，请确认下载组当前选择为 DIRECT，客户端可能保留以前的手选结果。
+
+每 6 小时同步 MetaCubeX 的 [游戏下载](https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/category-game-platforms-download.list)、[国内游戏](https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/category-games-cn.list)、[国服标记](https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/category-games@cn.list) 和综合游戏列表。综合列表中以 `.cn` 结尾的域名也归入国内平台。保留 [LM-Firefly 游戏规则](https://github.com/LM-Firefly/Rules/blob/master/Game.list) 补充，并在[生成脚本](scripts/update.py)中补齐专用更新端点、排除已知商店推荐接口。Steam 等同一专用后缀下的缓存主机会合并。
+
+**识别范围**以域名为准。下载与登录共用主机、直接连接 IP 或尚未收录的 CDN 可能命中后续规则。为避免其他服务误走直连，未将通用 CDN 整段设为下载。
+
+### 其他分流说明
+
 **网易云音乐**在精简版和完整版都使用「📺 国内影音」，默认跟随「🇨🇳 中国大陆」。境外使用时可将国内影音切到大陆节点，网易邮箱仍沿用中国大陆策略。首次升级请保留本地节点并更新整份配置或覆写脚本。只刷新旧规则集能收到新增域名，但不会添加独立的 IP 规则引用。
 
 **分别指定地区**。例如 GitHub 选「日本节点」，国外影音选「美国节点」，即时通信选「新加坡节点」。若只希望 Netflix 或 Telegram 使用指定地区，请使用完整版。境外只想看国内视频时，将「国内影音」切到「大陆节点」即可，其他大陆网站继续直连。同一地区的服务共享该组当前选中的节点。
 
-**匹配顺序**。私有域名和局域网优先，其次为[个人规则](custom/README.md)、HTTPDNS、防劫持、隐私保护、广告过滤、AI、GitHub、独立影音平台和 Telegram，随后匹配测速、下载、游戏、Google、国内影音、苹果、OneDrive 及微软服务，再匹配国外影音、即时通信、海外域名、大陆域名及大陆 IPv4，最后由「🐟 漏网之鱼」决定出口。GitHub 优先于微软，独立平台优先于国外影音和即时通信。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走漏网之鱼。
+**匹配顺序**。私有域名和局域网优先，其次为[个人规则](custom/README.md)、HTTPDNS、防劫持、隐私保护、广告过滤、游戏下载与更新、国内游戏平台、AI、GitHub、独立影音平台和 Telegram，随后匹配测速、常规下载、其他游戏、Google、国内影音、苹果、OneDrive 及微软服务，再匹配国外影音、即时通信、海外域名、大陆域名及大陆 IPv4，最后由「🐟 漏网之鱼」决定出口。GitHub 优先于微软，独立平台优先于国外影音和即时通信。IP 规则使用 no-resolve，不为分流主动解析未知域名。大陆地址表仅含 IPv4，未识别的公网 IPv6 走漏网之鱼。
 
 ### 个人规则
 
@@ -156,7 +174,7 @@ GitHub Actions 每 6 小时检查一次上游（北京时间 02:17、08:17、14:
 - [The EasyList authors](https://easylist.to/) 的 [EasyPrivacy 通用跟踪列表](https://github.com/easylist/easylist/blob/master/easyprivacy/easyprivacy_trackingservers_general.txt) 按提交提取完整的双竖线域名规则并转换为后缀匹配。[授权说明](https://easylist.to/pages/licence.html) · [GPL-3.0](licenses/surge-rules.txt)
 - [MetaCubeX/meta-rules-dat](https://github.com/MetaCubeX/meta-rules-dat/tree/meta/geo/geosite) 提供 OneDrive、GitHub、微软、苹果、YouTube、Spotify、Netflix、Telegram、Google、TikTok、Disney+、Bilibili、Speedtest 和游戏域名，自动转换精确域名及后缀规则。[GPL-3.0](licenses/meta-rules-dat.txt)
 - HTTPDNS 端点、防劫持及隐私补充列表参考 [BlockHttpDNS](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/BlockHttpDNS)、[Hijacking](https://github.com/blackmatrix7/ios_rule_script/tree/master/rule/Surge/Hijacking) 和 anti-AD，由本仓库维护，未引入归档仓库作为日更依赖。
-- AI、即时通信、国内影音和国外影音由多个 MetaCubeX 列表合并去重，每次从固定快照重建，上游删除的条目也会同步消失，其他来源仍收录的条目除外。各子列表独立校验。国内影音和 AI 另有本地补充，下载服务、局域网仍由本仓库[手动维护](scripts/update.py)。[清单](rules/manifest.json)记录各来源的固定版本、SHA-256 和条数。
+- AI、即时通信、国内影音和国外影音由多个 MetaCubeX 列表合并去重，每次从固定快照重建，上游删除的条目也会同步消失，其他来源仍收录的条目除外。各子列表独立校验。国内影音和 AI 另有本地补充，常规软件下载和局域网仍由本仓库[手动维护](scripts/update.py)。[清单](rules/manifest.json)记录各来源的固定版本、SHA-256 和条数。
 - [LM-Firefly/Rules 的网易云音乐列表](https://github.com/LM-Firefly/Rules/blob/master/Domestic-Services/NeteaseMusic.list) 随定时任务同步。精确域名与后缀合入 [china-media](rules/list/china-media.list)，IP 单独生成 [netease-music-ip](rules/list/netease-music-ip.list)，使用 no-resolve。两者来自同一提交，均排在广告过滤和 HTTPDNS 之后。为减少误分流，排除共享后缀 `163yun.com`、`hz.netease.com`、`mam.netease.com`、`yun-app.net`，不转换 User-Agent 规则。若上游新增超过两个地址的 IP 网段，暂停发布并等待核查。
 - 分场景配置及分类设计另参考 [Johnshall/Shadowrocket-ADBlock-Rules-Forever](https://github.com/Johnshall/Shadowrocket-ADBlock-Rules-Forever)。
 - 设计参考 [GFW 星标列表](https://github.com/stars/Kearney3/lists/gfw) 中的 [powerfullz/override-rules](https://github.com/powerfullz/override-rules) 和 [Aethersailor/Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules)。未将已归档的 blackmatrix7/ios_rule_script 作为更新依赖。
@@ -171,7 +189,7 @@ GitHub Actions 每 6 小时检查一次上游（北京时间 02:17、08:17、14:
 | 国外影音、YouTube、Netflix、Spotify、Disney+、TikTok | Twitch、Vimeo、DAZN、AbemaTV、KKBOX、TIDAL、各独立平台及专用 CDN |
 | AI 服务、即时通信、Telegram | Cursor、Groq、Hugging Face、ElevenLabs、Poe、Slack、Discord 等 |
 | GitHub、Google、苹果服务、微软服务 | 各平台专用域名。GitHub Copilot 保留在 GitHub，OneDrive 优先于微软服务 |
-| 游戏服务、Speedtest | 游戏平台和可明确识别的测速主机。精简版分别沿用国外服务和下载测速 |
+| 游戏服务、Speedtest | 游戏综合列表与明确的测速主机。游戏下载和国内游戏平台优先匹配 |
 | 中国大陆、国外服务 | 国内网站、开发工具、云服务、国际网站等 |
 
 **合并边界**。新增列表只取精确域名和域名后缀，过滤公共后缀、未知顶级域、部分共享认证、支付及 CDN 域名。跳过进程、关键词、正则、User-Agent 和通用 IP 段，保留原有独立 IP 规则。已命中专用服务的域名优先保留原归属。上游文件缺失、解析异常或条数异常时保留上一版。

@@ -5,7 +5,20 @@ from test_support import logical_profiles as profiles
 from profiles import ROUTES, MERGE, ICONS
 from update import ROOT
 
-samples = {'www.cursor.com':'AI', 'huggingface.co':'AI', 'elevenlabs.io':'AI',
+game_hosts = {
+    '大陆': ['www.wegame.com.cn', 'www.mihoyo.com', 'www.kurogame.com', 'www.steamchina.com',
+           'www.dungeonkeeper.cn', 'www.battlenet.com.cn', 'www.biligame.com', 'www.taptap.cn', 'www.nintendoswitch.com.cn'],
+    '游戏服务': ['store.steampowered.com', 'steamcommunity.com', 'login.steampowered.com',
+               'store.epicgames.com', 'www.hoyoverse.com', 'www.kurogames.net', 'www.battle.net',
+               'www.dungeonkeeper.com', 'www.playstation.com', 'www.taptap.com', 'recommendations-api.gog.com'],
+    '下载服务': ['alibaba.cdn.steampipe.steamcontent.com', 'steampipe.akamaized.net', 'dl.steam.ksyna.com',
+               'cdn-ali.content.steamchina.com', 'client-update.queniuqe.com', 'download.epicgames.com',
+               'gamedownloads-rockstargames-com.akamaized.net', 'assets1.xboxlive.cn', 'xvcf1.xboxlive.com',
+               'gs2.ww.prod.dl.playstation.net', 'autopatchcn.yuanshen.com', 'riotgamespatcher-a.akamaihd.net',
+               'blzdist-wow.necdn.leihuo.netease.com', 'us.cdn.blizzard.com', 'download2.epicgames.com'],
+}
+samples = {**{host:policy for policy, hosts in game_hosts.items() for host in hosts},
+           'www.cursor.com':'AI', 'huggingface.co':'AI', 'elevenlabs.io':'AI',
            'api.groq.com':'AI', 'www.miguvideo.com':'国内媒体', 'www.acfun.cn':'国内媒体',
            'www.twitch.tv':'影音', 'player.vimeo.com':'影音', 'www.dazn.com':'影音',
            'tidal.com':'影音', 'www.kkbox.com':'影音', 'abema.tv':'影音', 'slack.com':'通讯',
