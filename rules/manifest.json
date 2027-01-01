@@ -505,12 +505,12 @@
       "sukka-domestic": {
         "count": 26,
         "sha256": "fb51e34260798ea07e7f8f66dca11260874a8b57bed0f0a95905c5cd621dce57",
-        "source": "https://raw.githubusercontent.com/SukkaW/Surge/a4a5e43b54e804273ed3747055bef11e12bcaef2/Source/domainset/domestic_cdn_download.conf"
+        "source": "https://raw.githubusercontent.com/SukkaW/Surge/8b9335a88c45a5e06550ea4317c19938286dfc24/Source/domainset/domestic_cdn_download.conf"
       },
       "sukka-software": {
         "count": 69,
         "sha256": "b73dc98615e050e00d2874aceb25b4af6df8ba183e042682ee8e07ff63d9beb1",
-        "source": "https://raw.githubusercontent.com/SukkaW/Surge/a4a5e43b54e804273ed3747055bef11e12bcaef2/Source/domainset/download.conf"
+        "source": "https://raw.githubusercontent.com/SukkaW/Surge/8b9335a88c45a5e06550ea4317c19938286dfc24/Source/domainset/download.conf"
       }
     },
     "supplement": "scripts/update.py"
@@ -1199,7 +1199,7 @@
   "privacy": {
     "count": 557,
     "sha256": "6598a2b1324773b1ea4e875c8792d47eb1aa56cbfb233b6e78335006f39593a4",
-    "source": "https://raw.githubusercontent.com/easylist/easylist/67e63999cb9adb5df7a2b0c86f3451e96c2e255f/easyprivacy/easyprivacy_trackingservers_general.txt"
+    "source": "https://raw.githubusercontent.com/easylist/easylist/9f1ace8b7aabade9be641ff3fb17a6507627cecd/easyprivacy/easyprivacy_trackingservers_general.txt"
   },
   "privacy-extra": {
     "count": 19,
